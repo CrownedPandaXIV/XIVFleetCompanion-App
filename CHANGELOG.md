@@ -8,6 +8,8 @@ All notable changes to the app are recorded here. Versions follow
 ### New
 - **Subs: how many subs follow Fight Club's builds,** above the table: "Fight Club builds: 212 of 320 subs" (the subs with
   Fight Club builds ticked, of all your built subs), in the app and the plugin alike.
+- **Summary: a Subs tile,** as the plugin's Summary: how many subs are back, how many are out with the next one back
+  counting down ("160 out, the next back in 29:42"), and how many are in port (not sent out).
 
 ## 1.13.5 - 2026-11-26
 
