@@ -83,6 +83,35 @@ function SummaryTile({ label, value, note, className = '', children }) {
   );
 }
 
+// The subs right now, as the plugin's Summary Subs box: how many are back (green), how many are out with the next one
+// back counting down (the Subs page's one clock and format), and how many are in port (not sent out). Back and out
+// follow the clock, so a sub coming back moves across without a refresh.
+function SubsNowTile({ refreshKey }) {
+  const [subs, setSubs] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    let live = true;
+    window.api.getSubmarines().then((r) => {
+      if (!live) return;
+      if (r.success) { setSubs(r.rows.map((x) => Number(x.return_time) || 0)); setError(null); } else setError(r.error);
+    }).catch((e) => live && setError(e.message));
+    return () => { live = false; };
+  }, [refreshKey]);
+  const now = React.useSyncExternalStore(subs && subs.length ? subscribeSubsClock : noSubscription, () => Math.max(Math.floor(Date.now() / 1000), subsClock.now));
+  if (!subs) {
+    return <SummaryTile className="subs-now-tile" label="Subs" value="—" note={error ? "Couldn't read the subs." : undefined} />;
+  }
+  const back = subs.filter((t) => t > 0 && t <= now).length;
+  const out = subs.filter((t) => t > now);
+  const inPort = subs.filter((t) => t <= 0).length;
+  return (
+    <SummaryTile className="subs-now-tile" label="Subs" value={<span className={back > 0 ? 'tone-good' : undefined}>{back > 0 ? `${back.toLocaleString()} back` : 'None back'}</span>}>
+      <div className="subs-now-out" style={{ fontSize: '13px' }}>{out.length === 0 ? 'None out' : `${out.length.toLocaleString()} out, the next back in ${formatCountdown(Math.min(...out) - now)}`}</div>
+      {inPort > 0 && <div className="subs-now-port tone-warn" style={{ fontSize: '13px' }}>{inPort.toLocaleString()} in port (not sent out)</div>}
+    </SummaryTile>
+  );
+}
+
 // Retainers right now (retainer-summary.js), venture income (Income page) and listings unsold for a while
 // (Gil & Market page). Shown when the player runs retainers (Settings → What do you run?).
 function RetainerSummarySection({ refreshKey, onNavigate }) {
@@ -257,6 +286,7 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
 
       {uses.subs && (<React.Fragment>
       <div style={{ display: 'flex', gap: '16px', padding: '8px 24px 16px', flexWrap: 'wrap' }}>
+        <SubsNowTile refreshKey={refreshKey} />
         <div className="account-group" style={{ flex: 1, minWidth: '200px', padding: '16px' }}>
           <div style={{ color: 'var(--dim)', fontSize: '13px' }}>Fleet-Wide Salvage Total</div>
           <div className="gil" style={{ fontSize: '22px', fontWeight: 600 }}>

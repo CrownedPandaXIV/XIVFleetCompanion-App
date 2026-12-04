@@ -174,6 +174,10 @@ function LvSummary({ plan, start }) {
   );
 }
 
+// The Levelling Plan's first Free Company choice: a new one, with only the sectors every Free Company starts with (A
+// and B, ipc/calculator.js freshRead), as the plugin's.
+const LV_NEW_FC = { fcId: 'new', name: 'A new Free Company', note: 'nothing explored yet: only A and B discovered' };
+
 function LevellingView({ refreshKey, onOpenPlanner }) {
   const [base, setBase] = useState(null);
   const [error, setError] = useState(null);
@@ -265,7 +269,8 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
   if (base.missingGameData) return <div className="status">The Levelling Plan needs the game data's sub tables. Update them in Settings → Data → Game Data.</div>;
 
   const sectorOf = new Map(base.sectors.map((s) => [s.id, s]));
-  const fc = (base.fcs || []).find((f) => f.fcId === fcId) || null;
+  const isNewFc = fcId === LV_NEW_FC.fcId;
+  const fc = isNewFc ? { ...LV_NEW_FC, readAt: true } : (base.fcs || []).find((f) => f.fcId === fcId) || null;
   const loadSub = (s) => {
     if (!s) return;
     setChosen(s);
@@ -278,10 +283,11 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
   const plans = answer && !answer.error && answer.mode === mode ? answer.plans : null;
   const one = plans && plans[0];
   const nextRank = chosen ? nextBuilds.get(keyOf(chosen)) : null;
-  const fcSelect = <FcPicker fcs={base.fcs} value={fcId} onChange={setFcId} />;
+  // A new Free Company (only A and B discovered) is a choice for one sub; every sub has to be in a real one.
+  const fcSelect = <FcPicker fcs={base.fcs} value={mode === 'fc' && isNewFc ? null : fcId} onChange={setFcId} extra={mode === 'one' ? LV_NEW_FC : null} />;
   const everyBox = <label className="finder-check" title="Plan as if every sector were discovered: how long it takes once the Free Company has found them"><input type="checkbox" checked={everySector} onChange={(e) => setEverySector(e.target.checked)} /> Use every sector</label>;
   const reading = !everySector && fc && fc.readAt;
-  const fcNote = <span className="dim lv-note">{everySector ? 'Every sector, as if all were discovered.' : reading ? `From the sectors ${fc.name} has discovered (read at the workshop ${rfWhen(fc.readAt)}), opening more on the way: each voyage through a sector has a chance to open each one it leads to, and the plan counts on the expected number of voyages.` : 'Not read yet: every sector is allowed.'}</span>;
+  const fcNote = <span className="dim lv-note">{everySector ? 'Every sector, as if all were discovered.' : isNewFc ? 'From a new Free Company\'s sectors (only A and B discovered), opening more on the way: each voyage through a sector has a chance to open each one it leads to, and the plan counts on the expected number of voyages.' : reading ? `From the sectors ${fc.name} has discovered (read at the workshop ${rfWhen(fc.readAt)}), opening more on the way: each voyage through a sector has a chance to open each one it leads to, and the plan counts on the expected number of voyages.` : 'Not read yet: every sector is allowed.'}</span>;
   const chanceBox = reading ? (
     <label className="finder-field lv-chance" title="Pepper's guide: about 20-30% for each sector a voyage goes through. The plan counts on the expected number of voyages; the game may open one sooner or later.">
       Chance to open a sector <input type="number" min="1" max="100" value={unlockPct} onChange={(e) => setUnlockPct(e.target.value)} style={{ width: '56px' }} />%

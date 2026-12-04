@@ -198,8 +198,15 @@ async function fcSectors(client) {
   return [...byFc.values()].sort((a, b) => a.name.localeCompare(b.name) || (a.fcId < b.fcId ? -1 : a.fcId > b.fcId ? 1 : 0));
 }
 
+// A new Free Company's reading: only the sectors no other sector opens (A and B) discovered, none explored yet.
+function freshRead() {
+  return new Map((cache.data.sectors || []).filter((s) => !Number(s.unlockedFrom)).map((s) => [Number(s.id), { unlocked: true, explored: false }]));
+}
+
 // One FC's reading as subs/route-finder.js reads it (Map id -> { unlocked, explored }), or null when not read.
+// 'new': a new Free Company (the Levelling Plan's first choice).
 function readOf(fcId) {
+  if (fcId === 'new') return freshRead();
   const fc = fcId ? (cache.fcs || []).find((f) => f.fcId === String(fcId)) : null;
   if (!fc || !fc.readAt) return null;
   return new Map(Object.entries(fc.sectors).map(([id, [unlocked, explored]]) => [Number(id), { unlocked, explored }]));
