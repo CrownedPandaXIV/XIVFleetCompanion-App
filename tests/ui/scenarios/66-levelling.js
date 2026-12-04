@@ -100,6 +100,20 @@ module.exports = async (t) => {
   await ev(`[...document.querySelectorAll('.lv label.finder-check')].find((l) => /Use every sector/.test(l.innerText)).querySelector('input').click()`);
   await waitFor(`!!document.querySelector('.lv-better') && ${settled}`, 'back to the FC\'s sectors', 30000);
 
+  // A new Free Company: only the sectors every FC starts with (O and J here: no sector opens them), opening more on the
+  // way; then back to the FC's own sectors.
+  await ev(`document.querySelector('.lv .fc-picker-button').click()`);
+  await waitFor(`!!document.querySelector('.fc-picker-extra')`, 'the new Free Company choice', 5000);
+  check(/^A new Free Company/.test(await ev(`document.querySelector('.fc-picker-list, .planner-picker-list').firstElementChild.innerText`)), 'a new Free Company is the first choice');
+  await ev(`document.querySelector('.fc-picker-extra').click()`);
+  await waitFor(`/From a new Free Company's sectors .only A and B discovered./.test(document.querySelector('.lv').innerText) && document.querySelectorAll('.lv-stage').length > 0 && ${settled}`, 'the new Free Company plan', 30000);
+  const freshRoutes = await ev(`[...document.querySelectorAll('.lv-stage')].map((s) => [...s.querySelectorAll('.rf-route .rf-letter')].map((l) => l.innerText).join(''))`);
+  check(freshRoutes.length > 0 && freshRoutes[0].split('').every((l) => 'OJ'.includes(l)) && /A new Free Company/.test(await ev(`document.querySelector('.lv .fc-picker-button').innerText`)),
+    `a new Free Company starts on the sectors every FC has (${freshRoutes.join(', ')})`);
+  await ev(`document.querySelector('.lv .fc-picker-button').click()`);
+  await ev(`document.querySelector('.fc-picker-row[data-fc="${fc}"]').click()`);
+  await waitFor(`/read at the workshop/.test(document.querySelector('.lv').innerText) && ${settled}`, 'back to the FC', 30000);
+
   // Every sub in its Free Company.
   await button('Every sub in a Free Company');
   await waitFor(`document.querySelectorAll('.lv-fleet tbody tr').length > 0 && ${settled}`, 'the FC table', 30000);

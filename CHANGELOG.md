@@ -10,6 +10,9 @@ All notable changes to the app are recorded here. Versions follow
   Fight Club builds ticked, of all your built subs), in the app and the plugin alike.
 - **Summary: a Subs tile,** as the plugin's Summary: how many subs are back, how many are out with the next one back
   counting down ("160 out, the next back in 29:42"), and how many are in port (not sent out).
+- **Levelling Plan: "A new Free Company" in Sectors explored by,** above your Free Companies: plans a sub for a Free
+  Company that has explored nothing yet (only A and B discovered), opening more on the way. For one sub (every sub in a
+  Free Company plans from that Free Company's own sectors).
 
 ## 1.13.5 - 2026-11-26
 

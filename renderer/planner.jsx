@@ -186,7 +186,8 @@ function PartRankNote({ base, rank, parts }) {
 // account label (in name order, no label last), each account's Free Companies as the Character Roster orders their
 // characters, with their world and whether the workshop's sectors have been read; a search across name, world and
 // account. fcs: base.fcs ({ fcId, name, world, accounts: [{ account, sortIndex }], readAt }).
-function FcPicker({ fcs, value, onChange }) {
+// extra: an optional first choice above the Free Companies, { fcId, name, note } (the Levelling Plan's new Free Company).
+function FcPicker({ fcs, value, onChange, extra = null }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [folded, setFolded] = useState(() => new Set());
@@ -200,7 +201,7 @@ function FcPicker({ fcs, value, onChange }) {
     return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
   }, [open]);
   const list = fcs || [];
-  const chosen = list.find((f) => f.fcId === value) || null;
+  const chosen = (extra && value === extra.fcId ? { ...extra, readAt: true, world: '' } : null) || list.find((f) => f.fcId === value) || null;
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
   const groups = fcPickerGroups(list.filter((f) => {
     const hay = `${f.name} ${f.world || ''} ${(f.accounts || []).map((a) => a.account).join(' ')}`.toLowerCase();
@@ -210,8 +211,8 @@ function FcPicker({ fcs, value, onChange }) {
   const isFolded = (key) => !words.length && folded.has(key);
   return (
     <span className="planner-picker fc-picker" ref={box} data-fc={value ?? ''}>
-      <button type="button" className="planner-picker-button fc-picker-button" onClick={() => setOpen(!open)} disabled={!list.length}>
-        {!list.length ? 'No Free Company yet' : chosen ? <React.Fragment>{chosen.name}{chosen.world ? <span className="dim"> ({chosen.world})</span> : null}{chosen.readAt ? null : <span className="dim"> · not read yet</span>}</React.Fragment> : 'Choose a Free Company…'}
+      <button type="button" className="planner-picker-button fc-picker-button" onClick={() => setOpen(!open)} disabled={!list.length && !extra}>
+        {!list.length && !extra ? 'No Free Company yet' : chosen ? <React.Fragment>{chosen.name}{chosen.world ? <span className="dim"> ({chosen.world})</span> : null}{chosen.readAt ? null : <span className="dim"> · not read yet</span>}</React.Fragment> : 'Choose a Free Company…'}
         <span className="dim"> ▾</span>
       </button>
       {open && (
@@ -221,6 +222,12 @@ function FcPicker({ fcs, value, onChange }) {
             {search && <button type="button" className="link-button" onClick={() => setSearch('')}>Clear</button>}
           </div>
           <div className="planner-picker-list">
+            {extra && !words.length && (
+              <button type="button" data-fc={extra.fcId} className={`fc-picker-row fc-picker-extra${value === extra.fcId ? ' chosen' : ''}`} onClick={() => { onChange(extra.fcId); setOpen(false); }}>
+                <span>{extra.name}</span>
+                <span className="dim">{extra.note}</span>
+              </button>
+            )}
             {!groups.length && <div className="dim planner-picker-empty">No Free Company matches “{search}”.</div>}
             {groups.map((g) => (
               <div key={g.name}>
