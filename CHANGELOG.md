@@ -18,6 +18,10 @@ All notable changes to the app are recorded here. Versions follow
       warning settings with "Change in Settings".
   - **Subs Ready for New Parts,** then **FC Houses Not Entered Recently**, **Low Repair Kits / Ceruleum** and
     **Retainers Without a Venture**, each only when something is in it, then the trends.
+- **Sidebar counts and hovers, as the plugin's:** Summary (how many things need attention), Subs ("3 back"), Route
+  Optimization ("174 to switch"), Parts ("320 ready"), Supplies ("2 low"), Character Roster ("1 not synced"), Retainers
+  ("5 done"), Free Companies ("4 houses"), Gil & Market ("3 undercut", with live prices) and PCs (games without
+  AutoRetainer running), green for something done and amber for something to look at. Hover a page for what it is.
 
 ## 1.13.7 - 2026-12-07
 

@@ -4,7 +4,7 @@
 
 module.exports = async (t) => {
   const { ev, sleep, waitFor, check, nav, shot } = t;
-  const tabs = () => ev(`[...document.querySelectorAll('.sidebar-button')].map(b => b.innerText.trim())`);
+  const tabs = () => ev(`[...document.querySelectorAll('.sidebar-label')].map(b => b.innerText.trim())`);
 
   async function choose(value) {
     await ev(`localStorage.setItem('settingsTab', 'general')`);

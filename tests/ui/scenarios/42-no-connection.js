@@ -16,16 +16,16 @@ module.exports = async (t) => {
     await ev(`(() => { const b = [...document.querySelectorAll('.modal-actions button')].find((x) => x.innerText === 'Close'); if (b) b.click(); return true; })()`);
     t.errors.length = 0;
 
-    const pages = await ev(`[...document.querySelectorAll('.sidebar-button')].map((b) => b.innerText.trim())`);
+    const pages = await ev(`[...document.querySelectorAll('.sidebar-label')].map((b) => b.innerText.trim())`);
     const stuck = [];
     for (const page of pages) {
-      await ev(`[...document.querySelectorAll('.sidebar-button')].find((b) => b.innerText.trim() === ${JSON.stringify(page)}).click()`);
+      await ev(`[...document.querySelectorAll('.sidebar-label')].find((b) => b.innerText.trim() === ${JSON.stringify(page)}).click()`);
       // Give every load time to answer: with no connection saved, each answers at once.
       await new Promise((r) => setTimeout(r, 2500));
       const main = await ev(`(document.querySelector('main') || document.querySelector('.main-content') || document.body).innerText`);
       if (/Loading\.\.\./.test(main)) stuck.push(page);
     }
-    await ev(`[...document.querySelectorAll('.sidebar-button')].find((b) => b.innerText.trim() === 'Subs').click()`);
+    await ev(`[...document.querySelectorAll('.sidebar-label')].find((b) => b.innerText.trim() === 'Subs').click()`);
     await waitFor(`/No fleet on this PC yet\\. Playing on one PC\\? In the game, type \\/xivfleet and click Keep it on this PC/.test(document.body.innerText)`, 'the Subs page to say why', 10000);
     check(true, 'a page says plainly that no connection is saved, and where to enter one');
     check(pages.length > 5, `went through every page (${pages.join(', ')})`);

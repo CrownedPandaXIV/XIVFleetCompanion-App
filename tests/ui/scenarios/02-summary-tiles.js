@@ -21,7 +21,7 @@ module.exports = async (t) => {
   await shot('11-opened-from-tile');
 
   // back to Summary, open the FC points tile
-  await ev(`[...document.querySelectorAll('.sidebar-button')].find(b=>b.innerText.trim()==='Summary').click()`);
+  await ev(`[...document.querySelectorAll('.sidebar-label')].find(b=>b.innerText.trim()==='Summary').click()`);
   await waitFor(`${tiles}.length===5 && ${tiles}.every(x=>!x.querySelector('button').disabled)`, 'tiles again');
   await ev(`${tiles}[3].querySelector('button').click()`);
   await waitFor(`!!document.querySelector('.trend-chart-wrap canvas') && document.querySelector('.trend-chart-wrap').style.opacity==='1'`, 'fc points chart');

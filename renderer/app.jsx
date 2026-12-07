@@ -26,8 +26,83 @@ const VIEWS = [
   { key: 'pcs', label: 'PCs', group: 'System', helper: true },
 ];
 
-// hidden: the views left out for what the player does not run (Settings → What do you run?).
-function SidebarNav({ currentView, onSelect, hidden = [] }) {
+// What each page's sidebar line says beside it, as the plugin's sidebar: a count in green (something done) or amber
+// (something to look at), and a hover. Pages with no count have a hover saying what they are.
+const SIDEBAR_HOVERS = {
+  trends: 'Gil, supplies, FC points and salvage over time',
+  routeOpt: "Subs not on Fight Club's best route for their rank",
+  parts: "What each sub's next build needs",
+  salvage: 'The salvage each character holds',
+  planner: 'Try a build and a route: stats, voyage, loot, gil and wear',
+  routeFinder: 'The best routes for a build, and what your Free Company can explore next',
+  buildFinder: 'The builds that get what you want from chosen sectors',
+  compare: 'Up to three builds side by side, on one route or each on its best',
+  levelling: "A sub's routes and time from its rank to a target rank",
+  inventory: 'What the fleet holds, and Where is it?',
+  income: 'Real income from the subs, and venture rewards',
+  market: 'Gil per account, and listings unsold for a while',
+};
+
+// The counts behind the sidebar, loaded with every refresh (the subs back follow the clock). off: nothing to load
+// (the Database Helper).
+function useSidebarBadges({ refreshKey, uses, off }) {
+  const [data, setData] = useState({});
+  useEffect(() => {
+    if (off) { setData({}); return undefined; }
+    let live = true;
+    const put = (key, value) => live && setData((d) => ({ ...d, [key]: value }));
+    const ok = (r) => r && r.success;
+    window.api.getNeedsAttention().then((r) => put('alerts', ok(r) ? r.alerts : null)).catch(() => {});
+    if (uses.subs) {
+      window.api.getSubmarines().then((r) => put('subs', ok(r) ? r.rows : null)).catch(() => {});
+      window.api.getPartsNeeded().then((r) => put('parts', ok(r) ? r.rows : null)).catch(() => {});
+      window.api.getFleetWarnings().then((r) => put('notSynced', ok(r) ? (r.notSynced || []) : null)).catch(() => {});
+    }
+    if (uses.retainers) window.api.getRetainerSummary().then((r) => put('retainers', ok(r) ? r : null)).catch(() => {});
+    window.api.getMarket().then((r) => put('market', ok(r) ? r.market : null)).catch(() => {});
+    return () => { live = false; };
+  }, [refreshKey, uses.subs, uses.retainers, off]);
+
+  const times = uses.subs && data.subs ? data.subs.map((x) => Number(x.return_time) || 0) : [];
+  const now = React.useSyncExternalStore(times.length ? subscribeSubsClock : noSubscription, () => Math.max(Math.floor(Date.now() / 1000), subsClock.now));
+  if (off) return {};
+
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const alerts = data.alerts || [];
+  const kinds = (...k) => alerts.filter((a) => k.includes(a.kind));
+  const back = times.filter((t) => t > 0 && t <= now).length;
+  // As the Summary: characters no longer synced are left out of the subs ready for new parts.
+  const notSyncedCids = new Set((data.notSynced || []).map((c) => String(c.cid)));
+  const ready = uses.subs && data.parts && data.notSynced ? subsReadyForParts(data.parts).filter((s) => !notSyncedCids.has(String(s.cid))) : [];
+  const toSwitch = uses.subs && data.subs ? computeSuboptimalSubs(data.subs).length : 0;
+  const low = new Set(kinds('low_ceruleum', 'low_repair_kits').map((a) => a.subject)).size;
+  const notSynced = kinds('not_synced').length;
+  const houses = kinds('house').length;
+  const setups = kinds('autoretainer').length;
+  const done = data.retainers ? data.retainers.ready : 0;
+  const undercut = data.market && data.market.live && !data.market.live.error && data.market.live.undercut ? data.market.live.undercut.length : 0;
+  const attention = back + alerts.length + ready.length;
+  const badge = (count, text, tone, hover) => (count > 0 ? { text, tone, hover } : null);
+  return {
+    summary: attention > 0
+      ? { text: String(attention), tone: 'tone-warn', hover: `${attention} thing${attention === 1 ? '' : 's'} need${attention === 1 ? 's' : ''} attention` }
+      : { hover: 'Nothing needs you' },
+    subs: badge(back, `${back} back`, 'tone-good', `${back} back and waiting`),
+    routeOpt: badge(toSwitch, `${toSwitch} to switch`, 'tone-warn',
+      `${toSwitch} sub${toSwitch === 1 ? " isn't" : "s aren't"} on the best route for ${toSwitch === 1 ? 'its' : 'their'} rank`),
+    parts: badge(ready.length, `${ready.length} ready`, 'tone-good', readyCountText(ready)),
+    supplies: badge(low, `${low} low`, 'tone-warn', `${plural(low, 'character', 'characters')} low`),
+    roster: badge(notSynced, `${notSynced} not synced`, 'tone-warn', `${plural(notSynced, 'character', 'characters')} no longer synced`),
+    retainers: badge(done, `${done} done`, 'tone-good', `${plural(done, 'venture', 'ventures')} done`),
+    fcDirectory: badge(houses, plural(houses, 'house', 'houses'), 'tone-warn', `${plural(houses, 'house', 'houses')} not entered for a while`),
+    market: badge(undercut, `${undercut} undercut`, 'tone-warn', `${undercut} listing${undercut === 1 ? ' is' : 's are'} undercut on its world`),
+    pcs: badge(setups, String(setups), 'tone-warn', `${plural(setups, 'game', 'games')} without AutoRetainer running`),
+  };
+}
+
+// hidden: the views left out for what the player does not run (Settings → What do you run?). badges: each page's
+// count and hover (useSidebarBadges).
+function SidebarNav({ currentView, onSelect, hidden = [], badges = {} }) {
   return (
     <div className="sidebar">
       {[...new Set(VIEWS.map((v) => v.group))].map((group) => {
@@ -41,8 +116,12 @@ function SidebarNav({ currentView, onSelect, hidden = [] }) {
                 key={v.key}
                 className={`sidebar-button${currentView === v.key ? ' active' : ''}`}
                 onClick={() => onSelect(v.key)}
+                title={(badges[v.key] && badges[v.key].hover) || SIDEBAR_HOVERS[v.key] || undefined}
               >
-                <div>{v.label}</div>
+                <div>
+                  <span className="sidebar-label">{v.label}</span>
+                  {badges[v.key] && badges[v.key].text && <span className={`sidebar-badge ${badges[v.key].tone}`}> · {badges[v.key].text}</span>}
+                </div>
               </button>
             ))}
           </div>
@@ -471,6 +550,7 @@ function App() {
   const hiddenViews = React.useMemo(() => (helperMode
     ? VIEWS.filter((v) => !v.helper).map((v) => v.key)
     : [...playStyle.hidden, ...VIEWS.filter((v) => v.helperOnly).map((v) => v.key)]), [helperMode, playStyle]);
+  const sidebarBadges = useSidebarBadges({ refreshKey, uses: playStyle.uses, off: !appMode || helperMode });
   // A tab left out (after the choice changed) goes back to the first page.
   useEffect(() => {
     if (appMode && hiddenViews.includes(currentView)) setCurrentView(helperMode ? 'helper' : 'summary');
@@ -589,7 +669,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <SidebarNav currentView={currentView} onSelect={setCurrentView} hidden={hiddenViews} />
+      <SidebarNav currentView={currentView} onSelect={setCurrentView} hidden={hiddenViews} badges={sidebarBadges} />
 
       <div className="main-pane" key={lookKey}>
         <div className="header-row">

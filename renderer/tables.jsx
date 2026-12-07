@@ -732,7 +732,7 @@ function tableToRows(table) {
 
 // A name for the export: the tab, and the nearest heading above the table.
 function tableTitle(table) {
-  const tab = document.querySelector('.sidebar-button.active');
+  const tab = document.querySelector('.sidebar-button.active .sidebar-label');
   let heading = null;
   for (let node = table; node && !heading && node !== document.body; node = node.parentElement) {
     for (let sibling = node.previousElementSibling; sibling && !heading; sibling = sibling.previousElementSibling) {
