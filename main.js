@@ -48,6 +48,7 @@ if (FIRST_COPY && !process.argv.includes('--fleet-setup')) {
 
 const gameData = require('./db/game-data');
 const { leaveRemovedOutOfTrends } = require('./db/trends-cleanup');
+const { removeFalseFcPointZeros } = require('./db/fc-points-cleanup');
 const { withClient } = require('./db');
 const { startUpdates } = require('./updater');
 const { readWindowState, writeWindowState, windowOptions, MIN: WINDOW_MIN } = require('./window-state');
@@ -189,6 +190,9 @@ app.whenReady().then(() => {
     async (client) => {
       // (The fleet file is the plugin's to keep: nothing to prepare there. Opening it starts the game data download
       // when there is none yet.)
+      // FC points recorded as 0 by mistake (plugin before 2.7.5), on the database and the fleet file alike.
+      const zeros = await removeFalseFcPointZeros(client).catch((err) => { console.error('Could not remove the false FC points zeros:', err.message); return null; });
+      if (zeros) console.log(`FC points recorded as 0 by mistake taken out of Trends: ${zeros.removed} rows.`);
       if (client.dialect === 'sqlite') return;
       const done = await gameData.prepareTables(client);
       if (done.indexesMade.length || done.analyzed.length) {

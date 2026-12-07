@@ -3,6 +3,14 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.7 - 2026-12-07
+
+### Fixed
+- **Trends: FC points dips taken out.** Before plugin 2.7.5, a Free Company's points were sometimes recorded as 0 for
+  an hour or so (just after AutoRetainer logged a character in), so FC points charts dipped by whole Free Companies and
+  came back. Once, when the app starts, those zeros are taken out of the Trends history: an FC points 0 with real points
+  before and after it. Nothing else is changed, and a Free Company that really has 0 points keeps it.
+
 ## 1.13.6 - 2026-11-28
 
 ### New
