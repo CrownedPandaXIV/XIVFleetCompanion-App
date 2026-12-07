@@ -571,6 +571,26 @@ ipcMain.handle('get-fleet-warnings', async () => {
   });
 });
 
+// The Summary's Needs Attention list, as the plugin's: what needs attention, worst first (fleet_alerts_view: low
+// supplies, FC houses, characters no longer synced, AutoRetainer not running), and for the Supplies box the soonest a
+// character runs out (fleet_summary_view). That one needs the plugin's history tables: without them (an older plugin)
+// it is left out and the rest still shows.
+ipcMain.handle('get-needs-attention', async () => {
+  return withClient(async (client) => {
+    const alerts = (await client.query('SELECT level, kind, subject, detail FROM fleet_alerts_view')).rows;
+    let soonestRunsOutDays = null;
+    try {
+      const [summary] = (await client.query('SELECT soonest_runs_out_days FROM fleet_summary_view')).rows;
+      if (summary && summary.soonest_runs_out_days !== null && summary.soonest_runs_out_days !== undefined) {
+        soonestRunsOutDays = Number(summary.soonest_runs_out_days);
+      }
+    } catch {
+      soonestRunsOutDays = null;
+    }
+    return { success: true, alerts, soonestRunsOutDays };
+  }, (err) => ({ success: false, error: err.message }));
+});
+
 ipcMain.handle('set-craft-enabled', async (event, { cid, subName, enabled } = {}) => {
   return withClient(async (client) => {
     await client.query(

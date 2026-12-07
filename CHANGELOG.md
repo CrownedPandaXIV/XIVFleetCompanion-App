@@ -3,6 +3,22 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.8 - 2026-12-07
+
+### Changed
+- **Summary laid out as the plugin's,** so the two match section for section:
+  - **Needs Attention** at the top: subs back and waiting, subs ready for new parts, then low supplies, FC houses,
+    characters no longer synced and AutoRetainer not running, worst first (the old note at the bottom is now a line here).
+  - **Three boxes,** Subs, Retainers and Supplies, each with buttons to the pages its figures come from:
+    - **Subs:** back, out (the next back counting down), in port, routes to switch and about how much more a day, parts to
+      craft, and **Salvage Held** (was "Fleet-Wide Salvage Total").
+    - **Retainers:** ventures done, retainers with a class, out and back within an hour, without a venture, venture
+      income a day (with market prices when live prices are on), and listings unsold for a while or undercut.
+    - **Supplies (new):** how many characters are low on ceruleum or repair kits, when the first runs out, and the
+      warning settings with "Change in Settings".
+  - **Subs Ready for New Parts,** then **FC Houses Not Entered Recently**, **Low Repair Kits / Ceruleum** and
+    **Retainers Without a Venture**, each only when something is in it, then the trends.
+
 ## 1.13.7 - 2026-12-07
 
 ### Fixed

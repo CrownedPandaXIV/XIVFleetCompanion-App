@@ -55,9 +55,10 @@ module.exports = async (t) => {
   await shot('income-live');
 
   await nav('Summary');
-  await waitFor(`/market: /.test((document.querySelector('.retainers-income-tile') || {}).innerText || '')`, 'the market value on the Summary', 20000);
-  const tile = await ev(`document.querySelector('.retainers-income-tile').innerText`);
-  check(tile.includes('at what a vendor pays') && tile.includes('7,457 (World)') && tile.includes('4,571 (DC)') && tile.includes('4,000 (Region)'),
+  await waitFor(`/Market: /.test((document.querySelector('.retainers-income') || {}).innerText || '')`, 'the market value on the Summary', 20000);
+  const tile = await ev(`document.querySelector('.retainers-income').innerText`);
+  const hover = await ev(`document.querySelector('.retainers-income span[title]').title`);
+  check(/Ventures: [\d,]+ a day/.test(tile) && hover.includes('at what a vendor pays') && tile.includes('7,457 (World)') && tile.includes('4,571 (DC)') && tile.includes('4,000 (Region)'),
     'the Summary shows venture income at vendor and market prices: ' + JSON.stringify(tile));
 
   await nav('Gil & Market');

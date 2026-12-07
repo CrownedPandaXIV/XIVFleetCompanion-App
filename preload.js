@@ -151,6 +151,7 @@ contextBridge.exposeInMainWorld('api', {
   getLowThresholds: () => invoke('settings:get-low-thresholds'),
   saveLowThresholds: (payload) => invoke('settings:save-low-thresholds', payload),
   getFleetWarnings: () => invoke('get-fleet-warnings'),
+  getNeedsAttention: () => invoke('get-needs-attention'),
   getHouseWarnings: () => invoke('get-house-warnings'),
   getCharacterInventory: (cids) => invoke('get-character-inventory', cids),
   getFcList: () => invoke('get-fc-list'),

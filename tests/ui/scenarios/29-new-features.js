@@ -21,7 +21,9 @@ module.exports = async (t) => {
   })`);
   const shownReady = await ev(`document.querySelectorAll('.ready-subs tbody tr').length`);
   check(expectedReady > 0 && shownReady === expectedReady, `Summary lists each sub ready for new parts, and each new sub to build, once (${shownReady} of ${expectedReady})`);
-  check(/sub(s are| is) ready for new parts|new subs? to build/.test(await ev(`document.querySelector('.ready-subs-count').innerText`)), 'with how many of each: ' + await ev(`document.querySelector('.ready-subs-count').innerText`));
+  // How many of each, under Needs Attention (as the plugin's Summary).
+  const readyLine = await ev(`([...document.querySelectorAll('.needs-attention div')].find(d => d.innerText.endsWith('(Parts page)')) || {}).innerText || ''`);
+  check(/sub(s are| is) ready for new parts|new subs? to build/.test(readyLine), 'with how many of each, under Needs Attention: ' + readyLine);
   check(/\((spare in .+|to craft)\)/.test(await ev(`(document.querySelector('.ready-subs tbody tr') || {}).innerText || ''`)), 'each part says where a spare is or that it is to craft');
 
   // ---- Supplies: ceruleum from FC credits, per FC, per account and for the fleet ----

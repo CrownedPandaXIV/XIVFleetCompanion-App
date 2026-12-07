@@ -23,13 +23,14 @@ module.exports = async (t) => {
 
   // Worked out: the test fleet has subs and retainers, so everything shows.
   await nav('Summary');
-  await waitFor(`!!document.querySelector('.summary-retainers .retainers-idle-tile')`, 'the Summary retainers section', 20000);
+  await waitFor(`!!document.querySelector('.retainers-box')`, 'the Summary Retainers box', 20000);
   check((await tabs()).includes('Salvage') && (await tabs()).includes('Retainers'), 'with subs and retainers, every tab shows');
-  check(await ev(`document.body.innerText.includes('Fleet-Wide Salvage Total') && document.body.innerText.includes('Low Repair kits / Ceruleum')`),
-    'the Summary shows the subs sections');
-  await waitFor(`!document.querySelector('.retainers-idle-tile').innerText.includes('—')`, 'the retainer counts');
-  const idle = await ev(`document.querySelector('.retainers-idle-tile').innerText`);
-  check(/Without a Venture\n\d+\nof \d+ retainers with a class/.test(idle), 'the Summary shows retainers without a venture: ' + JSON.stringify(idle));
+  await waitFor(`document.body.innerText.includes('Salvage Held')`, 'the salvage held', 20000);
+  check(await ev(`!!document.querySelector('.subs-now-tile') && !!document.querySelector('.supplies-box')`),
+    'the Summary shows the Subs and Supplies boxes');
+  await waitFor(`!!document.querySelector('.retainers-box .retainers-total')`, 'the retainer counts');
+  const idle = await ev(`document.querySelector('.retainers-box').innerText`);
+  check(/\d+ retainers? with a class/.test(idle) && /\d+ without a venture/.test(idle), 'the Retainers box shows retainers with a class and without a venture: ' + JSON.stringify(idle));
   await shot('summary-both');
 
   // Retainers only.
@@ -38,8 +39,8 @@ module.exports = async (t) => {
   check(!['Salvage', 'Subs', 'Supplies', 'Parts', 'Route Optimization'].some((x) => r.includes(x)) && r.includes('Retainers') && r.includes('Income'),
     'retainers only: the sub tabs are left out: ' + JSON.stringify(r));
   await nav('Summary');
-  await waitFor(`!!document.querySelector('.summary-retainers')`, 'the Summary');
-  check(await ev(`!document.body.innerText.includes('Fleet-Wide Salvage Total') && !document.body.innerText.includes('Low Repair kits') && !document.querySelector('.ready-subs')`),
+  await waitFor(`!!document.querySelector('.retainers-box')`, 'the Summary');
+  check(await ev(`!document.body.innerText.includes('Salvage Held') && !document.querySelector('.supplies-box') && !document.querySelector('.low-supplies') && !document.querySelector('.ready-subs')`),
     'the Summary leaves out the subs sections');
   await shot('summary-retainers');
   await nav('Income');
@@ -52,8 +53,8 @@ module.exports = async (t) => {
   const s = await tabs();
   check(!s.includes('Retainers') && s.includes('Salvage') && s.includes('Subs'), 'subs only: the Retainers page is left out: ' + JSON.stringify(s));
   await nav('Summary');
-  await waitFor(`document.body.innerText.includes('Fleet-Wide Salvage Total')`, 'the Summary');
-  check(await ev(`!document.querySelector('.summary-retainers')`), 'the Summary leaves out the retainers section');
+  await waitFor(`document.body.innerText.includes('Salvage Held')`, 'the Summary');
+  check(await ev(`!document.querySelector('.retainers-box') && !document.querySelector('.idle-retainers')`), 'the Summary leaves out the Retainers box and table');
   await nav('Gil & Market');
   await waitFor(`!!document.querySelector('.market-accounts')`, 'Gil & Market');
   check(await ev(`!document.body.innerText.includes('Listings Unsold for a While')`), 'Gil & Market leaves out the listings');

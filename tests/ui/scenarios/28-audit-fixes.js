@@ -36,9 +36,11 @@ module.exports = async (t) => {
   await shot('roster-not-synced');
 
   await nav('Summary');
-  await waitFor(`!!document.querySelector('.not-synced-note')`, 'the not synced note', 20000);
-  const note = await ev(`document.querySelector('.not-synced-note').innerText`);
-  check(/^Not counted: 1 character is no longer synced while the rest of their account is \(Hana Kitteh 7 for 3 days\)/.test(note), 'Summary names it: ' + note);
+  // Named under Needs Attention, as the plugin's Summary (fleet_alerts_view).
+  const hanaLine = `[...document.querySelectorAll('.needs-attention div')].find(d => d.innerText.startsWith('Hana Kitteh 7'))`;
+  await waitFor(`!!${hanaLine}`, 'the not synced line', 20000);
+  const note = await ev(`${hanaLine}.innerText`);
+  check(/^Hana Kitteh 7 \(.+\): no longer synced \(\d+ h behind its account\)/.test(note), 'Summary names it under Needs Attention: ' + note);
   const hanaRows = await ev(`[...document.querySelectorAll('table tbody tr')].filter(r => [...r.children].some(td => td.innerText.trim() === 'Hana Kitteh 7')).map(r => r.closest('table').className + ': ' + r.innerText)`);
   check(hanaRows.length === 0, 'and does not list its old low supplies or subs: ' + JSON.stringify(hanaRows));
 
