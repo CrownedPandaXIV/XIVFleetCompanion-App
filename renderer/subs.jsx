@@ -229,12 +229,12 @@ const SUB_COLUMN_DEFS = [
   { key: 'speed', label: 'Speed', cell: (s) => (s.speed === '' ? '—' : s.speed), sort: (r) => (r.speed === '' ? null : r.speed) },
   { key: 'range', label: 'Range', cell: (s) => (s.range === '' ? '—' : s.range), sort: (r) => (r.range === '' ? null : r.range) },
   { key: 'currentRoute', label: 'Current route', cell: (s) => <RouteCell sub={s} />, sort: (r) => (r.current_route ? `${r.current_map ? r.current_map.id : 0}|${r.current_route}` : null) },
-  { key: 'currentGilDay', label: 'Current gil/day', cell: (s) => <GilDay value={s.current_gil_day} />, sort: (r) => (typeof r.current_gil_day === 'number' ? r.current_gil_day : null) },
+  { key: 'currentGilDay', label: 'Current gil/day', cell: (s) => <GilDay value={s.current_gil_day} why={ROUTES_NO_CURRENT_GIL} />, sort: (r) => (typeof r.current_gil_day === 'number' ? r.current_gil_day : null) },
   // Green when it's on it, amber when it isn't (Route Optimization lists those).
   { key: 'targetRoute', label: 'Target route', cell: (s) => (s.target_route
     ? <React.Fragment><span className={s.target_route === s.current_route ? 'tone-good' : 'tone-warn'} title={s.target_route === s.current_route ? undefined : 'Not on this route now: see Route Optimization.'}>{s.target_route}</span><FightClubBlocked blocked={s.target_blocked} /></React.Fragment>
     : <span className="dim">—</span>), sort: (r) => r.target_route || null },
-  { key: 'targetGilDay', label: 'Target gil/day', cell: (s) => <GilDay value={s.target_gil_day} />, sort: (r) => (typeof r.target_gil_day === 'number' ? r.target_gil_day : null) },
+  { key: 'targetGilDay', label: 'Target gil/day', cell: (s) => <GilDay value={s.target_gil_day} why={ROUTES_NO_TARGET_GIL} />, sort: (r) => (typeof r.target_gil_day === 'number' ? r.target_gil_day : null) },
   { key: 'planner', label: 'Voyage Planner', cell: (s, ctx) => (ctx && ctx.onOpenPlanner
     ? <button type="button" className="link-button" onClick={() => ctx.onOpenPlanner(s.cid, s.sub_name)} title="Open this sub's build and route in Sub Calculator → Voyage Planner.">Open in Voyage Planner</button>
     : null) },

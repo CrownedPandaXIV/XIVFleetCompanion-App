@@ -43,6 +43,7 @@ All notable changes to the app are recorded here. Versions follow
   green; and a line on where the builds and parts come from. On Detail, a sub not built yet shows **"new"** as its rank,
   and the Status is green when a spare or another sub's old part covers it (a reused part says whose on hover) and
   amber when it needs crafting.
+- **Subs: a blank Current gil/day or Target gil/day says why on hover,** as the plugin's and Route Optimization.
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 
