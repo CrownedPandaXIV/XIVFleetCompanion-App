@@ -33,12 +33,20 @@ function groupNeedsByCharacter(rows) {
 const PARTS_DETAIL_COLUMN_DEFS = [
   { key: 'sub', label: 'Sub', locked: true, cell: (n) => n.sub_name, sort: (r) => r.sub_name },
   { key: 'character', label: 'Character', default: false, cell: (n) => <CharacterName name={n.character_name} world={n.world} />, sort: (r) => r.character_name },
-  { key: 'rank', label: 'Rank', cell: (n) => n.rank, sort: (r) => r.rank },
+  // A sub not built yet shows "new" (as the plugin's).
+  { key: 'rank', label: 'Rank', cell: (n) => (Number(n.rank) > 0 ? n.rank : <span className="dim" title="A sub not built yet: its first build.">new</span>), sort: (r) => r.rank },
   // The class, then the slot ("Shark Hull"), as the plugin's.
   { key: 'needed', label: 'Needed', cell: (n) => needsLabel(n), sort: (r) => needsLabel(r) },
   { key: 'slot', label: 'Slot', cell: (n) => n.slot, sort: (r) => r.slot },
-  { key: 'status', label: 'Status', cell: (n) => partStatus(n), sort: (r) => partStatus(r) }
+  { key: 'status', label: 'Status', cell: (n) => <PartStatusCell need={n} />, sort: (r) => partStatus(r) }
 ];
+
+// Covered (a spare, or another sub's old part) in green, to craft in amber; a reused part says whose (as the plugin's).
+function PartStatusCell({ need }) {
+  if (!need.spare_location) return <span className="tone-warn">{partStatus(need)}</span>;
+  const title = need.recycled_from ? `When ${need.recycled_from} gets its new ${need.slot}, its old one can go on ${need.sub_name}.` : undefined;
+  return <span className="tone-good" title={title}>{partStatus(need)}</span>;
+}
 // With Look ahead on: when each part is due (its sub's next build), or now.
 const PARTS_DETAIL_AHEAD_COLUMN_DEFS = [
   ...PARTS_DETAIL_COLUMN_DEFS,
@@ -512,7 +520,7 @@ function PartsView({ refreshKey }) {
   const [rulesChanged, setRulesChanged] = useState(0);
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(null);
-  const [subView, setSubView] = useState('summary'); // summary | detail | shopping
+  const [subView, setSubView] = useState('summary'); // summary | detail | shopping | rules
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
   // Look ahead: also the parts of builds coming up within this many days (0: only what is needed now). Per PC.
   const [aheadDays, setAheadDays] = useState(() => {
@@ -540,31 +548,6 @@ function PartsView({ refreshKey }) {
     withStatus ? partStatus(r) : null);
   const partsDetailRows = partsDetailCols.rows && partsDetailCols.rows.filter((r) => partMatches(r, true));
   const partsDetailSortOnClick = (col) => partsDetailSort.handleSortClick(col, groupByAccountEnabled, setGroupByAccountEnabled);
-  const [showRules, setShowRules] = useState(() => {
-    const saved = localStorage.getItem('partsRulesPanelVisible');
-    return saved === null ? true : saved === 'true';
-  });
-  // The rules panel's width: at least 180px, and never so wide that the parts table has less than 320px left.
-  // (The room is the page's own, beside the app's sidebar; the window's width until the page is drawn.)
-  const pageRef = useRef(null);
-  const clampRulesWidth = (w) => {
-    const room = pageRef.current ? pageRef.current.clientWidth : window.innerWidth;
-    return Math.max(180, Math.min(Number.isFinite(w) ? w : 420, room - 320));
-  };
-  const [rulesPanelWidth, setRulesPanelWidth] = useState(() => {
-    const saved = localStorage.getItem('partsRulesPanelWidth');
-    return clampRulesWidth(saved === null ? 420 : Number(saved));
-  });
-  const draggingRef = useRef(false);
-
-  useEffect(() => {
-    localStorage.setItem('partsRulesPanelVisible', String(showRules));
-  }, [showRules]);
-
-  useEffect(() => {
-    localStorage.setItem('partsRulesPanelWidth', String(rulesPanelWidth));
-  }, [rulesPanelWidth]);
-
   useEffect(() => {
     let current = true;
     window.api.getPartsNeeded({ aheadDays }).then((result) => {
@@ -579,42 +562,26 @@ function PartsView({ refreshKey }) {
     return () => { current = false; };
   }, [refreshKey, aheadDays, rulesChanged]);
 
-  // Plain mouse-drag resize, clamped (clampRulesWidth) so neither the panel nor the parts table becomes unusable;
-  // remembered on this PC. A smaller window brings a wide panel back within the window.
-  useEffect(() => {
-    function handleMouseMove(e) {
-      if (!draggingRef.current) return;
-      setRulesPanelWidth(clampRulesWidth(window.innerWidth - e.clientX));
-    }
-    function handleResize() {
-      setRulesPanelWidth((w) => clampRulesWidth(w));
-    }
-    window.addEventListener('resize', handleResize);
-    function handleMouseUp() {
-      draggingRef.current = false;
-    }
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseup', handleMouseUp);
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  // Once the page is drawn (after loading), its own room is known: bring a remembered width within it.
-  const drawn = rows !== null;
-  useEffect(() => {
-    if (drawn) setRulesPanelWidth((w) => clampRulesWidth(w));
-  }, [drawn]);
-
   if (error && rows === null) return <div className="error">Failed to load: {error}</div>;
   if (rows === null) return <div className="status">Loading...</div>;
 
+  // The heading, as the plugin's: every part needed (Look ahead's too), how many to craft, and the subs ready for them now.
+  const toCraft = rows.filter((r) => !r.spare_location).length;
+  const comingUp = rows.filter((r) => r.due_at !== null && r.due_at !== undefined).length;
+  const readyText = readyCountText(subsReadyForParts(rows.filter((r) => r.due_at === null || r.due_at === undefined)));
+
   return (
-    <div ref={pageRef} style={{ display: 'flex', alignItems: 'flex-start' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
+    <div>
         {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
+        <h2 className="routes-heading">
+          {rows.length === 0 ? 'Every sub has the build it should have.'
+            : `${rows.length} part${rows.length === 1 ? '' : 's'} needed, ${toCraft} to craft${comingUp > 0 ? ` (${comingUp} for builds coming up)` : ''}`}
+        </h2>
+        {readyText && <div className="routes-gain tone-good">{readyText}</div>}
+        <div className="supplies-note">
+          From each sub's Sub Rules, or Fight Club's best build from rank 85 for a sub with Fight Club builds ticked (both set below and on the
+          Subs page, or in the plugin). Spares in bags, retainers and the FC chest are used first, then the parts other subs give up when upgraded.
+        </div>
         <div className="controls">
           <button onClick={() => setSubView('summary')} className={`sub-tab${subView === 'summary' ? ' active' : ''}`} aria-pressed={subView === 'summary'}>
             Summary
@@ -624,6 +591,9 @@ function PartsView({ refreshKey }) {
           </button>{' '}
           <button onClick={() => setSubView('shopping')} className={`sub-tab${subView === 'shopping' ? ' active' : ''}`} aria-pressed={subView === 'shopping'}>
             Shopping List
+          </button>{' '}
+          <button onClick={() => setSubView('rules')} className={`sub-tab${subView === 'rules' ? ' active' : ''}`} aria-pressed={subView === 'rules'}>
+            Sub Rules
           </button>
           <label style={{ marginLeft: '16px', whiteSpace: 'nowrap' }} title={LOOK_AHEAD_HELP}>
             Look ahead{' '}
@@ -648,12 +618,9 @@ function PartsView({ refreshKey }) {
           )}
           {subView === 'detail' && <span style={{ marginLeft: '16px' }}><ColumnPicker cols={partsDetailCols} /></span>}
           <FilterBox page="parts" value={partsFilter} onChange={setPartsFilter} />
-          {subView !== 'shopping' && (
-            <button style={{ marginLeft: '16px' }} onClick={() => setShowRules((v) => !v)}>
-              {showRules ? 'Hide Rules' : 'Show Rules'}
-            </button>
-          )}
         </div>
+
+        {subView === 'rules' && <SubRulesPanel refreshKey={refreshKey} onChanged={() => setRulesChanged((n) => n + 1)} />}
 
         {subView === 'summary' && <PartsSummaryTable rows={rows.filter((r) => partMatches(r, false))} aheadDays={aheadDays} />}
 
@@ -690,23 +657,6 @@ function PartsView({ refreshKey }) {
           groupNeedsByCharacter(partsDetailRows).map(([characterLabel, needs]) => (
             <PartsDetailTable key={characterLabel} characterLabel={characterLabel} needs={needs} cols={partsDetailCols} onSortClick={partsDetailSortOnClick} />
           ))}
-      </div>
-
-      {showRules && subView !== 'shopping' && (
-        <React.Fragment>
-          <div
-            onMouseDown={() => {
-              draggingRef.current = true;
-            }}
-            title="Drag to resize"
-            style={{ width: '6px', alignSelf: 'stretch', cursor: 'col-resize', background: 'var(--border-strong)', flexShrink: 0 }}
-          />
-          <div style={{ width: `${rulesPanelWidth}px`, minWidth: '180px', flexShrink: 0, overflowX: 'auto' }}>
-            <h2 style={{ padding: '0 0 8px' }}>Sub Rules</h2>
-            <SubRulesPanel refreshKey={refreshKey} onChanged={() => setRulesChanged((n) => n + 1)} />
-          </div>
-        </React.Fragment>
-      )}
     </div>
   );
 }

@@ -26,6 +26,27 @@ module.exports = async (t) => {
   const others = newSub.filter((r) => r.slot !== 'Hull');
   check(others.every((r) => r.status === 'Needs Crafting'), 'its other three parts need crafting: ' + others.map((r) => r.status).join(', '));
   check(statuses.filter((s) => s.startsWith('Reuse:')).length === 1, 'only the one old part is reused');
+
+  // As the plugin's: the new sub's rank reads "new" (dimmed, with a hover); covered parts are green (a reused one says
+  // whose), parts to craft amber; the heading counts the parts and the subs ready for them.
+  const cells = await ev(`(() => {
+    const heads = [...document.querySelector('thead').querySelectorAll('th')].map((th) => th.innerText.trim().toLowerCase().replace(/[\u25B2\u25BC]/g, '').trim());
+    const at = (name) => heads.indexOf(name);
+    return [...document.querySelectorAll('tbody tr')].filter((tr) => tr.children[at('sub')] && tr.children[at('sub')].innerText.trim() === 'Submersible-4')
+      .map((tr) => { const rank = tr.children[at('rank')].querySelector('span'); const status = tr.children[at('status')].querySelector('span');
+        return { slot: tr.children[at('slot')].innerText.trim(), rank: rank && rank.innerText, rankDim: !!rank && rank.className === 'dim', rankTitle: rank && rank.title,
+          status: status && status.className, statusTitle: status && status.title }; });
+  })()`);
+  check(cells.length === 4 && cells.every((r) => r.rank === 'new' && r.rankDim && r.rankTitle === 'A sub not built yet: its first build.'), 'the new sub\'s rank reads "new", dimmed, with a hover');
+  const hullCell = cells.find((r) => r.slot === 'Hull') || {};
+  check(hullCell.status === 'tone-good' && /^When Sub[1-3] gets its new Hull, its old one can go on Submersible-4\.$/.test(hullCell.statusTitle),
+    `the reused hull is green and says whose: ${hullCell.statusTitle}`);
+  check(cells.filter((r) => r.slot !== 'Hull').every((r) => r.status === 'tone-warn' && !r.statusTitle), 'the parts to craft are amber');
+  const heading = await ev(`document.querySelector('.routes-heading').innerText`);
+  check(/^\d+ parts needed, \d+ to craft$/.test(heading), `the heading counts the parts: ${heading}`);
+  check(await ev(`!!document.querySelector('.routes-gain') && document.querySelector('.routes-gain').innerText.includes('1 new sub to build')`), 'the ready line counts the new sub');
+  check(JSON.stringify(await ev(`[...document.querySelectorAll('button.sub-tab')].map((b) => b.innerText.trim())`)) === JSON.stringify(['Summary', 'Detail', 'Shopping List', 'Sub Rules']),
+    'the tabs: Summary, Detail, Shopping List, Sub Rules');
 };
 
 module.exports.before = async (db) => {

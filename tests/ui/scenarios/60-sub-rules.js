@@ -11,9 +11,10 @@ module.exports = async (t) => {
     if (!b) throw new Error('no ' + ${JSON.stringify(text)}); b.click(); return true; })()`);
   const buttons = (i) => ev(`[...${rows}[${i}].querySelectorAll('button')].map((b) => b.innerText.trim())`);
 
-  await ev(`localStorage.setItem('partsRulesPanelVisible', 'true')`);
   await nav('Summary');
   await nav('Parts');
+  await waitFor(`[...document.querySelectorAll('button.sub-tab')].some((b) => b.innerText.trim() === 'Sub Rules')`, 'the Parts tabs', 20000);
+  await ev(`[...document.querySelectorAll('button.sub-tab')].find((b) => b.innerText.trim() === 'Sub Rules').click()`);
   await waitFor(`document.querySelectorAll('.sub-rules tbody tr').length > 0`, 'the Sub Rules', 20000);
   const saved = (await ranks()).length;
 

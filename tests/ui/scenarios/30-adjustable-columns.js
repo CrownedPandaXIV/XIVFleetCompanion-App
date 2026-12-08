@@ -51,9 +51,11 @@ module.exports = async (t) => {
   await clickText('button.sub-tab', 'Retainer Ventures');
   await visit('Retainer Ventures', `!!document.querySelector('.venture-income')`);
 
-  // Parts: Summary, Detail (with the Sub Rules beside them) and the Shopping List.
+  // Parts: Summary, Detail, the Shopping List and the Sub Rules.
   await nav('Parts');
-  await visit('Parts summary and Sub Rules', `document.querySelectorAll('table').length >= 2`);
+  await visit('Parts summary', `document.querySelectorAll('table').length >= 1`);
+  await clickText('button.sub-tab', 'Sub Rules');
+  await visit('Sub Rules', `!!document.querySelector('.sub-rules table')`);
   await clickText('button', 'Detail');
   await visit('Parts detail', `document.querySelectorAll('tbody tr').length > 3`);
   await clickText('button', 'Shopping List');

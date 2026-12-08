@@ -37,6 +37,12 @@ All notable changes to the app are recorded here. Versions follow
   none is), "Switching them all would make about N more gil a day", a line on what the page lists, a **Rank** column,
   the map's number before the current route (its name on hover, as on Subs), and why a blank Current gil/day, Target
   gil/day or Gil/day gain is blank, on hover.
+- **Parts, as the plugin's:** tabs **Summary, Detail, Shopping List, Sub Rules** (the Sub Rules are now a tab, no longer a
+  panel beside the tables, so Show/Hide Rules is gone); a heading with how many parts are needed and how many to craft
+  (and how many for builds coming up), or "Every sub has the build it should have."; the subs ready for new parts in
+  green; and a line on where the builds and parts come from. On Detail, a sub not built yet shows **"new"** as its rank,
+  and the Status is green when a spare or another sub's old part covers it (a reused part says whose on hover) and
+  amber when it needs crafting.
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 
