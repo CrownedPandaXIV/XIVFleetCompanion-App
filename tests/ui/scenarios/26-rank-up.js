@@ -16,6 +16,8 @@ const BEX = '18014498578000001';
 let sub1ReturnTime = null;
 let otherReturnTimes = [];
 
+const characterRows = require('../character-rows');
+
 module.exports = async (t) => {
   const { ev, sleep, waitFor, check, nav, shot } = t;
   await ev(`window.localStorage.clear()`);
@@ -30,11 +32,7 @@ module.exports = async (t) => {
   check(iRank > 0 && iBuild === iRank + 1 && heads[iRank - 1] === 'rank', 'Next rank and Next build follow Rank: ' + heads.join(', '));
 
   const subRow = (character, sub) => ev(`(() => {
-    const group = [...document.querySelectorAll('.account-group')].find(g => {
-      const h = g.querySelector('h2');
-      return h && new RegExp('^' + ${JSON.stringify(character)} + '(\\\\D|$)').test(h.innerText.trim());
-    });
-    const tr = group && [...group.querySelectorAll('tbody tr')].find(r => r.children[0].innerText.trim() === ${JSON.stringify(sub)});
+    const tr = ${characterRows(character)}.find(r => r.children[${heads.indexOf('sub')}].innerText.trim() === ${JSON.stringify(sub)});
     return tr ? [...tr.children].map(td => ({ text: td.innerText.trim(), title: (td.querySelector('[title]') || td).title })) : null;
   })()`);
 

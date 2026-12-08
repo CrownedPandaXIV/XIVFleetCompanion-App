@@ -48,24 +48,6 @@ function SubStatusCell({ returnTime }) {
   return formatCountdown(returnEpoch - nowEpoch);
 }
 
-// Groups rows by character WITHOUT re-sorting - order of first
-// appearance in the (already sort_index-ordered) row list is preserved,
-// same reasoning as before. Plain function, not a hook, so it can be
-// called once for the whole list OR once per account sub-group.
-function groupSubsByCharacter(rows) {
-  const order = [];
-  const groups = {};
-  for (const row of rows) {
-    const key = `${row.character_name} (${row.world})`;
-    if (!groups[key]) {
-      groups[key] = [];
-      order.push(key);
-    }
-    groups[key].push(row);
-  }
-  return order.map((key) => [key, groups[key]]);
-}
-
 // Rank displayed as rank.progress (e.g. "68.81" = rank 68, 81% of the
 // way to 69), matching AutoRetainer's own in-game display convention.
 // Progress omitted if unknown (rank blank/null).
@@ -214,11 +196,13 @@ function RepairDueCell({ due }) {
   return <span className={due.voyages <= 1 ? 'tone-warn' : undefined} title={title}>{due.voyages} voyage{due.voyages === 1 ? '' : 's'}</span>;
 }
 
-// The Subs page's own columns. Character and World are "context" columns: shown automatically when the tab is
-// sorted (one flat table), and available to add in the per-character view.
+// The Subs page's own columns: one table (per account while grouped), as the plugin's. The character is named once,
+// on its first sub (while the table isn't sorted by a column), with its account on hover.
 const SUB_COLUMN_DEFS = [
+  { key: 'character', label: 'Character', locked: true, cell: (s) => (s.sameCharacterAbove ? '' : (
+      <span title={s.account_label ? `Account: ${s.account_label}` : undefined}><CharacterName name={s.character_name} world={s.world} /></span>
+    )), sort: (r) => r.character_name },
   { key: 'sub', label: 'Sub', locked: true, cell: (s) => s.sub_name, sort: (r) => r.sub_name },
-  { key: 'character', label: 'Character', default: false, cell: (s) => <CharacterName name={s.character_name} world={s.world} />, sort: (r) => r.character_name },
   { key: 'status', label: 'Status', cell: (s) => <SubStatusCell returnTime={s.return_time} />, sort: (r) => (Number(r.return_time) > 0 ? Number(r.return_time) : null) },
   // The rank, with a thin bar for how far to the next.
   { key: 'rank', label: 'Rank', cell: (s) => <><RankBar pct={s.rank_progress_pct} rank={s.rank} />{formatRank(s.rank, s.rank_progress_pct)}</>, sort: (r) => r.rank + (Number(r.rank_progress_pct) || 0) / 100 },
@@ -246,33 +230,19 @@ const SUB_COLUMN_DEFS = [
 // Master-list columns the Subs page already has of its own.
 const SUB_DUPLICATE_EXTRAS = ['x_world'];
 
-function SubTable({ characterLabel, subs, cols, onToggleCraft, onOpenPlanner, onSortClick }) {
-  return (
-    <div className="account-group">
-      <h2>{characterLabel} <span className="count">({subs.length})</span></h2>
-      <table>
-        <thead>
-          <tr><ColumnHeadCells cols={cols} onSortClick={onSortClick} /></tr>
-        </thead>
-        <tbody>
-          {subs.map((sub) => (
-            <tr key={sub.sub_name}><ColumnBodyCells cols={cols} row={sub} ctx={{ onToggleCraft, onOpenPlanner }} /></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function FlatSubTable({ rows, cols, sortColumn, sortDirection, onSortClick, onToggleCraft, onOpenPlanner }) {
+// One table of subs; each character named once, on its first sub, while not sorted by a column.
+function SubsTable({ rows, cols, sort, onSortClick, onToggleCraft, onOpenPlanner }) {
   return (
     <table>
       <thead>
-        <tr><ColumnHeadCells cols={cols} sortColumn={sortColumn} sortDirection={sortDirection} onSortClick={onSortClick} /></tr>
+        <tr><ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={onSortClick} /></tr>
       </thead>
       <tbody>
-        {rows.map((sub) => (
-          <tr key={`${sub.cid}-${sub.sub_name}`}><ColumnBodyCells cols={cols} row={sub} ctx={{ onToggleCraft, onOpenPlanner }} /></tr>
+        {rows.map((sub, i) => (
+          <tr key={`${sub.cid}-${sub.sub_name}`}>
+            <ColumnBodyCells cols={cols} row={{ ...sub, sameCharacterAbove: !sort.sortColumn && i > 0 && String(rows[i - 1].cid) === String(sub.cid) }}
+              ctx={{ onToggleCraft, onOpenPlanner }} />
+          </tr>
         ))}
       </tbody>
     </table>
@@ -327,9 +297,7 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
     excludeExtras: SUB_DUPLICATE_EXTRAS,
     rows,
     idOf: (r) => r.cid,
-    refreshKey,
-    contextKeys: ['character'],
-    contextActive: !!subSort.sortColumn
+    refreshKey
   });
   // The Filter box, as the plugin's: character, sub, account and build.
   const [subsFilter, setSubsFilter] = usePageFilter('subs');
@@ -376,6 +344,9 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
   if (rows.length === 0) return <div className="status">No built submarines found.</div>;
 
   const subSortOnClick = (col) => subSort.handleSortClick(col, groupByAccountEnabled, setGroupByAccountEnabled);
+  const table = (shown) => (
+    <SubsTable rows={shown} cols={subCols} sort={subSort} onSortClick={subSortOnClick} onToggleCraft={handleToggleCraft} onOpenPlanner={onOpenPlanner} />
+  );
 
   return (
     <div>
@@ -408,32 +379,17 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
 
       {subRows.length === 0 && <div className="status">Nothing matches.</div>}
 
-      {subSort.sortColumn && (
-        <FlatSubTable
-          rows={applyColumnSort(subRows, subSort.sortColumn, subSort.sortDirection, subCols.accessors)}
-          cols={subCols}
-          sortColumn={subSort.sortColumn}
-          sortDirection={subSort.sortDirection}
-          onSortClick={subSortOnClick}
-          onToggleCraft={handleToggleCraft}
-          onOpenPlanner={onOpenPlanner}
-        />
-      )}
+      {subRows.length > 0 && subSort.sortColumn && table(applyColumnSort(subRows, subSort.sortColumn, subSort.sortDirection, subCols.accessors))}
 
-      {!subSort.sortColumn && groupByAccountEnabled &&
-        groupByAccount(subRows).map((accountGroup) => (
-          <div key={accountGroup.label}>
-            <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{accountGroup.label}</h1>
-            {groupSubsByCharacter(accountGroup.rows).map(([characterLabel, subs]) => (
-              <SubTable key={characterLabel} characterLabel={characterLabel} subs={subs} cols={subCols} onToggleCraft={handleToggleCraft} onOpenPlanner={onOpenPlanner} onSortClick={subSortOnClick} />
-            ))}
+      {subRows.length > 0 && !subSort.sortColumn && groupByAccountEnabled &&
+        groupByAccount(subRows).map((group) => (
+          <div key={group.label} className="account-group">
+            <h2>{group.label} <span className="count">· {group.rows.length} sub{group.rows.length === 1 ? '' : 's'}</span></h2>
+            {table(group.rows)}
           </div>
         ))}
 
-      {!subSort.sortColumn && !groupByAccountEnabled &&
-        groupSubsByCharacter(subRows).map(([characterLabel, subs]) => (
-          <SubTable key={characterLabel} characterLabel={characterLabel} subs={subs} cols={subCols} onToggleCraft={handleToggleCraft} onOpenPlanner={onOpenPlanner} onSortClick={subSortOnClick} />
-        ))}
+      {subRows.length > 0 && !subSort.sortColumn && !groupByAccountEnabled && table(subRows)}
     </div>
   );
 }

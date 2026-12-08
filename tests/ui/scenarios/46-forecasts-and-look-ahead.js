@@ -8,6 +8,8 @@ const BEX = '18014498578000001';
 const BEX_NAME = 'Bex Kitteh 1';
 let sub3ReturnTime = null;
 
+const characterRows = require('../character-rows');
+
 module.exports = async (t) => {
   const { ev, waitFor, check, nav, clickText, shot, query } = t;
   await ev(`window.localStorage.clear()`);
@@ -29,15 +31,12 @@ module.exports = async (t) => {
   await waitFor(`[...document.querySelectorAll('button')].some(b => b.innerText.trim() === 'Detail')`, 'the Parts page', 20000);
   await clickText('.controls button', 'Detail');
   const bexRows = () => ev(`(() => {
-    const group = [...document.querySelectorAll('.account-group')].find(g => {
-      const h = g.querySelector('h2');
-      return h && new RegExp('^' + ${JSON.stringify(BEX_NAME)} + '(\\\\D|$)').test(h.innerText.trim());
-    });
-    if (!group) return null;
-    const heads = [...group.querySelectorAll('thead th')].map(th => th.innerText.trim().replace(/[\\u25B2\\u25BC]/g, '').trim().toLowerCase());
-    return [...group.querySelectorAll('tbody tr')].map(tr => Object.fromEntries([...tr.children].map((td, i) => [heads[i], td.innerText.trim()])));
+    const rows = ${characterRows(BEX_NAME)};
+    if (!rows.length) return null;
+    const heads = [...document.querySelector('thead').querySelectorAll('th')].map(th => th.innerText.trim().replace(/[\\u25B2\\u25BC]/g, '').trim().toLowerCase());
+    return rows.map(tr => Object.fromEntries([...tr.children].map((td, i) => [heads[i], td.innerText.trim()])));
   })()`);
-  await waitFor(`[...document.querySelectorAll('.account-group h2')].some(h => h.innerText.startsWith(${JSON.stringify(BEX_NAME)}))`, "Bex's parts", 20000);
+  await waitFor(`${characterRows(BEX_NAME)}.length > 0`, "Bex's parts", 20000);
   const before = await bexRows();
   check(before && !before.some((r) => r.sub === 'Sub3' && /Unkiu/.test(r.needed)), 'Now only: no Unkiu parts yet');
   check(before && before.every((r) => !('due' in r)), 'Now only: no Due column');

@@ -6,6 +6,8 @@
 // Target route picks the most gil a day after repair kits: O-J-Z.
 const BEX_NAME = 'Bex Kitteh 1';
 
+const characterRows = require('../character-rows');
+
 module.exports = async (t) => {
   const { ev, waitFor, check, nav } = t;
   await ev(`window.localStorage.clear()`);
@@ -15,11 +17,7 @@ module.exports = async (t) => {
   const heads = await ev(`[...document.querySelector('thead').querySelectorAll('th')].map(th => th.innerText.trim().toLowerCase().replace(/[\\u25B2\\u25BC]/g, '').trim())`);
   const col = (name) => heads.indexOf(name);
   const subRow = (sub) => ev(`(() => {
-    const group = [...document.querySelectorAll('.account-group')].find(g => {
-      const h = g.querySelector('h2');
-      return h && new RegExp('^' + ${JSON.stringify(BEX_NAME)} + '(\\\\D|$)').test(h.innerText.trim());
-    });
-    const tr = group && [...group.querySelectorAll('tbody tr')].find(r => r.children[0].innerText.trim() === ${JSON.stringify(sub)});
+    const tr = ${characterRows(BEX_NAME)}.find(r => r.children[${heads.indexOf('sub')}].innerText.trim() === ${JSON.stringify(sub)});
     return tr ? [...tr.children].map(td => ({ text: td.innerText.trim(), title: (td.querySelector('.next-build') || td).title })) : null;
   })()`);
 

@@ -31,9 +31,8 @@ module.exports = async (t) => {
     },
     {
       name: 'Subs', nav: 'Subs',
-      default: ['sub', 'status', 'rank', 'next rank', 'next build', 'build', 'repair in', 'speed', 'range', 'current route', 'current gil/day', 'target route', 'target gil/day', 'voyage planner', 'fight club builds'],
+      default: ['character', 'sub', 'status', 'rank', 'next rank', 'next build', 'build', 'repair in', 'speed', 'range', 'current route', 'current gil/day', 'target route', 'target gil/day', 'voyage planner', 'fight club builds'],
       move: ['rank', 'status'], remove: 'Range', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
-      afterSort: { header: 'rank', expectFirst: ['character', 'sub'] },
     },
     {
       name: 'Retainers', nav: 'Retainers',
@@ -48,9 +47,8 @@ module.exports = async (t) => {
     },
     {
       name: 'Parts detail', nav: 'Parts', prepare: async () => { await pressWhenThere('Detail'); },
-      default: ['sub', 'rank', 'needed', 'slot', 'status'],
+      default: ['character', 'sub', 'rank', 'needed', 'slot', 'status'],
       move: ['status', 'rank'], remove: 'Slot', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
-      afterSort: { header: 'rank', expectFirst: ['character', 'sub'] },
     },
     {
       name: 'Route Optimization', nav: 'Route Optimization',

@@ -44,6 +44,9 @@ All notable changes to the app are recorded here. Versions follow
   and the Status is green when a spare or another sub's old part covers it (a reused part says whose on hover) and
   amber when it needs crafting.
 - **Subs: a blank Current gil/day or Target gil/day says why on hover,** as the plugin's and Route Optimization.
+- **Subs and Parts Detail: one table per account, as the plugin's** (was a table for each character): Character is the
+  first column, each character named once on their first row (on Subs, their account on hover), and each account's
+  heading says how many subs or parts it holds ("acct0 · 40 subs"). The columns line up down the page.
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 

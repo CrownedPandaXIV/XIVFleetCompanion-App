@@ -11,28 +11,11 @@ function partStatus(row) {
   return row.spare_location ? `Spare: ${row.spare_location}` : 'Needs Crafting';
 }
 
-// Same grouping pattern as groupSubsByCharacter, keyed off the fields
-// get-parts-needed actually returns (character_name/world instead of
-// sub_name's owning row) rather than reusing that function directly.
-function groupNeedsByCharacter(rows) {
-  const order = [];
-  const groups = {};
-  for (const row of rows) {
-    const key = `${row.character_name} (${row.world})`;
-    if (!groups[key]) {
-      groups[key] = [];
-      order.push(key);
-    }
-    groups[key].push(row);
-  }
-  return order.map((key) => [key, groups[key]]);
-}
-
-// The Parts detail's own columns (rows are needed parts). Character and World are "context" columns: shown
-// automatically when the tab is sorted into one flat table, and available to add in the per-character view.
+// The Parts detail's own columns (rows are needed parts): one table (per account while grouped), as the plugin's,
+// with each character named once, on its first part (while the table isn't sorted by a column).
 const PARTS_DETAIL_COLUMN_DEFS = [
+  { key: 'character', label: 'Character', locked: true, cell: (n) => (n.sameCharacterAbove ? '' : <CharacterName name={n.character_name} world={n.world} />), sort: (r) => r.character_name },
   { key: 'sub', label: 'Sub', locked: true, cell: (n) => n.sub_name, sort: (r) => r.sub_name },
-  { key: 'character', label: 'Character', default: false, cell: (n) => <CharacterName name={n.character_name} world={n.world} />, sort: (r) => r.character_name },
   // A sub not built yet shows "new" (as the plugin's).
   { key: 'rank', label: 'Rank', cell: (n) => (Number(n.rank) > 0 ? n.rank : <span className="dim" title="A sub not built yet: its first build.">new</span>), sort: (r) => r.rank },
   // The class, then the slot ("Shark Hull"), as the plugin's.
@@ -63,36 +46,19 @@ function PartDue({ need }) {
 }
 const PARTS_DETAIL_DUPLICATE_EXTRAS = ['x_world'];
 
-function FlatPartsDetailTable({ needs, cols, sortColumn, sortDirection, onSortClick }) {
+// One table of needed parts; each character named once, on its first part, while not sorted by a column.
+function PartsDetailTable({ needs, cols, sort, onSortClick }) {
   return (
     <table>
       <thead>
-        <tr><ColumnHeadCells cols={cols} sortColumn={sortColumn} sortDirection={sortDirection} onSortClick={onSortClick} /></tr>
+        <tr><ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={onSortClick} /></tr>
       </thead>
       <tbody>
         {needs.map((n, i) => (
-          <tr key={i}><ColumnBodyCells cols={cols} row={n} /></tr>
+          <tr key={i}><ColumnBodyCells cols={cols} row={{ ...n, sameCharacterAbove: !sort.sortColumn && i > 0 && String(needs[i - 1].cid) === String(n.cid) }} /></tr>
         ))}
       </tbody>
     </table>
-  );
-}
-
-function PartsDetailTable({ characterLabel, needs, cols, onSortClick }) {
-  return (
-    <div className="account-group">
-      <h2>{characterLabel} <span className="count">({needs.length})</span></h2>
-      <table>
-        <thead>
-          <tr><ColumnHeadCells cols={cols} onSortClick={onSortClick} /></tr>
-        </thead>
-        <tbody>
-          {needs.map((n, i) => (
-            <tr key={i}><ColumnBodyCells cols={cols} row={n} /></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 
@@ -538,9 +504,7 @@ function PartsView({ refreshKey }) {
     excludeExtras: PARTS_DETAIL_DUPLICATE_EXTRAS,
     rows,
     idOf: (r) => r.cid,
-    refreshKey,
-    contextKeys: ['character'],
-    contextActive: !!partsDetailSort.sortColumn
+    refreshKey
   });
   // The Filter box, as the plugin's: character, world, account, sub, slot and part needed (and on Detail, the status).
   const [partsFilter, setPartsFilter] = usePageFilter('parts');
@@ -633,30 +597,22 @@ function PartsView({ refreshKey }) {
         )}
 
         {subView === 'detail' && rows.length > 0 && partsDetailRows.length === 0 && <div className="status">Nothing matches.</div>}
-        {subView === 'detail' && rows.length > 0 && partsDetailSort.sortColumn && (
-          <FlatPartsDetailTable
-            needs={applyColumnSort(partsDetailRows, partsDetailSort.sortColumn, partsDetailSort.sortDirection, partsDetailCols.accessors)}
-            cols={partsDetailCols}
-            sortColumn={partsDetailSort.sortColumn}
-            sortDirection={partsDetailSort.sortDirection}
-            onSortClick={partsDetailSortOnClick}
-          />
+        {subView === 'detail' && partsDetailRows.length > 0 && partsDetailSort.sortColumn && (
+          <PartsDetailTable needs={applyColumnSort(partsDetailRows, partsDetailSort.sortColumn, partsDetailSort.sortDirection, partsDetailCols.accessors)}
+            cols={partsDetailCols} sort={partsDetailSort} onSortClick={partsDetailSortOnClick} />
         )}
 
-        {subView === 'detail' && rows.length > 0 && !partsDetailSort.sortColumn && groupByAccountEnabled &&
-          groupByAccount(partsDetailRows).map((accountGroup) => (
-            <div key={accountGroup.label}>
-              <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{accountGroup.label}</h1>
-              {groupNeedsByCharacter(accountGroup.rows).map(([characterLabel, needs]) => (
-                <PartsDetailTable key={characterLabel} characterLabel={characterLabel} needs={needs} cols={partsDetailCols} onSortClick={partsDetailSortOnClick} />
-              ))}
+        {subView === 'detail' && partsDetailRows.length > 0 && !partsDetailSort.sortColumn && groupByAccountEnabled &&
+          groupByAccount(partsDetailRows).map((group) => (
+            <div key={group.label} className="account-group">
+              <h2>{group.label} <span className="count">· {group.rows.length} part{group.rows.length === 1 ? '' : 's'}</span></h2>
+              <PartsDetailTable needs={group.rows} cols={partsDetailCols} sort={partsDetailSort} onSortClick={partsDetailSortOnClick} />
             </div>
           ))}
 
-        {subView === 'detail' && rows.length > 0 && !partsDetailSort.sortColumn && !groupByAccountEnabled &&
-          groupNeedsByCharacter(partsDetailRows).map(([characterLabel, needs]) => (
-            <PartsDetailTable key={characterLabel} characterLabel={characterLabel} needs={needs} cols={partsDetailCols} onSortClick={partsDetailSortOnClick} />
-          ))}
+        {subView === 'detail' && partsDetailRows.length > 0 && !partsDetailSort.sortColumn && !groupByAccountEnabled && (
+          <PartsDetailTable needs={partsDetailRows} cols={partsDetailCols} sort={partsDetailSort} onSortClick={partsDetailSortOnClick} />
+        )}
     </div>
   );
 }
