@@ -114,8 +114,9 @@ function FightClubBlocked({ blocked }) {
   );
 }
 
-function GilDay({ value }) {
-  return value === '' || value === null || value === undefined ? <span className="dim">—</span> : <GilText gil={Number(value)} />;
+// A gil/day figure; a blank one dimmed, with why on hover when given.
+function GilDay({ value, why }) {
+  return value === '' || value === null || value === undefined ? <span className="dim" title={why}>—</span> : <GilText gil={Number(value)} />;
 }
 
 // "in 2d 5h" / "in 7h" / "in 40 min" until a time; "now" once it is past.

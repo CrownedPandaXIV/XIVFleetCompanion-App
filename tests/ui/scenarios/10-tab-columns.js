@@ -54,7 +54,7 @@ module.exports = async (t) => {
     },
     {
       name: 'Route Optimization', nav: 'Route Optimization',
-      default: ['character', 'sub', 'current route', 'current gil/day', 'target route', 'target gil/day', 'gil/day gain', 'voyage planner'],
+      default: ['character', 'sub', 'rank', 'current route', 'current gil/day', 'target route', 'target gil/day', 'gil/day gain', 'voyage planner'],
       move: ['gil/day gain', 'sub'], remove: 'Sub', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
     },
     {

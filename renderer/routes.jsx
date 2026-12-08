@@ -36,16 +36,23 @@ function routesNothingText(subs) {
   return 'Every sub from rank 85 is on its Target route.';
 }
 
-// The Route Optimization page's own columns (rows are subs that are not on their Target route).
+// Why a gil/day or gain is blank, on hover (as the plugin's).
+const ROUTES_NO_CURRENT_GIL = "Its route isn't in Fight Club, or its rank is below the route's builds.";
+const ROUTES_NO_TARGET_GIL = 'Fight Club recommends routes from rank 85 (import its data in Settings, here or in the plugin).';
+const ROUTES_NO_GAIN = "Its current route isn't in Fight Club, so the gain can't be worked out: it should still switch.";
+
+// The Route Optimization page's own columns (rows are subs that are not on their Target route), as the plugin's.
 const ROUTE_OPT_COLUMN_DEFS = [
   { key: 'character', label: 'Character', locked: true, cell: (r) => <CharacterName name={r.character_name} world={r.world} />, sort: (r) => r.character_name },
   { key: 'sub', label: 'Sub', cell: (r) => r.sub_name, sort: (r) => r.sub_name },
-  { key: 'currentRoute', label: 'Current route', cell: (r) => r.current_route || '—', sort: (r) => r.current_route || null },
-  { key: 'currentGilDay', label: 'Current gil/day', cell: (r) => <GilDay value={r.current_gil_day} />, sort: (r) => (typeof r.current_gil_day === 'number' ? r.current_gil_day : null) },
+  { key: 'rank', label: 'Rank', td: (r) => <td className="num">{r.rank ?? '—'}</td>, sort: (r) => (r.rank === null || r.rank === undefined ? null : Number(r.rank)) },
+  // The map's number before the route's letters, as on the Subs page.
+  { key: 'currentRoute', label: 'Current route', cell: (r) => <RouteCell sub={r} />, sort: (r) => r.current_route || null },
+  { key: 'currentGilDay', label: 'Current gil/day', cell: (r) => <GilDay value={r.current_gil_day} why={ROUTES_NO_CURRENT_GIL} />, sort: (r) => (typeof r.current_gil_day === 'number' ? r.current_gil_day : null) },
   { key: 'targetRoute', label: 'Target route', cell: (r) => <React.Fragment>{r.target_route}<FightClubBlocked blocked={r.target_blocked} /></React.Fragment>, sort: (r) => r.target_route || null },
-  { key: 'targetGilDay', label: 'Target gil/day', cell: (r) => <GilDay value={r.target_gil_day} />, sort: (r) => (typeof r.target_gil_day === 'number' ? r.target_gil_day : null) },
+  { key: 'targetGilDay', label: 'Target gil/day', cell: (r) => <GilDay value={r.target_gil_day} why={ROUTES_NO_TARGET_GIL} />, sort: (r) => (typeof r.target_gil_day === 'number' ? r.target_gil_day : null) },
   // Green for more gil a day, red for less (as the plugin).
-  { key: 'gain', label: 'Gil/day gain', cell: (r) => (r.gain === null ? <span className="dim">—</span>
+  { key: 'gain', label: 'Gil/day gain', cell: (r) => (r.gain === null ? <span className="dim" title={ROUTES_NO_GAIN}>—</span>
     : <span className={r.gain > 0 ? 'tone-good' : r.gain < 0 ? 'tone-danger' : ''}>{r.gain > 0 ? '+' : r.gain < 0 ? '−' : ''}{Math.abs(r.gain).toLocaleString()}</span>), sort: (r) => r.gain },
   { key: 'planner', label: 'Voyage Planner', cell: (r, ctx) => (ctx && ctx.onOpenPlanner
     ? <button type="button" className="link-button" onClick={() => ctx.onOpenPlanner(r.cid, r.sub_name)} title="Open this sub's build and route in Sub Calculator → Voyage Planner.">Open in Voyage Planner</button>
@@ -87,6 +94,7 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
   if (rows === null) return <div className="status">Loading...</div>;
 
   const suboptimal = computeSuboptimalSubs(routeOptCols.rows);
+  const gainTotal = suboptimal.reduce((sum, r) => sum + (r.gain > 0 ? r.gain : 0), 0);
   const shown = suboptimal.filter((r) => matchesFilter(routesFilter, r.character_name, r.world, r.sub_name, r.current_route, r.target_route));
 
   const table = (rowsToShow) => (
@@ -127,9 +135,14 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
         <FilterBox page="routes" value={routesFilter} onChange={setRoutesFilter} />
       </div>
 
-      {suboptimal.length === 0 && (
-        <div className="status">{routesNothingText(rows)}</div>
-      )}
+      {/* As the plugin's: how many to switch (or why none), what switching them all would make, and what this lists. */}
+      <h2 className="routes-heading">{suboptimal.length === 0 ? routesNothingText(rows)
+        : `${suboptimal.length} sub${suboptimal.length === 1 ? " isn't" : "s aren't"} on the best route for ${suboptimal.length === 1 ? 'its' : 'their'} rank`}</h2>
+      {gainTotal > 0 && <div className="routes-gain">Switching them all would make about <span className="gil">{Math.round(gainTotal).toLocaleString()}</span> more gil a day.</div>}
+      <div className="supplies-note">
+        Subs from rank 85 whose route isn't Fight Club's best at their rank (most gil a day after repair kits). Biggest gain first;
+        a sub on a route Fight Club doesn't list has no gain worked out but should still switch.
+      </div>
 
       {suboptimal.length > 0 && shown.length === 0 && <div className="status">Nothing matches.</div>}
       {suboptimal.length > 0 && routeOptSort.sortColumn && table(routeOptSorted)}

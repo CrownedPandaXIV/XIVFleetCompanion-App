@@ -33,6 +33,10 @@ All notable changes to the app are recorded here. Versions follow
 - **Income in three tabs, as the plugin's:** Subs, Loot per Voyage and Retainer Ventures (was all three one under the
   other), leaving out the tabs for what you don't run (What do you run?). "Income over the last" and the Filter box sit
   above the tabs, for all three; the tab you were on is kept while the app is open.
+- **Route Optimization, as the plugin's:** a heading with how many subs aren't on the best route for their rank (or why
+  none is), "Switching them all would make about N more gil a day", a line on what the page lists, a **Rank** column,
+  the map's number before the current route (its name on hover, as on Subs), and why a blank Current gil/day, Target
+  gil/day or Gil/day gain is blank, on hover.
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 
