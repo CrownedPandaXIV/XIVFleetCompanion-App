@@ -22,6 +22,10 @@ All notable changes to the app are recorded here. Versions follow
   Optimization ("174 to switch"), Parts ("320 ready"), Supplies ("2 low"), Character Roster ("1 not synced"), Retainers
   ("5 done"), Free Companies ("4 houses"), Gil & Market ("3 undercut", with live prices) and PCs (games without
   AutoRetainer running), green for something done and amber for something to look at. Hover a page for what it is.
+- **Filter boxes, as the plugin's,** on Subs, Route Optimization, Parts, Salvage, Income, Retainers, Free Companies,
+  Gil & Market and Character Roster: type any words (in any order, any case) to show only the rows that have them all,
+  and "Nothing matches." when none do. The filter stays while you move between pages. On Salvage the total counts the
+  characters shown; on the Character Roster, dragging to reorder is off while a filter is typed.
 
 ## 1.13.7 - 2026-12-07
 

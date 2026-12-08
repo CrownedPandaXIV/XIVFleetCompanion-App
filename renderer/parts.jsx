@@ -534,7 +534,11 @@ function PartsView({ refreshKey }) {
     contextKeys: ['character'],
     contextActive: !!partsDetailSort.sortColumn
   });
-  const partsDetailRows = partsDetailCols.rows;
+  // The Filter box, as the plugin's: character, world, account, sub, slot and part needed (and on Detail, the status).
+  const [partsFilter, setPartsFilter] = usePageFilter('parts');
+  const partMatches = (r, withStatus) => matchesFilter(partsFilter, r.character_name, r.world, r.account_label, r.sub_name, r.slot, needsLabel(r),
+    withStatus ? partStatus(r) : null);
+  const partsDetailRows = partsDetailCols.rows && partsDetailCols.rows.filter((r) => partMatches(r, true));
   const partsDetailSortOnClick = (col) => partsDetailSort.handleSortClick(col, groupByAccountEnabled, setGroupByAccountEnabled);
   const [showRules, setShowRules] = useState(() => {
     const saved = localStorage.getItem('partsRulesPanelVisible');
@@ -643,6 +647,7 @@ function PartsView({ refreshKey }) {
             </button>
           )}
           {subView === 'detail' && <span style={{ marginLeft: '16px' }}><ColumnPicker cols={partsDetailCols} /></span>}
+          <FilterBox page="parts" value={partsFilter} onChange={setPartsFilter} />
           {subView !== 'shopping' && (
             <button style={{ marginLeft: '16px' }} onClick={() => setShowRules((v) => !v)}>
               {showRules ? 'Hide Rules' : 'Show Rules'}
@@ -650,7 +655,7 @@ function PartsView({ refreshKey }) {
           )}
         </div>
 
-        {subView === 'summary' && <PartsSummaryTable rows={rows} aheadDays={aheadDays} />}
+        {subView === 'summary' && <PartsSummaryTable rows={rows.filter((r) => partMatches(r, false))} aheadDays={aheadDays} />}
 
         {subView === 'shopping' && <ShoppingListView refreshKey={`${refreshKey}|${rulesChanged}`} aheadDays={aheadDays} />}
 
@@ -660,6 +665,7 @@ function PartsView({ refreshKey }) {
           </div>
         )}
 
+        {subView === 'detail' && rows.length > 0 && partsDetailRows.length === 0 && <div className="status">Nothing matches.</div>}
         {subView === 'detail' && rows.length > 0 && partsDetailSort.sortColumn && (
           <FlatPartsDetailTable
             needs={applyColumnSort(partsDetailRows, partsDetailSort.sortColumn, partsDetailSort.sortDirection, partsDetailCols.accessors)}

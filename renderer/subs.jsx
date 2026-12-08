@@ -330,7 +330,9 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
     contextKeys: ['character'],
     contextActive: !!subSort.sortColumn
   });
-  const subRows = subCols.rows;
+  // The Filter box, as the plugin's: character, sub, account and build.
+  const [subsFilter, setSubsFilter] = usePageFilter('subs');
+  const subRows = subCols.rows && subCols.rows.filter((r) => matchesFilter(subsFilter, r.character_name, r.sub_name, r.account_label, r.current_setup));
 
   // The newest load only: an older answer arriving late doesn't replace a newer one.
   const latestLoad = useRef(0);
@@ -395,12 +397,15 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
           </button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={subCols} /></span>
+        <FilterBox page="subs" value={subsFilter} onChange={setSubsFilter} />
         {/* How many subs follow Fight Club's builds (the Fight Club builds column), as the plugin's Subs tab. */}
         <span className="dim subs-fc-count" style={{ marginLeft: '16px' }} title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits">
           Fight Club builds: {rows.filter((r) => r.craft_enabled).length.toLocaleString()} of {rows.length.toLocaleString()} subs
         </span>
         <span style={{ marginLeft: 'auto' }}><ForecastAccuracy refreshKey={refreshKey} /></span>
       </div>
+
+      {subRows.length === 0 && <div className="status">Nothing matches.</div>}
 
       {subSort.sortColumn && (
         <FlatSubTable

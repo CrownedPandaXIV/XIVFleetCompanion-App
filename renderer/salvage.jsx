@@ -96,10 +96,14 @@ function SalvageView({ refreshKey }) {
     });
   }, [refreshKey]);
 
+  // The Filter box, as the plugin's: character, world and account. The total is the characters shown.
+  const [salvageFilter, setSalvageFilter] = usePageFilter('salvage');
+
   if (error && rows === null) return <div className="error">Failed to load: {error}</div>;
   if (rows === null) return <div className="status">Loading...</div>;
 
-  const fleetTotal = rows.reduce((sum, r) => sum + Number(r.calculated_gil), 0);
+  const shown = salvageCols.rows.filter((r) => matchesFilter(salvageFilter, r.character_name, r.world, r.account_label));
+  const fleetTotal = shown.reduce((sum, r) => sum + Number(r.calculated_gil), 0);
 
   const table = (rowsToShow) => (
     <table>
@@ -115,8 +119,8 @@ function SalvageView({ refreshKey }) {
   );
 
   const salvageSorted = salvageSort.sortColumn
-    ? applyColumnSort(salvageCols.rows, salvageSort.sortColumn, salvageSort.sortDirection, salvageCols.accessors)
-    : salvageCols.rows;
+    ? applyColumnSort(shown, salvageSort.sortColumn, salvageSort.sortDirection, salvageCols.accessors)
+    : shown;
 
   return (
     <div>
@@ -136,25 +140,27 @@ function SalvageView({ refreshKey }) {
           <button onClick={() => salvageSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={salvageCols} /></span>
+        <FilterBox page="salvage" value={salvageFilter} onChange={setSalvageFilter} />
       </div>
 
-      <h2 style={{ padding: '8px 24px' }}>Fleet Total: <span className="gil">{fleetTotal.toLocaleString()} gil</span></h2>
+      <h2 style={{ padding: '8px 24px' }}>Fleet Total: <span className="gil">{fleetTotal.toLocaleString()} gil</span>{shown.length < rows.length ? <span className="dim"> (the characters shown)</span> : null}</h2>
 
       <TrendCard title="Salvage value, whole fleet (gil)" metricKey="salvage_value" collapsible storageKey="trendCard:salvage" refreshKey={refreshKey} />
 
       {rows.length === 0 && <div className="status">No salvage found.</div>}
+      {rows.length > 0 && shown.length === 0 && <div className="status">Nothing matches.</div>}
 
-      {rows.length > 0 && salvageSort.sortColumn && table(salvageSorted)}
+      {shown.length > 0 && salvageSort.sortColumn && table(salvageSorted)}
 
-      {rows.length > 0 && !salvageSort.sortColumn && groupByAccountEnabled &&
-        groupByAccount(salvageCols.rows).map((group) => (
+      {shown.length > 0 && !salvageSort.sortColumn && groupByAccountEnabled &&
+        groupByAccount(shown).map((group) => (
           <div key={group.label} className="account-group">
             <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
             {table(group.rows)}
           </div>
         ))}
 
-      {rows.length > 0 && !salvageSort.sortColumn && !groupByAccountEnabled && table(salvageCols.rows)}
+      {shown.length > 0 && !salvageSort.sortColumn && !groupByAccountEnabled && table(shown)}
     </div>
   );
 }

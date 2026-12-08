@@ -80,10 +80,14 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
     });
   }, [refreshKey]);
 
+  // The Filter box, as the plugin's: character, world, sub, current route and Target route.
+  const [routesFilter, setRoutesFilter] = usePageFilter('routes');
+
   if (error && rows === null) return <div className="error">Failed to load: {error}</div>;
   if (rows === null) return <div className="status">Loading...</div>;
 
   const suboptimal = computeSuboptimalSubs(routeOptCols.rows);
+  const shown = suboptimal.filter((r) => matchesFilter(routesFilter, r.character_name, r.world, r.sub_name, r.current_route, r.target_route));
 
   const table = (rowsToShow) => (
     <table>
@@ -99,8 +103,8 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
   );
 
   const routeOptSorted = routeOptSort.sortColumn
-    ? applyColumnSort(suboptimal, routeOptSort.sortColumn, routeOptSort.sortDirection, routeOptCols.accessors)
-    : suboptimal;
+    ? applyColumnSort(shown, routeOptSort.sortColumn, routeOptSort.sortDirection, routeOptCols.accessors)
+    : shown;
 
   return (
     <div>
@@ -120,23 +124,25 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
           <button onClick={() => routeOptSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={routeOptCols} /></span>
+        <FilterBox page="routes" value={routesFilter} onChange={setRoutesFilter} />
       </div>
 
       {suboptimal.length === 0 && (
         <div className="status">{routesNothingText(rows)}</div>
       )}
 
+      {suboptimal.length > 0 && shown.length === 0 && <div className="status">Nothing matches.</div>}
       {suboptimal.length > 0 && routeOptSort.sortColumn && table(routeOptSorted)}
 
       {suboptimal.length > 0 && !routeOptSort.sortColumn && groupByAccountEnabled &&
-        groupByAccount(suboptimal).map((group) => (
+        groupByAccount(shown).map((group) => (
           <div key={group.label} className="account-group">
             <h2>{group.label} <span className="count">({group.rows.length})</span></h2>
             {table(group.rows)}
           </div>
         ))}
 
-      {suboptimal.length > 0 && !routeOptSort.sortColumn && !groupByAccountEnabled && table(suboptimal)}
+      {suboptimal.length > 0 && !routeOptSort.sortColumn && !groupByAccountEnabled && table(shown)}
     </div>
   );
 }

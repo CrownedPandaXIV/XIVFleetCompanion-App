@@ -438,6 +438,27 @@ function ResizableHeader({ label, columnKey, widths, startResize, sortable, sort
 // -> desc -> back to unsorted (which also restores Group by Account to
 // whatever it was before sorting started, per explicit design). A
 // separate "Reset Sorting" button does the same reset directly.
+// A page's Filter box, as the plugin's: every word typed must appear (any case) in one of the row's values.
+function matchesFilter(query, ...values) {
+  const haystack = values.filter((v) => v !== null && v !== undefined).join('\n').toLowerCase();
+  return String(query || '').toLowerCase().split(/\s+/).filter(Boolean).every((word) => haystack.includes(word));
+}
+
+// What's typed in each page's Filter box, kept while the app is open (as the plugin keeps it between pages).
+const pageFilters = new Map();
+function usePageFilter(page) {
+  const [value, setValue] = useState(() => pageFilters.get(page) || '');
+  const set = (v) => { pageFilters.set(page, v); setValue(v); };
+  return [value, set];
+}
+
+function FilterBox({ value, onChange, page }) {
+  return (
+    <input type="search" className={`filter-box filter-${page}`} placeholder="Filter" aria-label="Filter" value={value}
+      onChange={(e) => onChange(e.target.value)} style={{ width: '180px', marginLeft: '16px' }} />
+  );
+}
+
 function useColumnSort() {
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc');

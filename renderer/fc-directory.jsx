@@ -77,10 +77,13 @@ function FCDirectoryView({ refreshKey }) {
     });
   }, [refreshKey]);
 
+  // The Filter box, as the plugin's: name, leader, account, house and world.
+  const [fcsFilter, setFcsFilter] = usePageFilter('fcs');
+
   if (error && rows === null) return <div className="error">Failed to load: {error}</div>;
   if (rows === null) return <div className="status">Loading...</div>;
 
-  const shownRows = fcCols.rows;
+  const shownRows = fcCols.rows.filter((r) => matchesFilter(fcsFilter, r.fc_name, r.fc_master, r.account_label, r.has_house ? formatHouse(r) : null, r.fc_world));
   const table = (rowsToShow) => (
     <table>
       <thead>
@@ -114,15 +117,17 @@ function FCDirectoryView({ refreshKey }) {
           <button onClick={() => fcSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={fcCols} /></span>
+        <FilterBox page="fcs" value={fcsFilter} onChange={setFcsFilter} />
       </div>
 
       <TrendCard title="FC points, all Free Companies (total)" metricKey="fc_points" collapsible storageKey="trendCard:fcPoints" refreshKey={refreshKey} />
 
       {rows.length === 0 && <div className="status">No Free Companies found.</div>}
+      {rows.length > 0 && shownRows.length === 0 && <div className="status">Nothing matches.</div>}
 
-      {rows.length > 0 && fcSort.sortColumn && table(fcSorted)}
+      {shownRows.length > 0 && fcSort.sortColumn && table(fcSorted)}
 
-      {rows.length > 0 && !fcSort.sortColumn && groupByAccountEnabled &&
+      {shownRows.length > 0 && !fcSort.sortColumn && groupByAccountEnabled &&
         groupByAccount(shownRows).map((group) => (
           <div key={group.label} className="account-group">
             <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
@@ -130,7 +135,7 @@ function FCDirectoryView({ refreshKey }) {
           </div>
         ))}
 
-      {rows.length > 0 && !fcSort.sortColumn && !groupByAccountEnabled && table(shownRows)}
+      {shownRows.length > 0 && !fcSort.sortColumn && !groupByAccountEnabled && table(shownRows)}
     </div>
   );
 }

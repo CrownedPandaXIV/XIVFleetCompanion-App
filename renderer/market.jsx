@@ -70,6 +70,9 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const [saveError, setSaveError] = useState(null);
   // A refresh doesn't replace what is being typed in the box.
   const typing = useRef(false);
+  // The Filter box, as the plugin's: the undercut and unsold listings by item, retainer, character, world and account.
+  const [marketFilter, setMarketFilter] = usePageFilter('market');
+  const listingMatches = (l) => matchesFilter(marketFilter, `${l.item_name}${l.hq ? ' (HQ)' : ''}`, l.retainer_name, l.owner_name, l.world, l.account_label);
 
   function load() {
     window.api.getMarket().then((result) => {
@@ -104,6 +107,7 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
   return (
     <div className="market">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
+      <div className="controls"><FilterBox page="market" value={marketFilter} onChange={setMarketFilter} /></div>
       <div className="supplies-summary">
         <div className="account-group supply-card">
           <div className="supply-card-label">Fleet gil</div>
@@ -134,10 +138,11 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
             sales: an amber price says what was skipped. Biggest gap first.
           </div>
           {m.live.undercut.length === 0 && <div className="status market-undercut-none">None of your listings is undercut on its world.</div>}
-          {m.live.undercut.length > 0 && (
+          {m.live.undercut.length > 0 && !m.live.undercut.some(listingMatches) && <div className="status">Nothing matches.</div>}
+          {m.live.undercut.some(listingMatches) && (
             <React.Fragment>
               <div className="controls"><ColumnPicker cols={undercutCols} /></div>
-              <ColumnTable cols={undercutCols} sort={undercutSort} rows={m.live.undercut} className="market-undercut"
+              <ColumnTable cols={undercutCols} sort={undercutSort} rows={m.live.undercut.filter(listingMatches)} className="market-undercut"
                 rowKey={(l) => `${l.retainer_id}|${l.slot}|${l.item_id}|${l.first_seen_at}`} />
             </React.Fragment>
           )}
@@ -170,8 +175,9 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
             {live ? '.' : '; whether they are undercut is checked only with Live Market Prices on (Settings).'}
           </div>
           {m.stale.length === 0 && <div className="status">Nothing has been up for {data.minDays} days or more.</div>}
-          {m.stale.length > 0 && (
-            <ColumnTable cols={listingCols} sort={listingSort} rows={m.stale} className="market-stale"
+          {m.stale.length > 0 && !m.stale.some(listingMatches) && <div className="status">Nothing matches.</div>}
+          {m.stale.some(listingMatches) && (
+            <ColumnTable cols={listingCols} sort={listingSort} rows={m.stale.filter(listingMatches)} className="market-stale"
               rowKey={(l) => `${l.retainer_id}|${l.slot}`} />
           )}
         </React.Fragment>

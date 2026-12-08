@@ -570,7 +570,9 @@ function App() {
     idOf: (r) => r.cid,
     refreshKey
   });
-  const rosterRows = rosterCols.rows;
+  // The Filter box, as the plugin's: character, world, account and Free Company.
+  const [rosterFilter, setRosterFilter] = usePageFilter('roster');
+  const rosterRows = rosterCols.rows && rosterCols.rows.filter((r) => matchesFilter(rosterFilter, r.name, r.world, r.account_label, r.fc_name));
 
   // Only the newest roster load counts, and none that started before a drag's save finished (it would put the old
   // order back until the next refresh).
@@ -748,6 +750,7 @@ function App() {
                   </button>
                 )}
                 <span style={{ marginLeft: '16px' }}><ColumnPicker cols={rosterCols} /></span>
+                <FilterBox page="roster" value={rosterFilter} onChange={setRosterFilter} />
                 {saveStatus && <span style={{ marginLeft: '16px', color: 'var(--dim)' }}>{saveStatus}</span>}
               </div>
             )}
@@ -765,6 +768,9 @@ function App() {
             {!error && rows !== null && rows.length === 0 && (
               <div className="status">No rows found.</div>
             )}
+            {!error && rows !== null && rows.length > 0 && rosterRows && rosterRows.length === 0 && (
+              <div className="status">Nothing matches.</div>
+            )}
 
             {!error && rows !== null && <NoLabelNote characters={rows.filter((r) => !r.account_label).length} />}
             {!error && rows !== null && <NotSyncedAnywhereNote characters={ownerSkips} />}
@@ -778,6 +784,7 @@ function App() {
                     onReorder={handleReorder}
                     onRemove={handleRemoveCharacter}
                     cols={rosterCols}
+                    dragOff={!!rosterFilter.trim()}
                     sortColumn={rosterSort.sortColumn}
                     sortDirection={rosterSort.sortDirection}
                     onSortClick={(col) => rosterSort.handleSortClick(col, groupByAccountEnabled, setGroupByAccountEnabled)}
@@ -791,6 +798,7 @@ function App() {
                 onReorder={handleReorder}
                 onRemove={handleRemoveCharacter}
                 cols={rosterCols}
+                dragOff={!!rosterFilter.trim()}
                 sortColumn={rosterSort.sortColumn}
                 sortDirection={rosterSort.sortDirection}
                 onSortClick={(col) => rosterSort.handleSortClick(col, groupByAccountEnabled, setGroupByAccountEnabled)}

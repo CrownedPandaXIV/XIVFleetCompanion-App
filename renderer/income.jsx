@@ -138,7 +138,7 @@ function MarketNote({ market }) {
 // Loot per voyage and venture income (ipc/details.js, loot.js): what Submarine Tracker recorded for each
 // voyage and AutoRetainer for each venture, copied by plugin 0.10.0 (database version 8).
 // uses: what the player runs (play-style.js); Loot per Voyage is only for subs, Retainer Ventures only for retainers.
-function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true } }) {
+function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true }, filter = '' }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   // The market columns only exist while live prices are on.
@@ -171,7 +171,11 @@ function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true } 
       </div>
     );
   }
-  const subs = sortRows(lootCols.rows.map((s) => ({ ...s, name: s.character_name })));
+  // The page's Filter box, as the plugin's: character, world, account, sub and route; the routes by route.
+  const subs = sortRows(lootCols.rows.map((s) => ({ ...s, name: s.character_name })))
+    .filter((s) => matchesFilter(filter, s.character_name, s.world, s.account_label, s.subName, s.route));
+  const routesShown = data.routes.filter((r) => matchesFilter(filter, r.route));
+  const venturesShown = sortRows(ventureCols.rows).filter((r) => matchesFilter(filter, r.name, r.world, r.account_label));
   const v = data.ventureTotals;
   return (
     <div className="income-loot">
@@ -185,17 +189,18 @@ function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true } 
         {' '}<span className="gil">{incomeGil(data.totals.gil)} gil</span>, <span className="gil">{incomeGil(data.totals.perDay)} gil</span> a day.
         {live && <> At market prices: {['world', 'dc', 'region'].map((sc, i) => <React.Fragment key={sc}>{i > 0 ? ', ' : ''}<span className="gil">{incomeGil(data.market.loot[sc].perDay)}</span> a day ({MARKET_SCOPE_LABELS[sc]})</React.Fragment>)}.</>}
       </div>
-      {subs.length === 0 && <div className="status">No voyages recorded in this time. Submarine Tracker records a voyage when its loot is collected on a PC running it.</div>}
+      {subs.length === 0 && lootCols.rows.length > 0 && <div className="status">Nothing matches.</div>}
+      {lootCols.rows.length === 0 && <div className="status">No voyages recorded in this time. Submarine Tracker records a voyage when its loot is collected on a PC running it.</div>}
       {subs.length > 0 && (
         <React.Fragment>
           <div className="controls"><ColumnPicker cols={lootCols} /></div>
           <ColumnTable cols={lootCols} sort={lootSort} rows={subs} rowKey={(s) => `${s.fcId}|${s.register}`} className="income-table loot-subs" />
         </React.Fragment>
       )}
-      {data.routes.length > 0 && (
+      {routesShown.length > 0 && (
         <React.Fragment>
           <div className="controls"><ColumnPicker cols={routeCols} /></div>
-          <ColumnTable cols={routeCols} sort={routeSort} rows={data.routes} rowKey={(r) => r.route} className="income-table loot-routes" />
+          <ColumnTable cols={routeCols} sort={routeSort} rows={routesShown} rowKey={(r) => r.route} className="income-table loot-routes" />
         </React.Fragment>
       )}
       </React.Fragment>)}
@@ -208,10 +213,11 @@ function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true } 
         {live && <> At market prices: {['world', 'dc', 'region'].map((sc, i) => <React.Fragment key={sc}>{i > 0 ? ', ' : ''}<span className="gil">{incomeGil(data.market.ventures[sc].perDay)}</span> a day ({MARKET_SCOPE_LABELS[sc]})</React.Fragment>)}.</>}
       </div>
       {data.ventures.length === 0 && <div className="status">No venture rewards recorded in this time (AutoRetainer: "Record statistics").</div>}
-      {data.ventures.length > 0 && (
+      {data.ventures.length > 0 && venturesShown.length === 0 && <div className="status">Nothing matches.</div>}
+      {venturesShown.length > 0 && (
         <React.Fragment>
           <div className="controls"><ColumnPicker cols={ventureCols} /></div>
-          <ColumnTable cols={ventureCols} sort={ventureSort} rows={sortRows(ventureCols.rows)} rowKey={(r) => r.ownerCid} className="income-table venture-income" />
+          <ColumnTable cols={ventureCols} sort={ventureSort} rows={venturesShown} rowKey={(r) => r.ownerCid} className="income-table venture-income" />
         </React.Fragment>
       )}
       </React.Fragment>)}
@@ -231,6 +237,8 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const [saveError, setSaveError] = useState(null);
   // Loot per Voyage and Retainer Ventures use the same saved window: they load again when it changes.
   const [windowSaves, setWindowSaves] = useState(0);
+  // The Filter box, as the plugin's: every table on the page (characters by character, world and account).
+  const [incomeFilter, setIncomeFilter] = usePageFilter('income');
 
   function load() {
     window.api.getIncome().then((result) => {
@@ -273,17 +281,19 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
       <div className="income">
         <div className="controls income-controls">
           {windowChoice}
+          <FilterBox page="income" value={incomeFilter} onChange={setIncomeFilter} />
           {saveError && <span className="error-inline">{saveError}</span>}
         </div>
-        <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} uses={uses} />
+        <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} uses={uses} filter={incomeFilter} />
       </div>
     );
   }
 
-  const rows = sortRows(incomeCols.rows);
+  const allRows = sortRows(incomeCols.rows);
+  const rows = allRows.filter((r) => matchesFilter(incomeFilter, r.name, r.world, r.account_label));
   const incomeTable = (list) => <ColumnTable cols={incomeCols} sort={incomeSort} rows={list} rowKey={(r) => r.cid} className="income-table" />;
   const t = data.totals;
-  const behind = rows.filter((r) => r.status === 'income-danger' || r.status === 'income-warn').length;
+  const behind = allRows.filter((r) => r.status === 'income-danger' || r.status === 'income-warn').length;
 
   return (
     <div className="income">
@@ -295,6 +305,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
           {' '}Group by account
         </label>
         <ColumnPicker cols={incomeCols} />
+        <FilterBox page="income" value={incomeFilter} onChange={setIncomeFilter} />
         {saveError && <span className="error-inline">{saveError}</span>}
       </div>
 
@@ -329,7 +340,8 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
         {data.withoutSubs ? ` ${data.withoutSubs} character${data.withoutSubs === 1 ? '' : 's'} with no subs built ${data.withoutSubs === 1 ? 'is' : 'are'} left out.` : ''}
       </div>
 
-      {rows.length === 0 && <div className="status">No characters with subs built yet.</div>}
+      {allRows.length === 0 && <div className="status">No characters with subs built yet.</div>}
+      {allRows.length > 0 && rows.length === 0 && <div className="status">Nothing matches.</div>}
       {rows.length > 0 && groupByAccountEnabled && groupByAccount(rows).map((group) => (
         <div key={group.label} className="account-group">
           <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
@@ -338,7 +350,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
       ))}
       {rows.length > 0 && !groupByAccountEnabled && incomeTable(rows)}
 
-      <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} uses={uses} />
+      <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} uses={uses} filter={incomeFilter} />
     </div>
   );
 }

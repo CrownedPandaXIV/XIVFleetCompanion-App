@@ -293,8 +293,13 @@ function RetainersView({ refreshKey }) {
     return result;
   }
 
+  // The Filter box, as the plugin's: owner, retainer, account, class and venture.
+  const [retainersFilter, setRetainersFilter] = usePageFilter('retainers');
+
   if (error && rows === null) return <div className="error">Failed to load: {error}</div>;
   if (rows === null) return <div className="status">Loading...</div>;
+
+  const shownRows = retainersCols.rows.filter((r) => matchesFilter(retainersFilter, r.owner_name, r.retainer_name, r.account_label, r.job_abbreviation, r.venture_type));
 
   const table = (rowsToShow) => (
     <table>
@@ -311,8 +316,8 @@ function RetainersView({ refreshKey }) {
   );
 
   const retainersSorted = retainersSort.sortColumn
-    ? applyColumnSort(retainersCols.rows, retainersSort.sortColumn, retainersSort.sortDirection, retainersCols.accessors)
-    : retainersCols.rows;
+    ? applyColumnSort(shownRows, retainersSort.sortColumn, retainersSort.sortDirection, retainersCols.accessors)
+    : shownRows;
 
   return (
     <div className="retainers-view">
@@ -332,23 +337,25 @@ function RetainersView({ refreshKey }) {
           <button onClick={() => retainersSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={retainersCols} /></span>
+        <FilterBox page="retainers" value={retainersFilter} onChange={setRetainersFilter} />
       </div>
 
       <UnseenRetainers rows={rows} />
 
       {rows.length === 0 && <div className="status">No retainers found.</div>}
+      {rows.length > 0 && shownRows.length === 0 && <div className="status">Nothing matches.</div>}
 
-      {rows.length > 0 && retainersSort.sortColumn && table(retainersSorted)}
+      {shownRows.length > 0 && retainersSort.sortColumn && table(retainersSorted)}
 
-      {rows.length > 0 && !retainersSort.sortColumn && groupByAccountEnabled &&
-        groupByAccount(retainersCols.rows).map((group) => (
+      {shownRows.length > 0 && !retainersSort.sortColumn && groupByAccountEnabled &&
+        groupByAccount(shownRows).map((group) => (
           <div key={group.label} className="account-group">
             <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
             {table(group.rows)}
           </div>
         ))}
 
-      {rows.length > 0 && !retainersSort.sortColumn && !groupByAccountEnabled && table(retainersCols.rows)}
+      {shownRows.length > 0 && !retainersSort.sortColumn && !groupByAccountEnabled && table(shownRows)}
     </div>
   );
 }
