@@ -13,10 +13,16 @@ const asked = [];
 
 module.exports = async (t) => {
   const { ev, sleep, waitFor, check, nav, shot } = t;
+  // Income's tabs (Subs, Loot per Voyage, Retainer Ventures), as the plugin's.
+  const incomeTab = async (label) => {
+    await waitFor(`[...document.querySelectorAll('button.sub-tab')].some(b => b.innerText.trim() === ${JSON.stringify(label)})`, `the ${label} tab`, 20000);
+    await t.clickText('button.sub-tab', label);
+  };
   await ev(`window.localStorage.clear()`);
 
   // Off by default: no market columns, nothing asked.
   await nav('Income');
+  await incomeTab('Loot per Voyage');
   await waitFor(`!!document.querySelector('.loot-subs')`, 'Loot per Voyage', 20000);
   check(await ev(`!document.querySelector('.income-market') && !document.querySelector('.market-note')`), 'live prices are off until turned on');
   check(asked.length === 0, 'Universalis is not asked while off');
@@ -38,6 +44,11 @@ module.exports = async (t) => {
   const perDay = (price) => Math.round(10 * price / 7).toLocaleString();
   check(JSON.stringify(sub) === JSON.stringify([perDay(8500), perDay(8000), perDay(7000)]),
     `a sub's loot a day at the cheapest listing on its world, data center and region: ${JSON.stringify(sub)}`);
+  const lootHeads = await ev(`[...document.querySelectorAll('.loot-subs thead th')].map(th => th.textContent.replace(/[▲▼]/g, '').trim())`);
+  check(lootHeads.includes('Vendor gil / voyage') && lootHeads.includes('Vendor value / day') && lootHeads.includes('World market / day'),
+    'vendor and market columns side by side, named as such: ' + JSON.stringify(lootHeads));
+  await incomeTab('Retainer Ventures');
+  await waitFor(`!!document.querySelector('.venture-income .income-market')`, 'venture income at market prices', 20000);
   const venture = await ev(`(() => { const tr = [...document.querySelectorAll('.venture-income tbody tr')].find(r => r.children[0].innerText.trim().replace(/ \\([^()]*\\)$/, '') === ${JSON.stringify(pick.name)});
     return tr ? [...tr.querySelectorAll('.income-market')].map(td => td.innerText.trim()) : null; })()`);
   const vDay = (price) => Math.round(4 * price / 7).toLocaleString();
@@ -46,13 +57,11 @@ module.exports = async (t) => {
   check(JSON.stringify(venture) === JSON.stringify([worldDay, vDay(8000), vDay(7000)]), `venture rewards at market prices: ${JSON.stringify(venture)}`);
   check(asked.some((u) => u.startsWith('/api/v2/Maduin/')) && asked.some((u) => u.startsWith('/api/v2/Dynamis/')) && asked.some((u) => u.startsWith('/api/v2/North-America/')),
     'asked for the world, the data center and the region');
-  const lootHeads = await ev(`[...document.querySelectorAll('.loot-subs thead th')].map(th => th.textContent.replace(/[▲▼]/g, '').trim())`);
-  check(lootHeads.includes('Vendor gil / voyage') && lootHeads.includes('Vendor value / day') && lootHeads.includes('World market / day'),
-    'vendor and market columns side by side, named as such: ' + JSON.stringify(lootHeads));
   const adjusted = await ev(`(() => { const n = document.querySelector('.market-adjusted-note'); return n ? { text: n.innerText, title: n.title } : null; })()`);
   check(!!adjusted && /1 item price was adjusted for odd listings: Test Item 5112/.test(adjusted.text) && /Ignored 1 listing at 40 gil/.test(adjusted.title),
     'Income says which item prices were adjusted, and why on hover: ' + JSON.stringify(adjusted));
   await shot('income-live');
+  await incomeTab('Subs');
 
   await nav('Summary');
   await waitFor(`/Market: /.test((document.querySelector('.retainers-income') || {}).innerText || '')`, 'the market value on the Summary', 20000);

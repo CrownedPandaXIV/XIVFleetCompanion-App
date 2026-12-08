@@ -54,7 +54,7 @@ module.exports = async (t) => {
   const saved = await t.query(`SELECT setting_value FROM fleet_economics_settings WHERE setting_key = 'income_window_days'`);
   check(saved.length === 1 && Number(saved[0].setting_value) === 3, 'the window is saved: ' + JSON.stringify(saved));
 
-  await ev(`[...document.querySelectorAll('.income-controls label')].find(l => l.innerText.includes('Group by account')).querySelector('input').click()`);
+  await ev(`[...document.querySelectorAll('.income label')].find(l => l.innerText.includes('Group by account')).querySelector('input').click()`);
   await sleep(300);
   check(await ev(`document.querySelectorAll('.income .account-group > h1').length`) === 0 && await ev(`document.querySelectorAll('.income-table').length`) === 1, 'ungrouped: one table');
 };

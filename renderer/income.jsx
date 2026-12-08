@@ -137,8 +137,8 @@ function MarketNote({ market }) {
 
 // Loot per voyage and venture income (ipc/details.js, loot.js): what Submarine Tracker recorded for each
 // voyage and AutoRetainer for each venture, copied by plugin 0.10.0 (database version 8).
-// uses: what the player runs (play-style.js); Loot per Voyage is only for subs, Retainer Ventures only for retainers.
-function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true }, filter = '' }) {
+// One of the Income page's tabs (part): Loot per Voyage ('loot') or Retainer Ventures ('ventures').
+function IncomeLootSection({ refreshKey, part, filter = '' }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   // The market columns only exist while live prices are on.
@@ -181,7 +181,7 @@ function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true },
     <div className="income-loot">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
       <MarketNote market={data.market} />
-      {uses.subs && (<React.Fragment>
+      {part === 'loot' && (<React.Fragment>
       <h2 style={{ padding: '16px 24px 0' }}>Loot per Voyage</h2>
       <div className="supplies-note">
         What each voyage really brought back over the last {data.windowDays} days, from Submarine Tracker (items at what a vendor pays;
@@ -205,7 +205,7 @@ function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true },
       )}
       </React.Fragment>)}
 
-      {uses.retainers && (<React.Fragment>
+      {part === 'ventures' && (<React.Fragment>
       <h2 style={{ padding: '16px 24px 0' }}>Retainer Ventures</h2>
       <div className="supplies-note">
         Venture rewards AutoRetainer recorded over the last {data.windowDays} days, at what a vendor pays (items are often worth more on
@@ -225,6 +225,7 @@ function IncomeLootSection({ refreshKey, uses = { subs: true, retainers: true },
   );
 }
 
+let incomeTabShown = 'subs';
 function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const [data, setData] = useState(null);
   const incomeSort = useColumnSort();
@@ -239,6 +240,9 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const [windowSaves, setWindowSaves] = useState(0);
   // The Filter box, as the plugin's: every table on the page (characters by character, world and account).
   const [incomeFilter, setIncomeFilter] = usePageFilter('income');
+  // The tab shown, kept while the app is open (as the plugin's tab bar keeps it).
+  const [incomeTab, setIncomeTab] = useState(() => incomeTabShown);
+  const chooseTab = (k) => { incomeTabShown = k; setIncomeTab(k); };
 
   function load() {
     window.api.getIncome().then((result) => {
@@ -275,16 +279,33 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
       </select>
     </label>
   );
-  // Retainers only: the salvage income and Loot per Voyage are for subs, so only venture income is shown.
-  if (!uses.subs) {
+  // The tabs, as the plugin's: Subs, Loot per Voyage and Retainer Ventures, leaving out those for what isn't run
+  // (What do you run?). The window and the Filter box sit above them: they're for all three.
+  const tabs = [...(uses.subs ? [['subs', 'Subs'], ['loot', 'Loot per Voyage']] : []), ...(uses.retainers ? [['ventures', 'Retainer Ventures']] : [])];
+  const shownTab = tabs.some(([k]) => k === incomeTab) ? incomeTab : (tabs[0] ? tabs[0][0] : null);
+  const tabButtons = (
+    <div className="controls income-tabs">
+      {tabs.map(([k, label]) => (
+        <React.Fragment key={k}>
+          <button onClick={() => chooseTab(k)} className={`sub-tab${shownTab === k ? ' active' : ''}`} aria-pressed={shownTab === k}>{label}</button>{' '}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+  const topControls = (
+    <div className="controls income-controls">
+      {windowChoice}
+      <FilterBox page="income" value={incomeFilter} onChange={setIncomeFilter} />
+      {saveError && <span className="error-inline">{saveError}</span>}
+    </div>
+  );
+  if (shownTab !== 'subs') {
     return (
       <div className="income">
-        <div className="controls income-controls">
-          {windowChoice}
-          <FilterBox page="income" value={incomeFilter} onChange={setIncomeFilter} />
-          {saveError && <span className="error-inline">{saveError}</span>}
-        </div>
-        <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} uses={uses} filter={incomeFilter} />
+        {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
+        {topControls}
+        {tabButtons}
+        {shownTab && <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} part={shownTab} filter={incomeFilter} />}
       </div>
     );
   }
@@ -298,15 +319,14 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   return (
     <div className="income">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
-      <div className="controls income-controls">
-        {windowChoice}
+      {topControls}
+      {tabButtons}
+      <div className="controls">
         <label>
           <input type="checkbox" checked={groupByAccountEnabled} onChange={(e) => setGroupByAccountEnabled(e.target.checked)} />
           {' '}Group by account
         </label>
         <ColumnPicker cols={incomeCols} />
-        <FilterBox page="income" value={incomeFilter} onChange={setIncomeFilter} />
-        {saveError && <span className="error-inline">{saveError}</span>}
       </div>
 
       <div className="supplies-summary">
@@ -349,8 +369,6 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
         </div>
       ))}
       {rows.length > 0 && !groupByAccountEnabled && incomeTable(rows)}
-
-      <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} uses={uses} filter={incomeFilter} />
     </div>
   );
 }

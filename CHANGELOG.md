@@ -30,6 +30,9 @@ All notable changes to the app are recorded here. Versions follow
   **Edit**, which opens a small box with the target mode, the value and "Only crafted gear counts", and Save, Clear and
   Cancel (was four columns: Target mode, Target value, Only crafted? and Actions). A saved column layout picks the new
   column up by itself.
+- **Income in three tabs, as the plugin's:** Subs, Loot per Voyage and Retainer Ventures (was all three one under the
+  other), leaving out the tabs for what you don't run (What do you run?). "Income over the last" and the Filter box sit
+  above the tabs, for all three; the tab you were on is kept while the app is open.
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 

@@ -45,6 +45,11 @@ module.exports = async (t) => {
 
   // ---- Income: loot per voyage and venture income ----
   await nav('Income');
+  const incomeTab = async (label) => {
+    await waitFor(`[...document.querySelectorAll('button.sub-tab')].some(b => b.innerText.trim() === ${JSON.stringify(label)})`, `the ${label} tab`, 20000);
+    await t.clickText('button.sub-tab', label);
+  };
+  await incomeTab('Loot per Voyage');
   await waitFor(`!!document.querySelector('.loot-subs')`, 'the loot per voyage table', 20000);
   const lootRow = await ev(`(() => { const tr = [...document.querySelectorAll('.loot-subs tbody tr')].find(r => r.children[1].innerText.trim() === ${JSON.stringify(pick.sub_name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
@@ -52,10 +57,14 @@ module.exports = async (t) => {
   check(lootRow && lootRow[0] === pick.name && lootRow[3] === '2' && lootRow[4] === (121500 / 2).toLocaleString(),
     'a sub\'s voyages, with its character and gil per voyage: ' + JSON.stringify(lootRow));
   check(await ev(`[...document.querySelectorAll('.loot-routes tbody tr')].some(r => r.children[0].innerText.trim() !== '')`), 'the routes taken are listed');
+  await shot('loot');
+  await incomeTab('Retainer Ventures');
+  await waitFor(`!!document.querySelector('.venture-income')`, 'the venture income table', 20000);
   const ventureRow = await ev(`(() => { const tr = [...document.querySelectorAll('.venture-income tbody tr')].find(r => r.children[0].innerText.trim().replace(/ \\([^()]*\\)$/, '') === ${JSON.stringify(pick.name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
   check(ventureRow && ventureRow[1] === '2' && ventureRow[2] === '3', 'venture rewards per character: 2 retainers, 3 rewards: ' + JSON.stringify(ventureRow));
-  await shot('loot');
+  await shot('ventures');
+  await incomeTab('Subs');
 
   // ---- Gil & Market ----
   await nav('Gil & Market');
