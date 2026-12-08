@@ -26,6 +26,12 @@ All notable changes to the app are recorded here. Versions follow
   Gil & Market and Character Roster: type any words (in any order, any case) to show only the rows that have them all,
   and "Nothing matches." when none do. The filter stays while you move between pages. On Salvage the total counts the
   characters shown; on the Character Roster, dragging to reorder is off while a filter is typed.
+- **Retainers: Gear target in one column, as the plugin's:** the target ("Level 90", "ilvl 610, crafted only") and
+  **Edit**, which opens a small box with the target mode, the value and "Only crafted gear counts", and Save, Clear and
+  Cancel (was four columns: Target mode, Target value, Only crafted? and Actions). A saved column layout picks the new
+  column up by itself.
+- **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
+  for the plugin's Avg ilvl hover (older plugins read the view as before).
 
 ## 1.13.7 - 2026-12-07
 

@@ -161,8 +161,7 @@ function AvgIlvlCell({ avgIlvl, gearSlots, jobAbbreviation, targetMode, targetVa
   );
 }
 
-// The Retainers page's own columns. Target mode / Value / Only Crafted / Actions edit the row's target, so they read
-// and change the row's working state, passed in as `ctx`.
+// The Retainers page's own columns. Gear target saves through the page (`ctx`: onSaveTarget, onClearTarget).
 const RETAINER_COLUMN_DEFS = [
   // The owner once, on their first retainer (while the table isn't sorted by a column).
   { key: 'owner', label: 'Owner', cell: (r) => (r.sameOwnerAbove ? '' : <CharacterName name={r.owner_name} world={r.world} />), sort: (r) => r.owner_name },
@@ -176,74 +175,93 @@ const RETAINER_COLUMN_DEFS = [
     td: (r) => <AvgIlvlCell avgIlvl={r.avg_ilvl} gearSlots={r.gear_slots} jobAbbreviation={r.job_abbreviation} targetMode={r.target_mode} targetValue={r.target_value} onlyCrafted={r.only_crafted} /> },
   { key: 'ventureType', label: 'Venture type', cell: (r) => r.venture_type || '—', sort: (r) => r.venture_type },
   { key: 'status', label: 'Status', sortable: false, cell: (r) => <RetainerStatusCell hasVenture={r.has_venture} ventureEndsAt={r.venture_ends_at} hasJob={!!r.job_abbreviation} /> },
-  { key: 'targetMode', label: 'Target mode', sort: (r) => r.target_mode,
-    cell: (r, ctx) => (
-      <select value={ctx.targetMode} onChange={(e) => ctx.setTargetMode(e.target.value)}>
-        <option value="">—</option>
-        <option value="level">Level</option>
-        <option value="ilvl">ilvl</option>
-      </select>
-    ) },
-  { key: 'targetValue', label: 'Target value', sort: (r) => (typeof r.target_value === 'number' ? r.target_value : null),
-    cell: (r, ctx) => (
-      <input type="number" value={ctx.targetValue} onChange={(e) => ctx.setTargetValue(e.target.value)} style={{ width: '60px' }} disabled={!ctx.targetMode} />
-    ) },
-  { key: 'onlyCrafted', label: 'Only crafted?', sort: (r) => (r.only_crafted ? 1 : 0),
-    cell: (r, ctx) => <input type="checkbox" checked={ctx.onlyCrafted} onChange={(e) => ctx.setOnlyCrafted(e.target.checked)} /> },
-  { key: 'actions', label: 'Actions', sortable: false,
-    td: (r, ctx) => (
-      <td style={{ whiteSpace: 'nowrap' }}>
-        <button onClick={ctx.handleSave}>Save</button>{' '}
-        <button onClick={ctx.handleClear}>Clear</button>
-        {ctx.saveStatus && <div style={{ fontSize: '0.8em', color: 'var(--dim)' }}>{ctx.saveStatus}</div>}
-      </td>
-    ) }
+  // The target ("ilvl 90, crafted only"), and Edit: a small box with the mode, value and crafted-only, Save and Clear,
+  // as the plugin's Gear target column (MainWindow.Edits.cs TargetCell).
+  { key: 'target', label: 'Gear target', sort: (r) => (r.target_mode ? `${r.target_mode} ${String(r.target_value ?? 0).padStart(4, '0')}` : null),
+    td: (r, ctx) => <GearTargetCell retainer={r} ctx={ctx} /> },
 ];
 // Master-list columns the Retainers page already has of its own.
 const RETAINER_DUPLICATE_EXTRAS = ['x_world'];
 
-// Target editing follows the same pattern as SubRuleRow - local draft
-// state, explicit Save button, no auto-save-on-keystroke. Clear resets
-// the row to "no target set" (deletes the retainer_gear_targets row
-// entirely, per the earlier design decision, rather than just blanking
-// fields in an existing row).
-function RetainerTargetRow({ retainer, cols, onSaveTarget, onClearTarget }) {
-  // Edits are kept only until saved: with none, the row shows the target as read last (a target changed in the game
-  // shows after a refresh, as the plugin does), so Save never writes an old copy back over it.
-  const saved = { targetMode: retainer.target_mode || '', targetValue: retainer.target_value ?? '', onlyCrafted: !!retainer.only_crafted };
-  const [draft, setDraft] = useState(null);
-  const shown = draft || saved;
-  const { targetMode, targetValue, onlyCrafted } = shown;
-  const edit = (field) => (value) => setDraft({ ...shown, [field]: value });
-  const setTargetMode = edit('targetMode');
-  const setTargetValue = edit('targetValue');
-  const setOnlyCrafted = edit('onlyCrafted');
-  const [saveStatus, setSaveStatus] = useState('');
+// The words for a saved gear target, as the plugin's: "Level 90", "ilvl 610, crafted only".
+function gearTargetText(r) {
+  return `${r.target_mode === 'level' ? 'Level' : 'ilvl'} ${r.target_value ?? ''}${r.only_crafted ? ', crafted only' : ''}`;
+}
 
-  async function handleSave() {
-    setSaveStatus('Saving...');
-    const result = await onSaveTarget(retainer.retainer_id, {
-      targetMode: targetMode || null,
-      targetValue: targetValue === '' ? null : Number(targetValue),
-      onlyCrafted
+// A popover that closes on a click elsewhere or Escape.
+function useClosingPopover() {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  return { open, setOpen, box };
+}
+
+// The Gear target cell: the target as saved, and Edit. The box starts from the saved target each time it opens (a
+// target changed in the game shows after a refresh, as the plugin does), so Save never writes an old copy back. Clear
+// takes the target away (its retainer_gear_targets row goes).
+function GearTargetCell({ retainer: r, ctx }) {
+  const { open, setOpen, box } = useClosingPopover();
+  const [draft, setDraft] = useState({ mode: '', value: '', crafted: false });
+  const [status, setStatus] = useState('');
+  const start = () => {
+    setDraft({ mode: r.target_mode || '', value: r.target_value ?? '', crafted: !!r.only_crafted });
+    setStatus('');
+    setOpen(true);
+  };
+  async function save() {
+    setStatus('Saving...');
+    const result = await ctx.onSaveTarget(r.retainer_id, {
+      targetMode: draft.mode || null,
+      targetValue: draft.value === '' || (!draft.mode && Number(draft.value) === 0) ? null : Number(draft.value),
+      onlyCrafted: draft.crafted,
     });
-    if (result.success) setDraft(null);
-    setSaveStatus(result.success ? 'Saved.' : `Failed: ${result.error}`);
+    if (result.success) setOpen(false); else setStatus(`Failed: ${result.error}`);
   }
-
-  async function handleClear() {
-    setSaveStatus('Clearing...');
-    const result = await onClearTarget(retainer.retainer_id);
-    if (result.success) {
-      setDraft(null);
-      setSaveStatus('Cleared.');
-    } else {
-      setSaveStatus(`Failed: ${result.error}`);
-    }
+  async function clear() {
+    setStatus('Clearing...');
+    const result = await ctx.onClearTarget(r.retainer_id);
+    if (result.success) setOpen(false); else setStatus(`Failed: ${result.error}`);
   }
-
-  const ctx = { targetMode, setTargetMode, targetValue, setTargetValue, onlyCrafted, setOnlyCrafted, saveStatus, handleSave, handleClear };
-  return <tr><ColumnBodyCells cols={cols} row={retainer} ctx={ctx} /></tr>;
+  return (
+    <td style={{ whiteSpace: 'nowrap', position: 'relative' }}>
+      <span ref={box}>
+        {r.target_mode ? gearTargetText(r) : <span className="dim">—</span>}{' '}
+        <button type="button" className="gear-target-edit" onClick={() => (open ? setOpen(false) : start())}>Edit</button>
+        {open && (
+          <div className="gear-target-box">
+            <div>Gear target for {r.retainer_name}</div>
+            <label>
+              <select value={draft.mode} onChange={(e) => setDraft({ ...draft, mode: e.target.value })}>
+                <option value="">—</option>
+                <option value="level">Level</option>
+                <option value="ilvl">ilvl</option>
+              </select> Target mode
+            </label>
+            <label>
+              <input type="number" value={draft.value} disabled={!draft.mode} style={{ width: '80px' }}
+                onChange={(e) => setDraft({ ...draft, value: e.target.value })} /> Target value
+            </label>
+            <label>
+              <input type="checkbox" checked={draft.crafted} onChange={(e) => setDraft({ ...draft, crafted: e.target.checked })} /> Only crafted gear counts
+            </label>
+            <div>
+              <button type="button" onClick={save}>Save</button>{' '}
+              <button type="button" onClick={clear}>Clear</button>{' '}
+              <button type="button" onClick={() => setOpen(false)}>Cancel</button>
+            </div>
+            {status && <div className="dim" style={{ fontSize: '0.85em' }}>{status}</div>}
+          </div>
+        )}
+      </span>
+    </td>
+  );
 }
 
 function RetainersView({ refreshKey }) {
@@ -308,8 +326,10 @@ function RetainersView({ refreshKey }) {
       </thead>
       <tbody>
         {rowsToShow.map((r, i) => (
-          <RetainerTargetRow key={r.retainer_id}
-            retainer={{ ...r, sameOwnerAbove: !retainersSort.sortColumn && i > 0 && String(rowsToShow[i - 1].owner_cid) === String(r.owner_cid) }} cols={retainersCols} onSaveTarget={handleSaveTarget} onClearTarget={handleClearTarget} />
+          <tr key={r.retainer_id}>
+            <ColumnBodyCells cols={retainersCols} row={{ ...r, sameOwnerAbove: !retainersSort.sortColumn && i > 0 && String(rowsToShow[i - 1].owner_cid) === String(r.owner_cid) }}
+              ctx={{ onSaveTarget: handleSaveTarget, onClearTarget: handleClearTarget }} />
+          </tr>
         ))}
       </tbody>
     </table>

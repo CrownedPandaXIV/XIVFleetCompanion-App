@@ -795,6 +795,13 @@
     .shopping-places { color: var(--text-soft); font-size: 12px; }
     .shopping-total { margin-left: 10px; color: var(--gil); font-size: 14px; }
     .shopping-note.shopping-too-few { color: var(--warn); }
+    /* Retainers' Gear target: a small Edit, and its box (as the plugin's popup). */
+    button.gear-target-edit { padding: 1px 8px; font-size: 12px; margin-left: 4px; }
+    .gear-target-box {
+      position: absolute; top: 100%; right: 0; z-index: 25; display: flex; flex-direction: column; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border-strong); padding: 10px; width: max-content;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
     button.link-button { padding: 0; background: transparent; border: none; color: var(--link); cursor: pointer; font-size: 12px; text-decoration: underline; }
     /* How long since an FC house was last entered (Free Companies tab and Summary): green while recent. */
     .house-age { color: var(--good); }

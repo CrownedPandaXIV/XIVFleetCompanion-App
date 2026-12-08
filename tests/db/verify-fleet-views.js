@@ -405,7 +405,7 @@ const setting = (client, key, value) => client.query(`INSERT INTO fleet_economic
         (12, 1, 'Unseen', 0, NULL, NULL, NULL, NULL, NULL, 2, NULL),
         (13, 99, 'Orphan', 10, 5, 1, false, NULL, NULL, NULL, NULL)`);
       await client.query(`INSERT INTO companion_inventory_snapshot (owner_cid, retainer_id, sorted_container, sorted_slot_index, item_id, quantity) VALUES
-        (1, 10, 11000, 0, 40000, 1), (1, 10, 11000, 1, 40001, 1), (1, 10, 10000, 0, 5, 99), (1, 10, 11000, 2, NULL, 0)`);
+        (1, 10, 11000, 0, 40000, 1), (1, 10, 11000, 1, 1040001, 1), (1, 10, 10000, 0, 5, 99), (1, 10, 11000, 2, NULL, 0)`);
       await client.query(`INSERT INTO retainer_gear_targets (retainer_id, target_mode, target_value, only_crafted) VALUES (10, 'ilvl', 690, true)`);
       const rows = (await client.query('SELECT * FROM fleet_retainers_view ORDER BY retainer_id')).rows;
       assert.deepStrictEqual(rows.map((r) => [Number(r.retainer_id), r.owner_name, r.retainer_name, r.job, r.level, r.has_venture, r.venture_id, r.target_mode, r.target_value, r.only_crafted, r.items_seen, r.sort_index]), [
@@ -415,8 +415,9 @@ const setting = (client, key, value) => client.query(`INSERT INTO fleet_economic
         [13, null, 'Orphan', 10, 5, false, null, null, null, false, false, null],
       ], 'as the Retainers page reads them (ipc/retainers.js get-retainer-targets): items seen when stored or seen holding nothing');
       assert.strictEqual(Number(rows[0].venture_ends_at), 1800000000);
-      const gear = (await client.query('SELECT retainer_id, item_id FROM fleet_retainer_gear_view ORDER BY item_id')).rows;
-      assert.deepStrictEqual(gear.map((g) => [Number(g.retainer_id), g.item_id]), [[10, 40000], [10, 40001]], 'only what it wears (container 11000), as the Avg ilvl');
+      const gear = (await client.query('SELECT retainer_id, item_id, hq, sorted_slot_index FROM fleet_retainer_gear_view ORDER BY item_id')).rows;
+      assert.deepStrictEqual(gear.map((g) => [Number(g.retainer_id), g.item_id, g.hq, g.sorted_slot_index]), [[10, 40000, false, 0], [10, 40001, true, 1]],
+        'only what it wears (container 11000), as the Avg ilvl; high quality as the item itself, marked, with the order it is worn in');
     });
 
     await scenario('PCs: every setup as the PCs page reads it, with what it couldn\'t see one per line', async () => {
