@@ -199,6 +199,8 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
       )}
       {routesShown.length > 0 && (
         <React.Fragment>
+          <h2 style={{ padding: '16px 24px 0' }}>By Route</h2>
+          <div className="supplies-note">Each route's voyages, best gil a voyage first.</div>
           <div className="controls"><ColumnPicker cols={routeCols} /></div>
           <ColumnTable cols={routeCols} sort={routeSort} rows={routesShown} rowKey={(r) => r.route} className="income-table loot-routes" />
         </React.Fragment>

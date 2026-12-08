@@ -639,7 +639,7 @@ function NoLabelNote({ characters = 0, setups = 0 }) {
     : `${characters} character${characters === 1 ? ' has' : 's have'} no account label`;
   return (
     <div className="supplies-note no-label-note">
-      <span className="note-warn">{what},</span> so the app can't tell which account {setups ? (setups === 1 ? 'it syncs' : 'they sync') : (characters === 1 ? 'it is on' : 'they are on')} or
+      <span className="note-warn">{what},</span> so Fleet Companion can't tell which account {setups ? (setups === 1 ? 'it syncs' : 'they sync') : (characters === 1 ? 'it is on' : 'they are on')} or
       spot two games syncing the same character. In each game's Fleet Companion plugin settings, fill in Account Label,
       for example with the account's name.
     </div>

@@ -822,7 +822,9 @@
       height: 100vh;
     }
     .sidebar {
-      width: 180px;
+      /* As wide as its longest line (a page and its count), at least the plugin's width. */
+      width: max-content;
+      min-width: 210px;
       flex-shrink: 0;
       background: var(--sidebar);
       border-right: 1px solid var(--hover);
@@ -841,6 +843,8 @@
       font-size: 13px;
       color: var(--text-soft);
     }
+    /* A page and its count on one line, as the plugin's sidebar. */
+    .sidebar-button > div { white-space: nowrap; }
     .sidebar-button:hover {
       background: var(--panel);
     }

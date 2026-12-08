@@ -47,6 +47,12 @@ All notable changes to the app are recorded here. Versions follow
 - **Subs and Parts Detail: one table per account, as the plugin's** (was a table for each character): Character is the
   first column, each character named once on their first row (on Subs, their account on hover), and each account's
   heading says how many subs or parts it holds ("acct0 · 40 subs"). The columns line up down the page.
+- **Sidebar:** a page and its count stay on one line ("Route Optimization · 174 to switch" no longer wraps), and the
+  sidebar widens to fit it (at least as wide as the plugin's).
+- **Income, Loot per Voyage:** a **By Route** heading over the routes table, with "Each route's voyages, best gil a voyage
+  first.", as the plugin's.
+- **Wording, as the plugin's:** the no-account-label and update-the-plugin notes say "Fleet Companion" (not "the app"),
+  and the unseen-retainers note drops the old line about plugin 0.9.0.
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 

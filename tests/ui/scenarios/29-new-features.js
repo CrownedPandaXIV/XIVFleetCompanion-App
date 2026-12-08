@@ -104,7 +104,7 @@ module.exports = async (t) => {
   check(pcs.length === 2 && pcs[0][0].text.replace('×', '').trim() === 'DESKTOP-1' && pcs[1][0].text.replace('×', '').trim() === 'LAPTOP', 'one row per PC and account');
   check(pcs[0][2].cls.includes('supply-danger') && pcs[0][2].text === '0.11.1 (update)' && pcs[1][2].cls === '' && pcs[1][2].text === '0.14.0',
     'a plugin too old for this app shows red, marked "update": ' + JSON.stringify(pcs.map((r) => r[2])));
-  check(/^Update the plugin on DESKTOP-1 \(acct1\)\. This version of the app needs plugin 0\.14\.0 or newer/.test(await ev(`document.querySelector('.pcs-update-plugin').innerText`)),
+  check(/^Update the plugin on DESKTOP-1 \(acct1\)\. Fleet Companion needs plugin 0\.14\.0 or newer/.test(await ev(`document.querySelector('.pcs-update-plugin').innerText`)),
     'and a note above the table says which PC to update and how');
   check(pcs[0][10].text.startsWith('2 things') && pcs[1][10].text === 'Nothing', 'what each PC could not see');
   check(pcs[0][5].text === 'Yes' && pcs[1][5].text === 'No' && pcs[1][5].cls.includes('tone-warn') && pcs[0][5].cls.includes('tone-good'),

@@ -398,10 +398,7 @@ function UnseenRetainers({ rows }) {
           <li key={r.retainer_id}>{r.retainer_name} ({r.owner_name || 'unknown character'}{r.world ? ` @ ${r.world}` : ''})</li>
         ))}
       </ul>
-      <div className="unseen-retainers-note">
-        With plugin 0.9.0 or older, a retainer that holds nothing is listed
-        too. The plugin's Check what I can see (/xivfleet check) shows what each PC can see.
-      </div>
+      <div className="unseen-retainers-note">The plugin's Check what I can see (/xivfleet check) shows what each PC can see.</div>
     </details>
   );
 }

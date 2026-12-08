@@ -162,7 +162,7 @@ function PcsView({ refreshKey }) {
       {tooOld.length > 0 && (
         <div className="pcs-update-plugin" role="status">
           <strong>Update the plugin on {tooOld.map((p) => `${p.pc_name}${p.account_label ? ` (${p.account_label})` : ''}`).join(', ')}.</strong>
-          {' '}This version of the app needs plugin {data.minPluginVersion} or newer; some columns stay empty until then. In the game:
+          {' '}Fleet Companion needs plugin {data.minPluginVersion} or newer; some columns stay empty until then. In the game:
           type /xlplugins, open Installed Plugins, and update XIV Fleet Companion.
         </div>
       )}
