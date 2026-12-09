@@ -817,6 +817,7 @@ function App() {
                 {rosterSort.sortColumn && (
                   <button
                     style={{ marginLeft: '16px' }}
+                    title={RESET_SORT_HOVER}
                     onClick={() => rosterSort.resetSort(setGroupByAccountEnabled)}
                   >
                     Reset Sorting

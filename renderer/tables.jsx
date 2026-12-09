@@ -751,13 +751,21 @@ function tableToRows(table) {
   return rows;
 }
 
-// A name for the export: the tab, and the nearest heading above the table.
+// The Reset Sorting button's hover, as the plugin's.
+const RESET_SORT_HOVER = "Back to the table's own order (the Character Roster's for characters).";
+
+// A name for the export: the tab, and the nearest heading above the table (a table's data-export-title instead,
+// and headings marked data-export-skip passed over, as the plugin's).
 function tableTitle(table) {
+  if (table.dataset && table.dataset.exportTitle) {
+    const tab0 = document.querySelector('.sidebar-button.active .sidebar-label');
+    return [tab0 ? tab0.textContent.trim() : '', table.dataset.exportTitle].filter(Boolean).join(' - ');
+  }
   const tab = document.querySelector('.sidebar-button.active .sidebar-label');
   let heading = null;
   for (let node = table; node && !heading && node !== document.body; node = node.parentElement) {
     for (let sibling = node.previousElementSibling; sibling && !heading; sibling = sibling.previousElementSibling) {
-      if (/^H[1-4]$/.test(sibling.tagName)) heading = sibling;
+      if (/^H[1-4]$/.test(sibling.tagName) && !sibling.hasAttribute('data-export-skip')) heading = sibling;
     }
   }
   const parts = [tab ? tab.textContent.trim() : '', heading ? heading.childNodes[0].textContent.trim() : ''].filter(Boolean);

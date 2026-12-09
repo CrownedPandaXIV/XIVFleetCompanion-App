@@ -24,7 +24,7 @@ module.exports = async (t) => {
 
   for (const [label, sign] of [
     ['Parts', 'Look ahead'],
-    ['Salvage', 'Fleet Total'],
+    ['Salvage', 'Fleet-Wide Salvage Total'],
     ['Route Optimization', 'Group by account'],
     ['Subs', 'Group by account'],
     ['Retainers', 'Group by account'],

@@ -137,6 +137,25 @@ function MarketNote({ market }) {
 
 // Loot per voyage and venture income (ipc/details.js, loot.js): what Submarine Tracker recorded for each
 // voyage and AutoRetainer for each venture, copied by plugin 0.10.0 (database version 8).
+// A table's Group by account, as the plugin's: a tickbox while the table isn't sorted, Reset Sorting while it is.
+function GroupControls({ sort, group, setGroup }) {
+  return sort.sortColumn
+    ? <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort(setGroup)}>Reset Sorting</button>
+    : <label><input type="checkbox" checked={group} onChange={(e) => setGroup(e.target.checked)} />{' '}Group by account</label>;
+}
+
+// One table per account under its heading ("acct0 · 3 subs"), as Subs and the plugin's account bands; one table while
+// sorted or not grouped.
+function GroupedTables({ rows, sort, group, noun, table }) {
+  if (sort.sortColumn || !group) return table(rows);
+  return groupByAccount(rows).map((g) => (
+    <div key={g.label} className="account-group">
+      <h2>{g.label} <span className="count">· {g.rows.length} {g.rows.length === 1 ? noun[0] : noun[1]}</span></h2>
+      {table(g.rows)}
+    </div>
+  ));
+}
+
 // One of the Income page's tabs (part): Loot per Voyage ('loot') or Retainer Ventures ('ventures').
 function IncomeLootSection({ refreshKey, part, filter = '' }) {
   const [data, setData] = useState(null);
@@ -151,6 +170,8 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
   const routeSort = useColumnSort();
   const routeCols = useTableColumns({ tableKey: 'lootRoutes', ownDefs: routeDefs, rows: null, idOf: () => null });
   const ventureSort = useColumnSort();
+  const [lootGroup, setLootGroup] = useState(true);
+  const [ventureGroup, setVentureGroup] = useState(true);
   const ventureCols = useTableColumns({
     tableKey: 'ventureIncome', ownDefs: ventureDefs, subject: 'character', excludeExtras: INCOME_DUPLICATE_EXTRAS,
     rows: data && data.ventures ? data.ventures : null, idOf: (r) => r.ownerCid, refreshKey,
@@ -193,8 +214,9 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
       {lootCols.rows.length === 0 && <div className="status">No voyages recorded in this time. Submarine Tracker records a voyage when its loot is collected on a PC running it.</div>}
       {subs.length > 0 && (
         <React.Fragment>
-          <div className="controls"><ColumnPicker cols={lootCols} /></div>
-          <ColumnTable cols={lootCols} sort={lootSort} rows={subs} rowKey={(s) => `${s.fcId}|${s.register}`} className="income-table loot-subs" />
+          <div className="controls"><GroupControls sort={lootSort} group={lootGroup} setGroup={setLootGroup} /><ColumnPicker cols={lootCols} /></div>
+          <GroupedTables rows={subs} sort={lootSort} group={lootGroup} noun={['sub', 'subs']}
+            table={(list) => <ColumnTable cols={lootCols} sort={lootSort} rows={list} rowKey={(s) => `${s.fcId}|${s.register}`} className="income-table loot-subs" />} />
         </React.Fragment>
       )}
       {routesShown.length > 0 && (
@@ -218,8 +240,9 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
       {data.ventures.length > 0 && venturesShown.length === 0 && <div className="status">Nothing matches.</div>}
       {venturesShown.length > 0 && (
         <React.Fragment>
-          <div className="controls"><ColumnPicker cols={ventureCols} /></div>
-          <ColumnTable cols={ventureCols} sort={ventureSort} rows={venturesShown} rowKey={(r) => r.ownerCid} className="income-table venture-income" />
+          <div className="controls"><GroupControls sort={ventureSort} group={ventureGroup} setGroup={setVentureGroup} /><ColumnPicker cols={ventureCols} /></div>
+          <GroupedTables rows={venturesShown} sort={ventureSort} group={ventureGroup} noun={['character', 'characters']}
+            table={(list) => <ColumnTable cols={ventureCols} sort={ventureSort} rows={list} rowKey={(r) => r.ownerCid} className="income-table venture-income" />} />
         </React.Fragment>
       )}
       </React.Fragment>)}
@@ -330,7 +353,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
             {' '}Group by account
           </label>
         )}
-        {incomeSort.sortColumn && <button onClick={() => incomeSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
+        {incomeSort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => incomeSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
         <ColumnPicker cols={incomeCols} />
       </div>
 

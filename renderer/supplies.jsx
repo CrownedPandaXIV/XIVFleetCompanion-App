@@ -250,7 +250,7 @@ function SuppliesView({ refreshKey }) {
             {' '}Group by account
           </label>
         )}
-        {supplySort.sortColumn && <button onClick={() => supplySort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
+        {supplySort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => supplySort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
         <ColumnPicker cols={supplyCols} />
         {saveError && <span className="error-inline">{saveError}</span>}
       </div>

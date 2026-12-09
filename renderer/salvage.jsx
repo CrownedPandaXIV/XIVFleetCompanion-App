@@ -104,6 +104,8 @@ function SalvageView({ refreshKey }) {
 
   const shown = salvageCols.rows.filter((r) => matchesFilter(salvageFilter, r.character_name, r.world, r.account_label));
   const fleetTotal = shown.reduce((sum, r) => sum + Number(r.calculated_gil), 0);
+  const shownStandard = shown.reduce((sum, r) => sum + Number(r.standard_total), 0);
+  const shownExtravagant = shown.reduce((sum, r) => sum + Number(r.extravagant_total), 0);
 
   const table = (rowsToShow) => (
     <table>
@@ -137,17 +139,19 @@ function SalvageView({ refreshKey }) {
           </label>
         )}
         {salvageSort.sortColumn && (
-          <button onClick={() => salvageSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
+          <button title={RESET_SORT_HOVER} onClick={() => salvageSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={salvageCols} /></span>
         <FilterBox page="salvage" value={salvageFilter} onChange={setSalvageFilter} />
       </div>
 
-      <h2 style={{ padding: '8px 24px' }}>Fleet Total: <span className="gil">{fleetTotal.toLocaleString()} gil</span>{shown.length < rows.length ? <span className="dim"> (the characters shown)</span> : null}</h2>
+      <h2 data-export-skip style={{ padding: '8px 24px' }}>Fleet-Wide Salvage Total: <span className="gil">{fleetTotal.toLocaleString()} gil</span>{shown.length < rows.length ? <span className="dim"> (the characters shown)</span> : null}</h2>
+      <div className="salvage-counts" style={{ padding: '0 24px' }}>{shownStandard.toLocaleString()} standard, {shownExtravagant.toLocaleString()} extravagant</div>
+      <div className="dim" style={{ padding: '0 24px 8px' }}>Salvage in bags, retainers and saddlebags, and in the FC chest (counted on one member), at the fixed salvage prices.</div>
 
       <TrendCard title="Salvage value, whole fleet (gil)" metricKey="salvage_value" collapsible storageKey="trendCard:salvage" refreshKey={refreshKey} />
 
-      {rows.length === 0 && <div className="status">No salvage found.</div>}
+      {rows.length === 0 && <div className="status">No salvage held.</div>}
       {rows.length > 0 && shown.length === 0 && <div className="status">Nothing matches.</div>}
 
       {shown.length > 0 && salvageSort.sortColumn && table(salvageSorted)}
@@ -155,7 +159,7 @@ function SalvageView({ refreshKey }) {
       {shown.length > 0 && !salvageSort.sortColumn && groupByAccountEnabled &&
         groupByAccount(shown).map((group) => (
           <div key={group.label} className="account-group">
-            <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
+            <h2>{group.label} <span className="count">· {group.rows.length} {group.rows.length === 1 ? 'character' : 'characters'}</span></h2>
             {table(group.rows)}
           </div>
         ))}

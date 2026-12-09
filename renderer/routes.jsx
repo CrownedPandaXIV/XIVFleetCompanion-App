@@ -129,7 +129,7 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
           </label>
         )}
         {routeOptSort.sortColumn && (
-          <button onClick={() => routeOptSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
+          <button title={RESET_SORT_HOVER} onClick={() => routeOptSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={routeOptCols} /></span>
         <FilterBox page="routes" value={routesFilter} onChange={setRoutesFilter} />

@@ -364,7 +364,7 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
           </label>
         )}
         {subSort.sortColumn && (
-          <button onClick={() => subSort.resetSort(setGroupByAccountEnabled)}>
+          <button title={RESET_SORT_HOVER} onClick={() => subSort.resetSort(setGroupByAccountEnabled)}>
             Reset Sorting
           </button>
         )}

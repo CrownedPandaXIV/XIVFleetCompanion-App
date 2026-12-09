@@ -14,7 +14,7 @@ module.exports = async (t) => {
   await nav('Retainers'); await sleep(1500);
   check(await ev(`document.querySelectorAll('tbody tr').length`) > 0, 'Retainers lists retainers with their owners');
   await nav('Salvage'); await sleep(1500);
-  check(await ev(`document.querySelector('.main-pane').innerText.includes('Fleet Total')`), 'Salvage loads');
+  check(await ev(`document.querySelector('.main-pane').innerText.includes('Fleet-Wide Salvage Total')`), 'Salvage loads');
   await nav('Trends'); await sleep(1500);
   check(await ev(`!!document.querySelector('.main-pane canvas, .main-pane table')`), 'Trends shows a chart');
 };

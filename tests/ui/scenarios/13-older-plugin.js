@@ -12,7 +12,7 @@ module.exports = async (t) => {
   await waitFor(`document.querySelectorAll('tbody tr').length>0`, 'Free Company rows');
   check(await ev(`document.querySelectorAll('tbody tr').length`) === 80, 'Free Companies lists all 80 Free Companies');
   await nav('Salvage'); await sleep(1500);
-  check(await ev(`document.querySelector('.main-pane').innerText.includes('Fleet Total')`), 'Salvage loads');
+  check(await ev(`document.querySelector('.main-pane').innerText.includes('Fleet-Wide Salvage Total')`), 'Salvage loads');
 };
 
 module.exports.before = async (db) => {

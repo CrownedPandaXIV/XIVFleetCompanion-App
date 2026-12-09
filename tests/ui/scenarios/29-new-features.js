@@ -57,12 +57,16 @@ module.exports = async (t) => {
   check(lootRow && lootRow[0] === pick.name && lootRow[3] === '2' && lootRow[4] === (121500 / 2).toLocaleString(),
     'a sub\'s voyages, with its character and gil per voyage: ' + JSON.stringify(lootRow));
   check(await ev(`[...document.querySelectorAll('.loot-routes tbody tr')].some(r => r.children[0].innerText.trim() !== '')`), 'the routes taken are listed');
+  const lootGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
+  check(lootGroups.length > 0 && lootGroups.every((h) => / · \d+ subs?$/.test(h)), 'the subs grouped by account, as the plugin: ' + lootGroups.join(', '));
   await shot('loot');
   await incomeTab('Retainer Ventures');
   await waitFor(`!!document.querySelector('.venture-income')`, 'the venture income table', 20000);
   const ventureRow = await ev(`(() => { const tr = [...document.querySelectorAll('.venture-income tbody tr')].find(r => r.children[0].innerText.trim().replace(/ \\([^()]*\\)$/, '') === ${JSON.stringify(pick.name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
   check(ventureRow && ventureRow[1] === '2' && ventureRow[2] === '3', 'venture rewards per character: 2 retainers, 3 rewards: ' + JSON.stringify(ventureRow));
+  const ventureGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
+  check(ventureGroups.length > 0 && ventureGroups.every((h) => / · \d+ characters?$/.test(h)), 'the ventures grouped by account, as the plugin: ' + ventureGroups.join(', '));
   await shot('ventures');
   await incomeTab('Subs');
 

@@ -74,6 +74,7 @@ module.exports = async (t) => {
   await sleep(300);
   check(await ev(`document.querySelectorAll('.supplies > .account-group > h2').length`) === 0 && await ev(`document.querySelectorAll('.supplies > .supplies-table').length`) === 1
         && await ev(`!![...document.querySelectorAll('.supplies-controls button')].find(b => b.innerText === 'Reset Sorting')`), 'sorted: one table and Reset Sorting');
+  check(await ev(`[...document.querySelectorAll('.supplies-controls button')].find(b => b.innerText === 'Reset Sorting').title`) === "Back to the table's own order (the Character Roster's for characters).", 'Reset Sorting has the plugin\'s hover');
   await ev(`[...document.querySelectorAll('.supplies-controls button')].find(b => b.innerText === 'Reset Sorting').click()`);
   await sleep(300);
   check(await ev(`document.querySelectorAll('.supplies > .account-group > h2').length`) > 1, 'Reset Sorting: grouped again');

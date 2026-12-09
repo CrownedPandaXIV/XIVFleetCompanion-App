@@ -63,6 +63,14 @@ All notable changes to the app are recorded here. Versions follow
   last sync, and a use per day of "—" for why (not enough history yet).
 - **Income grouped by account as Subs and Supplies:** each account's heading with how many characters (was a large
   heading with the name only); sorting by a column shows one table, with Reset Sorting.
+  Loot per Voyage's subs and Retainer Ventures are grouped by account the same way, each with its own Group by account,
+  as the plugin's.
+- **Salvage, as the plugin's:** the total reads "Fleet-Wide Salvage Total:", with how many standard and extravagant
+  pieces under it and a note on where salvage is counted; with none, "No salvage held." Each account's heading
+  shows how many characters, as Subs and Supplies.
+- **Reset Sorting has the plugin's hover:** "Back to the table's own order (the Character Roster's for characters)."
+- **Export file names:** Salvage's table is named "Salvage" (was after the total line), and Sub Rules' "Parts - Sub Rules" (was
+  after the parts count), as the plugin's.
 - **Times ago, as the plugin writes them:** "12s ago", "5m ago", "3h ago", then "3 days ago" (were "just now",
   "5 min ago", "3 h ago"), in the header's Plugin data note, the sidebar and the PCs page.
 - **Income, Loot per Voyage:** a **By Route** heading over the routes table, with "Each route's voyages, best gil a voyage

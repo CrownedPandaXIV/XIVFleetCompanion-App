@@ -114,7 +114,7 @@ function FCDirectoryView({ refreshKey }) {
           </label>
         )}
         {fcSort.sortColumn && (
-          <button onClick={() => fcSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
+          <button title={RESET_SORT_HOVER} onClick={() => fcSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={fcCols} /></span>
         <FilterBox page="fcs" value={fcsFilter} onChange={setFcsFilter} />

@@ -16,6 +16,7 @@ module.exports = async (t) => {
   await waitFor(`[...document.querySelectorAll('button.sub-tab')].some((b) => b.innerText.trim() === 'Sub Rules')`, 'the Parts tabs', 20000);
   await ev(`[...document.querySelectorAll('button.sub-tab')].find((b) => b.innerText.trim() === 'Sub Rules').click()`);
   await waitFor(`document.querySelectorAll('.sub-rules tbody tr').length > 0`, 'the Sub Rules', 20000);
+  check(await ev(`tableTitle(document.querySelector('.sub-rules table'))`) === 'Parts - Sub Rules', 'the Sub Rules export is named Parts - Sub Rules, as the plugin\'s');
   const saved = (await ranks()).length;
 
   await ev(`[...document.querySelectorAll('.sub-rules button')].find((b) => b.innerText === 'Add Rule').click()`);

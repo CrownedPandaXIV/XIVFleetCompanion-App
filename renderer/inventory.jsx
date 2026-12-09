@@ -235,7 +235,7 @@ function CharacterInventoryTab({ refreshKey }) {
           </label>
           <HideEquippedBox hide={hideEquipped} onChange={setHideEquipped} />
           {!aggregate && sort.sortColumn && (
-            <button onClick={() => sort.resetSort()}>Reset Sorting</button>
+            <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>
           )}
           {!aggregate && <ColumnPicker cols={cols} />}
         </div>
@@ -435,7 +435,7 @@ function FcInventoryTab({ refreshKey }) {
             {' '}Aggregate totals across selected FCs
           </label>
           {!aggregate && sort.sortColumn && (
-            <button onClick={() => sort.resetSort()}>Reset Sorting</button>
+            <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>
           )}
           {!aggregate && <ColumnPicker cols={cols} />}
         </div>
@@ -492,7 +492,7 @@ function FleetInventoryTab({ refreshKey }) {
       <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
         <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} />
         <HideEquippedBox hide={hideEquipped} onChange={setHideEquipped} />
-        {sort.sortColumn && <button onClick={() => sort.resetSort()}>Reset Sorting</button>}
+        {sort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>}
         <ColumnPicker cols={cols} />
       </div>
 

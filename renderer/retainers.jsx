@@ -354,7 +354,7 @@ function RetainersView({ refreshKey }) {
           </label>
         )}
         {retainersSort.sortColumn && (
-          <button onClick={() => retainersSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
+          <button title={RESET_SORT_HOVER} onClick={() => retainersSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={retainersCols} /></span>
         <FilterBox page="retainers" value={retainersFilter} onChange={setRetainersFilter} />

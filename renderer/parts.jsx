@@ -112,7 +112,7 @@ function PartsSummaryTable({ rows, aheadDays }) {
     <div>
       <div className="controls">
         {partsSummarySort.sortColumn && (
-          <button onClick={() => partsSummarySort.resetSort()}>Reset Sorting</button>
+          <button title={RESET_SORT_HOVER} onClick={() => partsSummarySort.resetSort()}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: partsSummarySort.sortColumn ? '16px' : 0 }}><ColumnPicker cols={summaryCols} /></span>
       </div>
@@ -452,10 +452,10 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
         {error && <span className="error-inline">Could not update the rules: {error}</span>}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={subRulesCols} /></span>
         {subRulesSort.sortColumn && (
-          <button style={{ marginLeft: '16px' }} onClick={() => subRulesSort.resetSort()}>Reset Sorting</button>
+          <button style={{ marginLeft: '16px' }} title={RESET_SORT_HOVER} onClick={() => subRulesSort.resetSort()}>Reset Sorting</button>
         )}
       </div>
-      <table>
+      <table data-export-title="Sub Rules">
         <thead>
           <tr>
             <ColumnHeadCells cols={subRulesCols} sortColumn={subRulesSort.sortColumn} sortDirection={subRulesSort.sortDirection} onSortClick={subRulesSort.handleSortClick} />
@@ -576,7 +576,7 @@ function PartsView({ refreshKey }) {
             </label>
           )}
           {subView === 'detail' && partsDetailSort.sortColumn && (
-            <button style={{ marginLeft: '16px' }} onClick={() => partsDetailSort.resetSort(setGroupByAccountEnabled)}>
+            <button style={{ marginLeft: '16px' }} title={RESET_SORT_HOVER} onClick={() => partsDetailSort.resetSort(setGroupByAccountEnabled)}>
               Reset Sorting
             </button>
           )}
