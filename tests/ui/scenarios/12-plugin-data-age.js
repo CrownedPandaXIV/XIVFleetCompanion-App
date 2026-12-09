@@ -6,10 +6,10 @@ module.exports = async (t) => {
   const note = () => ev(`(document.querySelector('.plugin-data')||{}).innerText||''`);
   await waitFor(`!!document.querySelector('.plugin-data')`, 'the plugin data note');
   const text = await note();
-  check(/^Plugin data: (just now|\d+ min ago) · acct2: 5 h ago$/.test(text), 'the note gives the newest data age and the account that is behind: ' + text);
+  check(/^Plugin data: \d+[sm] ago · acct2: 5h ago$/.test(text), 'the note gives the newest data age and the account that is behind: ' + text);
   check(await ev(`document.querySelector('.plugin-data').classList.contains('stale')`), 'the note is amber while an account is behind');
   const title = await ev(`document.querySelector('.plugin-data').title`);
-  check(/acct0: .*\(26 characters\)/.test(title) && /acct2: 5 h ago \(27 characters\)/.test(title), 'hovering lists every account with its data age: ' + title.split('\n').slice(1, 4).join(' | '));
+  check(/acct0: .*\(26 characters\)/.test(title) && /acct2: 5h ago \(27 characters\)/.test(title), 'hovering lists every account with its data age: ' + title.split('\n').slice(1, 4).join(' | '));
   check(await ev(`![...document.querySelectorAll('button')].some(b=>b.innerText.trim()==='Sync Now')`), 'the button is called Refresh, not Sync Now');
   await clickText('button', 'Refresh');
   await sleep(800);

@@ -1,6 +1,7 @@
 // What plugin 0.10.0 adds with database version 8: the PCs page (each PC's status and last "Check what I can
 // see"), loot per voyage and venture income (Income page) and gil and market listings (Market page). Every
 // handler answers { missing: true } until the database has version 8, so the app works as before.
+const os = require('os');
 const { ipcMain } = require('electron');
 const { MIN_PLUGIN_VERSION } = require('../shared/plugin-version');
 const { withClient, snapshotFragments } = require('../db');
@@ -86,6 +87,18 @@ const lastSeen = (p) => {
   const times = [p.last_sync_at, p.last_read_at].filter(Boolean).map((t) => new Date(t));
   return times.length ? new Date(Math.max(...times)) : null;
 };
+
+// This PC's games' syncs, for the sidebar's foot (as the plugin's): this PC as the plugin names it (Windows' computer
+// name), whichever account each game syncs.
+function thisPcName() {
+  return process.env.COMPUTERNAME || os.hostname();
+}
+ipcMain.handle('get-this-pc-sync', () => withDetails(async (client) => {
+  const rows = (await client.query(`
+    SELECT account_label, last_sync_at, problems, (to_jsonb(companion_pc_status) ->> 'characters_elsewhere')::int AS characters_elsewhere
+    FROM companion_pc_status WHERE upper(pc_name) = upper($1)`, [thisPcName()])).rows;
+  return { success: true, rows };
+}));
 
 ipcMain.handle('get-pcs', () => withDetails(async (client) => {
   const pcs = (await client.query(`

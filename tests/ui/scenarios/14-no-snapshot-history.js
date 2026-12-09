@@ -7,7 +7,7 @@ module.exports = async (t) => {
   await waitFor(`document.querySelectorAll('tbody tr[data-cid]').length>0`, 'roster rows');
   check(await ev(`document.querySelectorAll('tbody tr[data-cid]').length`) === 80, 'Character Roster lists all 80 characters from the current-state table');
   await waitFor(`!!document.querySelector('.plugin-data')`, 'the plugin data note');
-  check(/^Plugin data: (just now|\d+ (min|h) ago|\d+ days ago)/.test(await ev(`document.querySelector('.plugin-data').innerText`)), 'the plugin data note still shows an age');
+  check(/^Plugin data: (\d+[smh] ago|\d+ days ago)/.test(await ev(`document.querySelector('.plugin-data').innerText`)), 'the plugin data note still shows an age');
   await nav('Free Companies');
   await waitFor(`document.querySelectorAll('tbody tr').length>0`, 'Free Company rows');
   check(await ev(`document.querySelectorAll('tbody tr').length`) === 80, 'Free Companies lists all 80 Free Companies');

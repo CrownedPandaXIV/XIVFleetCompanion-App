@@ -5,6 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'" />
   <title>XIV Fleet Companion</title>
   <link rel="stylesheet" href="../node_modules/uplot/dist/uPlot.min.css" />
+  <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css" />
+  <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/solid.min.css" />
   <style>
     body {
       margin: 0;
@@ -839,7 +841,7 @@
       border: none;
       border-radius: 0;
       border-left: 3px solid transparent;
-      padding: 10px 20px;
+      padding: 10px 14px;
       font-size: 13px;
       color: var(--text-soft);
     }
@@ -849,7 +851,33 @@
       background: var(--panel);
     }
     .sidebar-group + .sidebar-group { margin-top: 10px; }
-    .sidebar-group-title { padding: 6px 20px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+    .sidebar-group-title {
+      display: block; width: 100%; text-align: left; background: none; border: none; border-radius: 0; cursor: pointer;
+      padding: 6px 14px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim);
+    }
+    .sidebar-group-title:hover { color: var(--text-soft); background: none; }
+    .sidebar-group-arrow { display: inline-block; width: 12px; }
+    /* Icons, and folding down to them, as the plugin's sidebar. */
+    .sidebar-icon { display: inline-block; width: 18px; margin-right: 8px; text-align: center; color: var(--dim); }
+    .sidebar-button.active .sidebar-icon { color: var(--text-soft); }
+    .sidebar-icon.tone-good, .sidebar-button.active .sidebar-icon.tone-good { color: var(--good); }
+    .sidebar-icon.tone-warn, .sidebar-button.active .sidebar-icon.tone-warn { color: var(--warn); }
+    .sidebar-fold { display: flex; justify-content: flex-end; padding: 0 8px 6px; }
+    .sidebar.folded .sidebar-fold { justify-content: center; padding: 0 0 6px; }
+    .sidebar-fold-button { background: none; border: none; color: var(--dim); padding: 4px 8px; cursor: pointer; }
+    .sidebar-fold-button:hover { color: var(--text); background: var(--panel); }
+    .sidebar.folded { width: 52px; min-width: 52px; }
+    .sidebar.folded .sidebar-button { padding: 10px 0; text-align: center; }
+    .sidebar.folded .sidebar-icon { margin-right: 0; }
+    .sidebar-group-line { border-top: 1px solid var(--border); margin: 6px 8px; }
+    /* The submarine on top and this PC's sync at the foot, as the plugin's sidebar. */
+    .sidebar { display: flex; flex-direction: column; }
+    .sidebar-submarine { display: block; width: 110px; height: 110px; margin: 0 auto 8px; }
+    .sidebar.folded .sidebar-submarine { width: 30px; height: 30px; }
+    .sidebar-sync { margin-top: auto; padding: 12px 14px 0; font-size: 12px; white-space: nowrap; }
+    .sidebar.folded .sidebar-sync { text-align: center; padding: 12px 0 0; }
+    .sidebar-sync .tone-good { color: var(--good); }
+    .sidebar-sync .tone-warn { color: var(--warn); }
     .sidebar-button.active {
       background: var(--panel);
       box-shadow: var(--glow);

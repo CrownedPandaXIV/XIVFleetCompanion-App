@@ -48,7 +48,7 @@ module.exports = function columnTools(t) {
   const addable = () => ev(`[...document.querySelectorAll('.column-chooser-row[data-add]')].map(r => r.querySelector('span').innerText.trim())`);
   const removeFromMenu = (label) => ev(`(() => {
     const row = [...document.querySelectorAll('.column-chooser-row[data-column]')].find(r => r.querySelector('span').innerText.trim().toLowerCase() === ${q(label.toLowerCase())});
-    row.querySelector('button[title^="Remove"]').click();
+    row.querySelector('button[title^="Hide"]').click();
   })()`);
   const addFromMenu = (label) => ev(`(() => {
     const row = [...document.querySelectorAll('.column-chooser-row[data-add]')].find(r => r.querySelector('span').innerText.trim() === ${q(label)});

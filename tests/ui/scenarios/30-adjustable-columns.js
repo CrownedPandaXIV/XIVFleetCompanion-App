@@ -86,7 +86,7 @@ module.exports = async (t) => {
   const heads = () => ev(`[...document.querySelectorAll('.market-accounts thead th')].map(th => th.textContent.trim())`);
   await ev(`document.querySelector('.market-accounts').previousElementSibling.querySelector('.column-chooser-wrap > button').click()`);
   await waitFor(`!!document.querySelector('.column-chooser')`, 'the Columns menu');
-  await ev(`document.querySelector('.column-chooser-row[data-column="characters"] button[title="Remove this column"]').click()`);
+  await ev(`document.querySelector('.column-chooser-row[data-column="characters"] button[title="Hide this column"]').click()`);
   await sleep(300);
   check(!(await heads()).includes('Characters'), 'a column can be taken off: ' + JSON.stringify(await heads()));
   await nav('PCs');

@@ -1,13 +1,14 @@
 // PCs page: every PC running the plugin (0.10.0 and later, with database version 8), what it found and could not
 // see at its last sync, and its last "Check what I can see" result (ipc/details.js).
 
+// How long ago, as the plugin writes it ("5m ago"; app.jsx formatAge).
 const pcAgo = (at) => {
   if (!at) return 'never';
-  const minutes = Math.max(0, Math.round((Date.now() - new Date(at).getTime()) / 60000));
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes} min ago`;
-  if (minutes < 48 * 60) return `${Math.round(minutes / 60)} h ago`;
-  return `${Math.round(minutes / 1440)} days ago`;
+  const s = Math.max(0, (Date.now() - new Date(at).getTime()) / 1000);
+  if (s < 60) return `${Math.floor(s)}s ago`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 48 * 3600) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)} days ago`;
 };
 const pcYes = (value) => (value ? 'Yes' : value === false ? 'No' : '—');
 // Yes in green; No in amber when it's needed ('warn'), dim when it's optional; unknown dim (as the plugin's PCs page).

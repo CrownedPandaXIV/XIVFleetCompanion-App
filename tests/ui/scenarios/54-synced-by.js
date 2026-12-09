@@ -25,7 +25,7 @@ module.exports = async (t) => {
   check(await ev(`document.querySelector('.pcs').innerText.includes('5 (2 left to another PC or account)')`), 'the PCs page says how many characters a setup left to another one');
   // A PC whose plugin only reads (plugin 2.0: it syncs no characters) checks in, and says so.
   const reader = await ev(`[...document.querySelectorAll('.pcs tr')].find((tr) => tr.innerText.startsWith('UITEST-READER'))?.innerText || ''`);
-  check(/Only reads \(seen (just now|\d+ min ago)\)/.test(reader), 'a PC that only reads is listed as that: ' + reader.replace(/\s+/g, ' '));
+  check(/Only reads \(seen \d+[sm] ago\)/.test(reader), 'a PC that only reads is listed as that: ' + reader.replace(/\s+/g, ' '));
   await shot('synced-by-pcs');
 };
 

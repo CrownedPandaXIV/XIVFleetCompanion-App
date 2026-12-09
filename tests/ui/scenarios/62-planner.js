@@ -5,7 +5,7 @@
 module.exports = async (t) => {
   const { ev, waitFor, check, nav } = t;
   await nav('Summary');
-  check(await ev(`[...document.querySelectorAll('.sidebar-group-title')].some((g) => g.innerText.trim().toLowerCase() === 'sub calculator')`),
+  check(await ev(`[...document.querySelectorAll('.sidebar-group-name')].some((g) => g.innerText.trim().toLowerCase() === 'sub calculator')`),
     'the sidebar has a Sub Calculator group');
   await nav('Voyage Planner');
   await waitFor(`document.querySelectorAll('.planner-stat').length === 5`, 'the Planner', 20000);

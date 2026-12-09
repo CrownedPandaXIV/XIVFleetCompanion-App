@@ -34,3 +34,10 @@ SOFTWARE.
 
 The Sub Calculator also shows the breakpoints from Pepper's FFXIV Ship Guide ("Breakpoint data consolidated" sheet)
 beside XIVStats' where the two differ. Thank you to Pepper and everyone who contributed to the guide.
+
+## Font Awesome Free
+
+The sidebar's icons are Font Awesome Free 6.7.2 by Fonticons, Inc. (https://fontawesome.com), the same icons the plugin
+uses through Dalamud. The icons are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the font
+files under the SIL Open Font License 1.1 (https://openfontlicense.org), and the CSS under the MIT License. The full
+licence text ships with the app in node_modules/@fortawesome/fontawesome-free/LICENSE.txt.

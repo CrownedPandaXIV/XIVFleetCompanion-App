@@ -192,6 +192,7 @@ contextBridge.exposeInMainWorld('api', {
   getPlayStyle: () => invoke('get-play-style'),
   savePlayStyle: (choice) => invoke('save-play-style', choice),
   getPcs: () => invoke('get-pcs'),
+  getThisPcSync: () => invoke('get-this-pc-sync'),
   removePc: (pcName, accountLabel) => invoke('remove-pc', pcName, accountLabel),
   getLoot: () => invoke('get-loot'),
   getMarket: () => invoke('get-market'),

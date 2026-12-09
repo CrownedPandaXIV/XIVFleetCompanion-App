@@ -49,6 +49,16 @@ All notable changes to the app are recorded here. Versions follow
   heading says how many subs or parts it holds ("acct0 · 40 subs"). The columns line up down the page.
 - **Sidebar:** a page and its count stay on one line ("Route Optimization · 174 to switch" no longer wraps), and the
   sidebar widens to fit it (at least as wide as the plugin's).
+- **Sidebar icons and folding, as the plugin's:** each page has the plugin's icon; click a group's name to fold it shut;
+  and the button at the top folds the whole sidebar down to its icons (each page's name and count on hover, the icon
+  green or amber when it has a count). Both are remembered on this PC. The icons are Font Awesome Free, as the plugin's
+  (see THIRD-PARTY-NOTICES.md).
+- **Sidebar picture and sync line, as the plugin's:** the plugin's submarine on top, and at the foot when this PC's
+  games last synced ("Synced 5m ago", ", partly" in amber when a game here couldn't see everything, or "Not synced
+  yet"), with the time, what it couldn't see and any characters synced elsewhere on hover. Folded: the sync icon.
+- **Columns list, as the plugin's:** "Every column is shown." and the cross's hover "Hide this column".
+- **Times ago, as the plugin writes them:** "12s ago", "5m ago", "3h ago", then "3 days ago" (were "just now",
+  "5 min ago", "3 h ago"), in the header's Plugin data note, the sidebar and the PCs page.
 - **Income, Loot per Voyage:** a **By Route** heading over the routes table, with "Each route's voyages, best gil a voyage
   first.", as the plugin's.
 - **Wording, as the plugin's:** the no-account-label and update-the-plugin notes say "Fleet Companion" (not "the app"),

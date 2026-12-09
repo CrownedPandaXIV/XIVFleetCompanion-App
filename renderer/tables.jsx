@@ -337,7 +337,7 @@ function ColumnPicker({ cols }) {
               <span>
                 <button disabled={i === 0} onClick={() => cols.moveBy(d.key, -1)} title="Move earlier">▲</button>
                 <button disabled={i === cols.visibleDefs.length - 1} onClick={() => cols.moveBy(d.key, 1)} title="Move later">▼</button>
-                <button disabled={cols.lockedKeys.includes(d.key)} onClick={() => cols.remove(d.key)} title={cols.lockedKeys.includes(d.key) ? 'This column always shows' : 'Remove this column'}>✕</button>
+                <button disabled={cols.lockedKeys.includes(d.key)} onClick={() => cols.remove(d.key)} title={cols.lockedKeys.includes(d.key) ? 'This column always shows' : 'Hide this column'}>✕</button>
               </span>
             </div>
           ))}
@@ -345,7 +345,7 @@ function ColumnPicker({ cols }) {
           {cols.available.length > 8 && (
             <input className="column-chooser-search" placeholder="Search columns" value={search} onChange={(e) => setSearch(e.target.value)} />
           )}
-          {cols.available.length === 0 && <div className="status">Every available column is already shown.</div>}
+          {cols.available.length === 0 && <div className="status">Every column is shown.</div>}
           {cols.available.length > 0 && matching.length === 0 && <div className="status">Nothing matches.</div>}
           <div className="column-chooser-add">
             {groups.map((g) => (
