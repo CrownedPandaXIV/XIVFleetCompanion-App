@@ -5,7 +5,7 @@
 module.exports = async (t) => {
   const { ev, waitFor, check, nav } = t;
   await nav('Summary');
-  check(await ev(`[...document.querySelectorAll('.sidebar-group-title')].some((g) => g.innerText.trim().toLowerCase() === 'sub calculator')`),
+  check(await ev(`[...document.querySelectorAll('.sidebar-group-name')].some((g) => g.innerText.trim().toLowerCase() === 'sub calculator')`),
     'the sidebar has a Sub Calculator group');
   await nav('Voyage Planner');
   await waitFor(`document.querySelectorAll('.planner-stat').length === 5`, 'the Planner', 20000);
@@ -61,7 +61,8 @@ module.exports = async (t) => {
   await nav('Subs');
   await waitFor(`[...document.querySelectorAll('button')].some((b) => b.innerText === 'Open in Voyage Planner')`, 'Open in Planner on Subs', 15000);
   const subName = await ev(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText === 'Open in Voyage Planner');
-    const name = b.closest('tr').querySelector('td').innerText; b.click(); return name; })()`);
+    const subAt = [...b.closest('table').querySelectorAll('thead th')].findIndex((th) => th.innerText.trim().toLowerCase().startsWith('sub'));
+    const name = b.closest('tr').children[subAt].innerText; b.click(); return name; })()`);
   await waitFor(`document.querySelector('.planner-picker-button') && !document.querySelector('.planner-picker-button').innerText.includes('Choose') && document.querySelectorAll('.planner-chip').length > 0`, 'the Planner with that sub', 15000);
   const chosenText = await ev(`document.querySelector('.planner-picker-button').innerText`);
   check(chosenText.includes(subName), `Open in Planner on Subs loads that sub (${subName}: "${chosenText}")`);

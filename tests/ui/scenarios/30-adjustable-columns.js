@@ -33,7 +33,7 @@ module.exports = async (t) => {
     ['Salvage', `document.querySelectorAll('tbody tr').length > 0`],
     ['Subs', `document.querySelectorAll('tbody tr').length > 0`],
     ['Supplies', `!!document.querySelector('.fc-credit-fcs')`],
-    ['Income', `!!document.querySelector('.loot-subs') && !!document.querySelector('.venture-income')`],
+    ['Income', `!!document.querySelector('.income-table')`],
     ['Route Optimization', `document.querySelectorAll('tbody tr').length > 0`],
     ['Retainers', `document.querySelectorAll('tbody tr').length > 0`],
     ['Gil & Market', `!!document.querySelector('.market-stale')`],
@@ -44,9 +44,18 @@ module.exports = async (t) => {
     await visit(label, ready);
   }
 
-  // Parts: Summary, Detail (with the Sub Rules beside them) and the Shopping List.
+  // Income's other tabs: Loot per Voyage and Retainer Ventures.
+  await nav('Income');
+  await clickText('button.sub-tab', 'Loot per Voyage');
+  await visit('Loot per Voyage', `!!document.querySelector('.loot-subs')`);
+  await clickText('button.sub-tab', 'Retainer Ventures');
+  await visit('Retainer Ventures', `!!document.querySelector('.venture-income')`);
+
+  // Parts: Summary, Detail, the Shopping List and the Sub Rules.
   await nav('Parts');
-  await visit('Parts summary and Sub Rules', `document.querySelectorAll('table').length >= 2`);
+  await visit('Parts summary', `document.querySelectorAll('table').length >= 1`);
+  await clickText('button.sub-tab', 'Sub Rules');
+  await visit('Sub Rules', `!!document.querySelector('.sub-rules table')`);
   await clickText('button', 'Detail');
   await visit('Parts detail', `document.querySelectorAll('tbody tr').length > 3`);
   await clickText('button', 'Shopping List');
@@ -65,9 +74,11 @@ module.exports = async (t) => {
 
   // Loot per voyage shows each route in the order it was run (sector 20 first, then 15), not by number.
   await nav('Income');
+  await clickText('button.sub-tab', 'Loot per Voyage');
   await waitFor(`!!document.querySelector('.loot-routes')`, 'the routes table');
   const routes = await ev(`[...document.querySelectorAll('.loot-routes tbody tr')].map(r => r.children[0].innerText.trim())`);
   check(routes.includes(ranRoute), `a route is shown in the order it was run (${ranRoute}): ` + JSON.stringify(routes));
+  await clickText('button.sub-tab', 'Subs');
 
   // A column taken off a new table stays off, and Reset brings it back.
   await nav('Gil & Market');
@@ -75,7 +86,7 @@ module.exports = async (t) => {
   const heads = () => ev(`[...document.querySelectorAll('.market-accounts thead th')].map(th => th.textContent.trim())`);
   await ev(`document.querySelector('.market-accounts').previousElementSibling.querySelector('.column-chooser-wrap > button').click()`);
   await waitFor(`!!document.querySelector('.column-chooser')`, 'the Columns menu');
-  await ev(`document.querySelector('.column-chooser-row[data-column="characters"] button[title="Remove this column"]').click()`);
+  await ev(`document.querySelector('.column-chooser-row[data-column="characters"] button[title="Hide this column"]').click()`);
   await sleep(300);
   check(!(await heads()).includes('Characters'), 'a column can be taken off: ' + JSON.stringify(await heads()));
   await nav('PCs');

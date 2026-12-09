@@ -108,7 +108,8 @@ function RemoveCharacterButton({ row, onRemove }) {
   );
 }
 
-function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirection, onSortClick }) {
+// dragOff: no dragging while the Filter box hides some characters (the order saved would leave them out of place).
+function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirection, onSortClick, dragOff = false }) {
   const tbodyRef = useRef(null);
 
   useEffect(() => {
@@ -121,7 +122,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
       animation: 150,
       handle: '.drag-handle',
       ghostClass: 'sortable-ghost',
-      disabled: !!sortColumn,
+      disabled: !!sortColumn || dragOff,
       onEnd: () => {
         const newOrderCids = Array.from(tbodyRef.current.children).map(
           (tr) => tr.dataset.cid
@@ -131,7 +132,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
     });
 
     return () => sortable.destroy();
-  }, [rows, sortColumn]);
+  }, [rows, sortColumn, dragOff]);
 
   return (
     <table>
@@ -157,7 +158,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
       <tbody ref={tbodyRef}>
         {rows.map((row) => (
           <tr key={row.cid} data-cid={row.cid}>
-            <td className="row-tools"><span className="drag-handle" title="Drag to reorder">⠿</span><RemoveCharacterButton row={row} onRemove={onRemove} /></td>
+            <td className="row-tools"><span className="drag-handle" title={dragOff ? 'Clear the filter to drag characters into a new order' : 'Drag to reorder'}>⠿</span><RemoveCharacterButton row={row} onRemove={onRemove} /></td>
             {cols.visibleDefs.map((def) => (
               def.td
                 ? <React.Fragment key={def.key}>{def.td(row)}</React.Fragment>

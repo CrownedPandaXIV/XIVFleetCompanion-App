@@ -3,6 +3,109 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.8 - 2026-12-07
+
+### Added
+- **Salvage brought back:** under the Salvage page's total, what the subs have brought back since the first voyage that
+  brought salvage ("Brought back since Oct 7, 2026: 12,345,000 gil, 650 pieces from 1,200 voyages."), at the fixed
+  salvage prices, from every voyage recorded. It doesn't drop when salvage is sold or moved to another character. Hover
+  it for each month; with more than one account, a line under it gives each account's figure (a Free Company counts on
+  the account its chest is counted on). The Summary shows the gil under Salvage Held, in a smaller font.
+
+### Changed
+- **Summary laid out as the plugin's,** so the two match section for section:
+  - **Needs Attention** at the top: subs back and waiting, subs ready for new parts, then low supplies, FC houses,
+    characters no longer synced and AutoRetainer not running, worst first (the old note at the bottom is now a line here).
+  - **Three boxes,** Subs, Retainers and Supplies, each with buttons to the pages its figures come from:
+    - **Subs:** back, out (the next back counting down), in port, routes to switch and about how much more a day, parts to
+      craft, and **Salvage Held** (was "Fleet-Wide Salvage Total").
+    - **Retainers:** ventures done, retainers with a class, out and back within an hour, without a venture, venture
+      income a day (with market prices when live prices are on), and listings unsold for a while or undercut.
+    - **Supplies (new):** how many characters are low on ceruleum or repair kits, when the first runs out, and the
+      warning settings with "Change in Settings".
+  - **Subs Ready for New Parts,** then **FC Houses Not Entered Recently**, **Low Repair Kits / Ceruleum** and
+    **Retainers Without a Venture**, each only when something is in it, then the trends.
+- **Sidebar counts and hovers, as the plugin's:** Summary (how many things need attention), Subs ("3 back"), Route
+  Optimization ("174 to switch"), Parts ("320 ready"), Supplies ("2 low"), Character Roster ("1 not synced"), Retainers
+  ("5 done"), Free Companies ("4 houses"), Gil & Market ("3 undercut", with live prices) and PCs (games without
+  AutoRetainer running), green for something done and amber for something to look at. Hover a page for what it is.
+- **Filter boxes, as the plugin's,** on Subs, Route Optimization, Parts, Salvage, Income, Retainers, Free Companies,
+  Gil & Market and Character Roster: type any words (in any order, any case) to show only the rows that have them all,
+  and "Nothing matches." when none do. The filter stays while you move between pages. On Salvage the total counts the
+  characters shown; on the Character Roster, dragging to reorder is off while a filter is typed.
+- **Retainers: Gear target in one column, as the plugin's:** the target ("Level 90", "ilvl 610, crafted only") and
+  **Edit**, which opens a small box with the target mode, the value and "Only crafted gear counts", and Save, Clear and
+  Cancel (was four columns: Target mode, Target value, Only crafted? and Actions). A saved column layout picks the new
+  column up by itself.
+- **Income in three tabs, as the plugin's:** Subs, Loot per Voyage and Retainer Ventures (was all three one under the
+  other), leaving out the tabs for what you don't run (What do you run?). "Income over the last" and the Filter box sit
+  above the tabs, for all three; the tab you were on is kept while the app is open.
+- **Route Optimization, as the plugin's:** a heading with how many subs aren't on the best route for their rank (or why
+  none is), "Switching them all would make about N more gil a day", a line on what the page lists, a **Rank** column,
+  the map's number before the current route (its name on hover, as on Subs), and why a blank Current gil/day, Target
+  gil/day or Gil/day gain is blank, on hover.
+- **Parts, as the plugin's:** tabs **Summary, Detail, Shopping List, Sub Rules** (the Sub Rules are now a tab, no longer a
+  panel beside the tables, so Show/Hide Rules is gone); a heading with how many parts are needed and how many to craft
+  (and how many for builds coming up), or "Every sub has the build it should have."; the subs ready for new parts in
+  green; and a line on where the builds and parts come from. On Detail, a sub not built yet shows **"new"** as its rank,
+  and the Status is green when a spare or another sub's old part covers it (a reused part says whose on hover) and
+  amber when it needs crafting.
+- **Subs: a blank Current gil/day or Target gil/day says why on hover,** as the plugin's and Route Optimization.
+- **Subs and Parts Detail: one table per account, as the plugin's** (was a table for each character): Character is the
+  first column, each character named once on their first row (on Subs, their account on hover), and each account's
+  heading says how many subs or parts it holds ("acct0 · 40 subs"). The columns line up down the page.
+- **Sidebar:** a page and its count stay on one line ("Route Optimization · 174 to switch" no longer wraps), and the
+  sidebar widens to fit it (at least as wide as the plugin's).
+- **Sidebar icons and folding, as the plugin's:** each page has the plugin's icon; click a group's name to fold it shut;
+  and the button at the top folds the whole sidebar down to its icons (each page's name and count on hover, the icon
+  green or amber when it has a count). Both are remembered on this PC. The icons are Font Awesome Free, as the plugin's
+  (see THIRD-PARTY-NOTICES.md).
+- **Sidebar picture and sync line, as the plugin's:** the plugin's submarine on top, and at the foot when this PC's
+  games last synced ("Synced 5m ago", ", partly" in amber when a game here couldn't see everything, or "Not synced
+  yet"), with the time, what it couldn't see and any characters synced elsewhere on hover. Folded: the sync icon.
+- **Columns list, as the plugin's:** "Every column is shown." and the cross's hover "Hide this column".
+- **Supplies, as the plugin's:** grouped by account in the same way as Subs (each account's heading with how many
+  characters; sorting by a column shows one table, with Reset Sorting); "Runs out first", the FC credits' "Tanks last"
+  and "Fleet: those tanks last" coloured by days (amber under 7, red under 3); hover a character for its account and
+  last sync, and a use per day of "—" for why (not enough history yet).
+- **Income grouped by account as Subs and Supplies:** each account's heading with how many characters (was a large
+  heading with the name only); sorting by a column shows one table, with Reset Sorting.
+  Loot per Voyage's subs and Retainer Ventures are grouped by account the same way, each with its own Group by account,
+  as the plugin's.
+- **Salvage, as the plugin's:** the total reads "Fleet-Wide Salvage Total:", with how many standard and extravagant
+  pieces under it and a note on where salvage is counted; with none, "No salvage held." Each account's heading
+  shows how many characters, as Subs and Supplies.
+- **"Updated 12s ago (every 5 minutes)." under each page's controls, as the plugin's:** when the page last loaded, and
+  how often every page reloads (Settings → Auto-Refresh). On Summary, Trends, Subs, Route Optimization, Parts, Supplies,
+  Salvage, Character Roster, Retainers, Free Companies, PCs, Inventory, Income and Gil & Market.
+- **Saved line, as the plugin's:** after a change, "Saving..." and then "Saved: the Income window." (or "Couldn't save the
+  Income window: why") shows for 8 seconds, on Subs (Fight Club builds), Character Roster (order, removing a character),
+  Retainers (gear targets), PCs (removing a PC), Gil & Market (unsold days), Income (window), Supplies (days, repair kit and
+  tank prices), the Shopping List (parts made) and Sub Rules. It replaces the separate notes and errors those had.
+- **Income, Loot per Voyage and Retainer Ventures, as the plugin's:** the day's total is in the heading ("Loot per Voyage:
+  17,357 gil a day"); under the note, the voyages, gil and pieces of salvage (or the rewards and gil) on a line of their
+  own; the market prices end "from Universalis"; and the note says how market prices are taken.
+- **Inventory wording, as the plugin's:** "Choose one or more characters to see what they and their retainers hold." (and
+  the same for Free Companies); "Nothing held." or "Nothing matches." (was "No items found."); the Where Is It? hint says
+  where it looks (the separate line above the search box is gone); "Nothing the fleet holds matches."; and "The first 50 items that match; type more of the name to narrow
+  it down."
+- **Retainers: Status sorts, as the plugin's:** by when the venture is done, those without one last.
+- **Free Companies, with none yet:** "No Free Companies yet. They appear once FC Tracker has seen them on a PC running the
+  plugin.", as the plugin's (was "No Free Companies found.").
+- **Reset Sorting has the plugin's hover:** "Back to the table's own order (the Character Roster's for characters)."
+- **Export file names:** Salvage's table is named "Salvage" (was after the total line), and Sub Rules' "Parts - Sub Rules" (was
+  after the parts count), as the plugin's.
+- **Times ago, as the plugin writes them:** "12s ago", "5m ago", "3h ago", then "3 days ago" (were "just now",
+  "5 min ago", "3 h ago"), in the header's Plugin data note, the sidebar and the PCs page.
+- **Income, Loot per Voyage:** a **By Route** heading over the routes table, with "Each route's voyages, best gil a voyage
+  first.", as the plugin's.
+- **Wording, as the plugin's:** the no-account-label and update-the-plugin notes say "Fleet Companion" (not "the app"),
+  and the unseen-retainers note drops the old line about plugin 0.9.0.
+- **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
+  for the plugin's Avg ilvl hover (older plugins read the view as before).
+
+- **Voyage Planner:** while the market prices load, "Getting market prices from Universalis..." shows beside the price
+  switch, as the plugin's.
 ## 1.13.7 - 2026-12-07
 
 ### Fixed

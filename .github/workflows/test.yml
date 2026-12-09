@@ -108,6 +108,8 @@ jobs:
       run: node tests/themes-fixture.js
     - name: Work out live market prices from canned Universalis listings (the answers the plugin's own Universalis code is checked against)
       run: node tests/market-fixture.js
+    - name: Work out salvage brought back for made-up voyages (the answers the plugin's own totals are checked against)
+      run: node tests/salvage-brought-back-fixture.js
     - name: Update made-up databases each way (what the plugin's own database updating is checked against)
       run: node tests/db/plugin-database-fixture.js "$RUNNER_TEMP/plugin"
     - name: Verify the venture reward totals

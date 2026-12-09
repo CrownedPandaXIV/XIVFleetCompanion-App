@@ -2,6 +2,7 @@
 const { ipcMain } = require('electron');
 const { withClient, snapshotFragments } = require('../db');
 const fcChestShare = require('../characters/fc-chest');
+const salvageBack = require('../characters/salvage-brought-back');
 const { loadFcDirectory } = require('../characters/fc-directory');
 const { MONEY_CONTAINERS, groupByItem, likePatterns, isEquipped } = require('../characters/item-locations');
 
@@ -119,7 +120,12 @@ ipcMain.handle('get-salvage', async () => {
       })
       .filter((r) => r.standard_total > 0 || r.extravagant_total > 0);
 
-    return { success: true, rows };
+    // What the voyages brought back, over every voyage recorded (characters/salvage-brought-back.js).
+    const voyages = (await client.query(salvageBack.broughtBackSql(SALVAGE_PRICES))).rows;
+    const back = salvageBack.broughtBack(voyages, salvageBack.accountsByFc(charactersResult.rows, holderByFcId));
+    const broughtBack = back && { ...back, hover: salvageBack.monthsText(back) };
+
+    return { success: true, rows, broughtBack };
   }, (err) => {
     return { success: false, error: err.message };
   });

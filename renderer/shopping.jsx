@@ -286,7 +286,6 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
   const [error, setError] = useState(null);
   const [showHeld, setShowHeld] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [progressError, setProgressError] = useState(null);
   // While a new list is worked out, the last one stays on screen (so the page keeps its scroll position).
   const [updating, setUpdating] = useState(false);
   const [buyFromVendors, setBuyFromVendors] = useState(() => {
@@ -323,8 +322,7 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
 
   async function saveMade(part, made) {
     setList((l) => ({ ...l, parts: l.parts.map((p) => (p.itemId === part.itemId ? { ...p, made } : p)) }));
-    const result = await window.api.saveShoppingProgress({ itemId: part.itemId, made, crafts: part.crafts, aheadDays });
-    setProgressError(result.success ? null : `${part.name}: ${result.error}. It's back as it was.`);
+    const result = await runEdit(`${part.name} made`, () => window.api.saveShoppingProgress({ itemId: part.itemId, made, crafts: part.crafts, aheadDays }));
     // Not saved: the number goes back, so the list doesn't show what other PCs won't see.
     if (!result.success) setList((l) => ({ ...l, parts: l.parts.map((p) => (p.itemId === part.itemId ? { ...p, made: part.made } : p)) }));
   }
@@ -359,11 +357,11 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
       )}
       <div className="shopping-section shopping-parts">
         <h3>Sub parts to craft <ColumnPicker cols={partCols} /></h3>
+        <EditLine />
         <div className="shopping-note">
           Tick parts off as you craft them; every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest,
           it leaves the list by itself. The materials below are for every part on the list, made or not.
         </div>
-        {progressError && <div className="error">Could not save: {progressError}</div>}
         <ColumnTable cols={partCols} sort={partSort} rows={list.parts} rowKey={(p) => p.itemId} ctx={{ onSave: saveMade, marketKind: list.market && list.market.kind }}
           rowClassName={(p) => ((p.made || 0) >= p.crafts ? 'shopping-done' : '')} />
       </div>

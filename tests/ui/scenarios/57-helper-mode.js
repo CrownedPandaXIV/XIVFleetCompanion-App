@@ -3,7 +3,7 @@
 // open the right Settings tabs, the choice is kept after a restart of the page, and Open the full app brings it all back.
 module.exports = async (t) => {
   const { ev, waitFor, check, nav, shot } = t;
-  const groups = () => ev(`[...document.querySelectorAll('.sidebar-group')].map((g) => g.querySelector('.sidebar-group-title').innerText + ': ' + [...g.querySelectorAll('.sidebar-button')].map((b) => b.innerText).join(', ')).join(' | ').toLowerCase()`);
+  const groups = () => ev(`[...document.querySelectorAll('.sidebar-group')].map((g) => g.querySelector('.sidebar-group-name').innerText + ': ' + [...g.querySelectorAll('.sidebar-label')].map((b) => b.innerText).join(', ')).join(' | ').toLowerCase()`);
   const close = () => ev(`[...document.querySelectorAll('.modal-actions button')].find((b) => b.innerText === 'Close').click()`);
   const openSettings = async () => {
     await ev(`document.querySelector('.gear-button').click()`);

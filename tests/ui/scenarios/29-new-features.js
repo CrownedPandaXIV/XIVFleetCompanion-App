@@ -21,7 +21,9 @@ module.exports = async (t) => {
   })`);
   const shownReady = await ev(`document.querySelectorAll('.ready-subs tbody tr').length`);
   check(expectedReady > 0 && shownReady === expectedReady, `Summary lists each sub ready for new parts, and each new sub to build, once (${shownReady} of ${expectedReady})`);
-  check(/sub(s are| is) ready for new parts|new subs? to build/.test(await ev(`document.querySelector('.ready-subs-count').innerText`)), 'with how many of each: ' + await ev(`document.querySelector('.ready-subs-count').innerText`));
+  // How many of each, under Needs Attention (as the plugin's Summary).
+  const readyLine = await ev(`([...document.querySelectorAll('.needs-attention div')].find(d => d.innerText.endsWith('(Parts page)')) || {}).innerText || ''`);
+  check(/sub(s are| is) ready for new parts|new subs? to build/.test(readyLine), 'with how many of each, under Needs Attention: ' + readyLine);
   check(/\((spare in .+|to craft)\)/.test(await ev(`(document.querySelector('.ready-subs tbody tr') || {}).innerText || ''`)), 'each part says where a spare is or that it is to craft');
 
   // ---- Supplies: ceruleum from FC credits, per FC, per account and for the fleet ----
@@ -43,6 +45,11 @@ module.exports = async (t) => {
 
   // ---- Income: loot per voyage and venture income ----
   await nav('Income');
+  const incomeTab = async (label) => {
+    await waitFor(`[...document.querySelectorAll('button.sub-tab')].some(b => b.innerText.trim() === ${JSON.stringify(label)})`, `the ${label} tab`, 20000);
+    await t.clickText('button.sub-tab', label);
+  };
+  await incomeTab('Loot per Voyage');
   await waitFor(`!!document.querySelector('.loot-subs')`, 'the loot per voyage table', 20000);
   const lootRow = await ev(`(() => { const tr = [...document.querySelectorAll('.loot-subs tbody tr')].find(r => r.children[1].innerText.trim() === ${JSON.stringify(pick.sub_name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
@@ -50,10 +57,25 @@ module.exports = async (t) => {
   check(lootRow && lootRow[0] === pick.name && lootRow[3] === '2' && lootRow[4] === (121500 / 2).toLocaleString(),
     'a sub\'s voyages, with its character and gil per voyage: ' + JSON.stringify(lootRow));
   check(await ev(`[...document.querySelectorAll('.loot-routes tbody tr')].some(r => r.children[0].innerText.trim() !== '')`), 'the routes taken are listed');
+  const lootGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
+  check(lootGroups.length > 0 && lootGroups.every((h) => / · \d+ subs?$/.test(h)), 'the subs grouped by account, as the plugin: ' + lootGroups.join(', '));
+  await shot('loot');
+  const lootHeading = await ev(`document.querySelector('.income-loot > h2').innerText.trim()`);
+  check(/^Loot per Voyage: [\d,]+ gil a day$/.test(lootHeading), 'the day\'s loot in the heading, as the plugin: ' + lootHeading);
+  const lootCounts = await ev(`document.querySelector('.income-loot .income-counts').innerText.trim()`);
+  check(/^\d+ voyages?, [\d,]+ gil, [\d,]+ pieces of salvage\.$/.test(lootCounts), 'voyages, gil and pieces of salvage, as the plugin: ' + lootCounts);
+  check(await ev(`tableTitle(document.querySelector('.loot-routes'))`) === 'Income - By Route', 'the routes export is named after its heading');
+  await incomeTab('Retainer Ventures');
+  await waitFor(`!!document.querySelector('.venture-income')`, 'the venture income table', 20000);
   const ventureRow = await ev(`(() => { const tr = [...document.querySelectorAll('.venture-income tbody tr')].find(r => r.children[0].innerText.trim().replace(/ \\([^()]*\\)$/, '') === ${JSON.stringify(pick.name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
   check(ventureRow && ventureRow[1] === '2' && ventureRow[2] === '3', 'venture rewards per character: 2 retainers, 3 rewards: ' + JSON.stringify(ventureRow));
-  await shot('loot');
+  const ventureHeading = await ev(`document.querySelector('.income-loot > h2').innerText.trim()`);
+  check(/^Retainer Ventures: [\d,]+ gil a day$/.test(ventureHeading), 'the day\'s venture income in the heading, as the plugin: ' + ventureHeading);
+  const ventureGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
+  check(ventureGroups.length > 0 && ventureGroups.every((h) => / · \d+ characters?$/.test(h)), 'the ventures grouped by account, as the plugin: ' + ventureGroups.join(', '));
+  await shot('ventures');
+  await incomeTab('Subs');
 
   // ---- Gil & Market ----
   await nav('Gil & Market');
@@ -93,7 +115,7 @@ module.exports = async (t) => {
   check(pcs.length === 2 && pcs[0][0].text.replace('×', '').trim() === 'DESKTOP-1' && pcs[1][0].text.replace('×', '').trim() === 'LAPTOP', 'one row per PC and account');
   check(pcs[0][2].cls.includes('supply-danger') && pcs[0][2].text === '0.11.1 (update)' && pcs[1][2].cls === '' && pcs[1][2].text === '0.14.0',
     'a plugin too old for this app shows red, marked "update": ' + JSON.stringify(pcs.map((r) => r[2])));
-  check(/^Update the plugin on DESKTOP-1 \(acct1\)\. This version of the app needs plugin 0\.14\.0 or newer/.test(await ev(`document.querySelector('.pcs-update-plugin').innerText`)),
+  check(/^Update the plugin on DESKTOP-1 \(acct1\)\. Fleet Companion needs plugin 0\.14\.0 or newer/.test(await ev(`document.querySelector('.pcs-update-plugin').innerText`)),
     'and a note above the table says which PC to update and how');
   check(pcs[0][10].text.startsWith('2 things') && pcs[1][10].text === 'Nothing', 'what each PC could not see');
   check(pcs[0][5].text === 'Yes' && pcs[1][5].text === 'No' && pcs[1][5].cls.includes('tone-warn') && pcs[0][5].cls.includes('tone-good'),

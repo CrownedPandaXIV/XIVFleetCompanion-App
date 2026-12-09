@@ -99,7 +99,7 @@ module.exports = async (t) => {
   await waitFor(`!!${dialog}`, 'the confirmation');
   await clickInDialog('Yes, remove');
   await waitFor(`!${row}`, 'the character to leave the Roster', 20000);
-  check(await ev(`document.body.innerText.includes('Removed Remy Removeme.') && !${dialog}`), 'the Roster says the character was removed');
+  check(await ev(`document.body.innerText.includes('Saved: removing Remy Removeme.') && !${dialog}`), 'the Roster says the character was removed');
 
   const after = (await query(COUNTS))[0];
   const gone = ['character_rows', 'subs', 'craft', 'rules', 'retainers', 'gear_targets', 'inventory', 'housing', 'sort_order', 'forecasts', 'logins', 'own_chest'];

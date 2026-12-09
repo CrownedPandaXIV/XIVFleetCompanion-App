@@ -11,10 +11,12 @@
 // Gus Kitteh 6's Sub4 is rank 90, the highest in the test data; Fight Club's all-Whale O-J-Z build pays more
 // than its own, so Next build still says so (see 45-fight-club-next-build.js).
 const BEX = '18014498578000001';
-// Sub1's return time when the test data was made; it is set to an hour from now for the test (the answer
-// depends on it), and put back after.
+// Sub1's return time when the test data was made; it is set to 59 minutes from now for the test (the answer
+// depends on it; a minute under the hour, so a page read in the same second still shows minutes), and put back after.
 let sub1ReturnTime = null;
 let otherReturnTimes = [];
+
+const characterRows = require('../character-rows');
 
 module.exports = async (t) => {
   const { ev, sleep, waitFor, check, nav, shot } = t;
@@ -30,11 +32,7 @@ module.exports = async (t) => {
   check(iRank > 0 && iBuild === iRank + 1 && heads[iRank - 1] === 'rank', 'Next rank and Next build follow Rank: ' + heads.join(', '));
 
   const subRow = (character, sub) => ev(`(() => {
-    const group = [...document.querySelectorAll('.account-group')].find(g => {
-      const h = g.querySelector('h2');
-      return h && new RegExp('^' + ${JSON.stringify(character)} + '(\\\\D|$)').test(h.innerText.trim());
-    });
-    const tr = group && [...group.querySelectorAll('tbody tr')].find(r => r.children[0].innerText.trim() === ${JSON.stringify(sub)});
+    const tr = ${characterRows(character)}.find(r => r.children[${heads.indexOf('sub')}].innerText.trim() === ${JSON.stringify(sub)});
     return tr ? [...tr.children].map(td => ({ text: td.innerText.trim(), title: (td.querySelector('[title]') || td).title })) : null;
   })()`);
 
@@ -110,10 +108,10 @@ module.exports = async (t) => {
 module.exports.before = async (db) => {
   const sub1 = (await db.query(`SELECT return_time FROM companion_submarine_snapshot WHERE cid = ${BEX} AND sub_name = 'Sub1'`)).rows[0];
   sub1ReturnTime = sub1 ? sub1.return_time : null;
-  await db.query(`UPDATE companion_submarine_snapshot SET return_time = floor(extract(epoch FROM now() + interval '1 hour')) WHERE cid = ${BEX} AND sub_name = 'Sub1'`);
+  await db.query(`UPDATE companion_submarine_snapshot SET return_time = floor(extract(epoch FROM now() + interval '59 minutes')) WHERE cid = ${BEX} AND sub_name = 'Sub1'`);
   otherReturnTimes = (await db.query(`SELECT sub_name, return_time FROM companion_submarine_snapshot WHERE cid = ${BEX} AND sub_name IN ('Sub3', 'Sub4')`)).rows;
   await db.query(`UPDATE companion_submarine_snapshot SET return_time = floor(extract(epoch FROM now() - interval '1 hour')) WHERE cid = ${BEX} AND sub_name = 'Sub3'`);
-  await db.query(`UPDATE companion_submarine_snapshot SET return_time = floor(extract(epoch FROM now() + interval '5 days')) WHERE cid = ${BEX} AND sub_name = 'Sub4'`);
+  await db.query(`UPDATE companion_submarine_snapshot SET return_time = floor(extract(epoch FROM now() + interval '5 days' - interval '1 minute')) WHERE cid = ${BEX} AND sub_name = 'Sub4'`);
   await db.query(`DELETE FROM companion_metric_history WHERE subject_id = ${BEX} AND metric LIKE 'sub\\_%'`);
   await db.query(`INSERT INTO companion_metric_history (recorded_at, subject_type, subject_id, metric, value) VALUES
     (now() - interval '60 hours', 'character', ${BEX}, 'sub_rank:2', 81),

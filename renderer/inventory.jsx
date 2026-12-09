@@ -130,6 +130,7 @@ function CharacterInventoryTab({ refreshKey }) {
   const [roster, setRoster] = useState([]);
   const [selectedCids, setSelectedCids] = useState([]);
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [aggregate, setAggregate] = useState(false);
   const [search, setSearch] = useState('');
@@ -235,15 +236,16 @@ function CharacterInventoryTab({ refreshKey }) {
           </label>
           <HideEquippedBox hide={hideEquipped} onChange={setHideEquipped} />
           {!aggregate && sort.sortColumn && (
-            <button onClick={() => sort.resetSort()}>Reset Sorting</button>
+            <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>
           )}
           {!aggregate && <ColumnPicker cols={cols} />}
         </div>
       )}
+      <UpdatedLine at={loadedAt} />
 
-      {selectedCids.length === 0 && <div className="status">Select one or more characters to browse their inventory.</div>}
+      {selectedCids.length === 0 && <div className="status">Choose one or more characters to see what they and their retainers hold.</div>}
       {selectedCids.length > 0 && rows === null && <div className="status">Loading...</div>}
-      {selectedCids.length > 0 && rows !== null && filtered.length === 0 && <div className="status">No items found.</div>}
+      {selectedCids.length > 0 && rows !== null && filtered.length === 0 && <div className="status">{search.trim() ? 'Nothing matches.' : 'Nothing held.'}</div>}
       {selectedCids.length > 0 && rows !== null && filtered.length > 0 && aggregate && table(aggregatedRows, true)}
       {selectedCids.length > 0 && rows !== null && filtered.length > 0 && !aggregate && table(displayRows, false)}
     </div>
@@ -336,6 +338,7 @@ function FcInventoryTab({ refreshKey }) {
   const [fcList, setFcList] = useState([]);
   const [selectedFcIds, setSelectedFcIds] = useState([]);
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [aggregate, setAggregate] = useState(false);
   const [search, setSearch] = useState('');
@@ -435,16 +438,17 @@ function FcInventoryTab({ refreshKey }) {
             {' '}Aggregate totals across selected FCs
           </label>
           {!aggregate && sort.sortColumn && (
-            <button onClick={() => sort.resetSort()}>Reset Sorting</button>
+            <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>
           )}
           {!aggregate && <ColumnPicker cols={cols} />}
         </div>
       )}
+      <UpdatedLine at={loadedAt} />
 
-      {selectedFcIds.length === 0 && <div className="status">Select one or more FCs to browse their chest.</div>}
+      {selectedFcIds.length === 0 && <div className="status">Choose one or more Free Companies to see what their chests hold.</div>}
       {selectedFcIds.length > 0 && rows === null && <div className="status">Loading...</div>}
       {selectedFcIds.length > 0 && rows !== null && filtered.length === 0 && (
-        <div className="status">No items found. The chest may be empty, or Allagan Tools hasn't seen it yet: it only knows a Free Company chest once it has been opened in the game.</div>
+        <div className="status">{search.trim() ? 'Nothing matches.' : "Nothing held. The chest may be empty, or Allagan Tools hasn't seen it yet: it only knows a Free Company chest once it has been opened in the game."}</div>
       )}
       {selectedFcIds.length > 0 && rows !== null && filtered.length > 0 && aggregate && table(aggregatedRows, true)}
       {selectedFcIds.length > 0 && rows !== null && filtered.length > 0 && !aggregate && table(displayRows, false)}
@@ -454,6 +458,7 @@ function FcInventoryTab({ refreshKey }) {
 
 function FleetInventoryTab({ refreshKey }) {
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
   const [hideEquipped, setHideEquipped] = useHideEquipped();
@@ -492,11 +497,12 @@ function FleetInventoryTab({ refreshKey }) {
       <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
         <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} />
         <HideEquippedBox hide={hideEquipped} onChange={setHideEquipped} />
-        {sort.sortColumn && <button onClick={() => sort.resetSort()}>Reset Sorting</button>}
+        {sort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>}
         <ColumnPicker cols={cols} />
       </div>
+      <UpdatedLine at={loadedAt} />
 
-      {filtered.length === 0 && <div className="status">No items found.</div>}
+      {filtered.length === 0 && <div className="status">{search.trim() ? 'Nothing matches.' : 'Nothing held.'}</div>}
       {filtered.length > 0 && (
         <table>
           <thead>
@@ -580,14 +586,10 @@ function WhereIsItTab({ refreshKey }) {
         <ColumnPicker cols={whereCols} />
         {searching && <span className="status-inline">Searching...</span>}
       </div>
-      <div className="where-note">
-        Every character's bags, saddlebags, crystals, gear and armoury, their retainers (including items up
-        for sale), and the Free Company chests, as of each character's last sync.
-      </div>
       {error && <div className="error">Search failed: {error}</div>}
-      {term.trim().length < 2 && <div className="status">Type at least 2 letters of an item name.</div>}
+      {term.trim().length < 2 && <div className="status">Type at least two letters of an item's name to see every place the fleet holds it: bags, saddlebags, armoury, retainers (and what they have for sale) and the Free Company chests. HQ copies count with the normal ones.</div>}
       {result && term.trim().length >= 2 && items.length === 0 && !searching && (
-        <div className="status">{result.items.length ? `Only equipped gear matches "${term.trim()}".` : `Nothing held matches "${term.trim()}".`}</div>
+        <div className="status">{result.items.length ? 'Only equipped gear matches.' : 'Nothing the fleet holds matches.'}</div>
       )}
       {result && term.trim().length >= 2 && items.map((item) => (
         <div key={item.itemId} className="where-item">
@@ -613,7 +615,7 @@ function WhereIsItTab({ refreshKey }) {
         </div>
       ))}
       {result && result.more && term.trim().length >= 2 && (
-        <div className="status">Showing the first {result.items.length} items. Type more of the name to narrow it down.</div>
+        <div className="status">The first {result.items.length} items that match; type more of the name to narrow it down.</div>
       )}
     </div>
   );

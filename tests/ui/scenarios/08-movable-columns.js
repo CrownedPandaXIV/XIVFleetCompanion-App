@@ -31,7 +31,7 @@ module.exports = async (t) => {
     }
   };
   const addable = () => ev(`[...document.querySelectorAll('.column-chooser-row[data-add]')].map(r => r.querySelector('span').innerText.trim())`);
-  const removeFromMenu = (key) => ev(`document.querySelector('.column-chooser-row[data-column=${JSON.stringify(key)}] button[title^="Remove"]').click()`);
+  const removeFromMenu = (key) => ev(`document.querySelector('.column-chooser-row[data-column=${JSON.stringify(key)}] button[title^="Hide"]').click()`);
   const addFromMenu = (key) => ev(`document.querySelector('.column-chooser-row[data-add=${JSON.stringify(key)}] button').click()`);
   const reload = async () => {
     await call('Page.reload');

@@ -23,8 +23,8 @@ module.exports = async (t) => {
   check(JSON.stringify(names) === JSON.stringify(sorted), 'with no saved order, the roster is in name order: ' + names.slice(0, 3).join(', '));
 
   for (const [label, sign] of [
-    ['Parts', 'Hide Rules'],
-    ['Salvage', 'Fleet Total'],
+    ['Parts', 'Look ahead'],
+    ['Salvage', 'Fleet-Wide Salvage Total'],
     ['Route Optimization', 'Group by account'],
     ['Subs', 'Group by account'],
     ['Retainers', 'Group by account'],

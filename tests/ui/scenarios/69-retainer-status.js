@@ -25,6 +25,11 @@ module.exports = async (t) => {
     check(done === 'Venture Complete', `a finished venture: "${done}"`);
     check(/^(29|30):\d\d \| \S/.test(soon || ''), `under an hour as minutes, then when it's done: "${soon}"`);
     check(/^(1d 23|2d 0):\d\d:\d\d \| \S/.test(later || ''), `over a day with the days: "${later}"`);
+    // Status sorts, as the plugin's: by when the venture is done, those without one last.
+    await ev(`[...document.querySelector('thead').querySelectorAll('th')].find(th => th.innerText.trim().toLowerCase().startsWith('status')).querySelector('span').click()`);
+    await t.sleep(300);
+    const order = await ev(`[...document.querySelectorAll('tbody tr')].map(r => ['Retainer 1-1', 'Retainer 1-2', 'Retainer 1-3'].findIndex(n => [...r.children].some(td => td.innerText.trim() === n))).filter(i => i >= 0)`);
+    check(JSON.stringify(order) === '[0,1,2]', 'sorting by Status puts the soonest done first: ' + JSON.stringify(order));
   } finally {
     for (const r of was) {
       await t.query(`UPDATE companion_retainer_lookup SET has_venture = ${r.has_venture ? 'true' : 'false'},

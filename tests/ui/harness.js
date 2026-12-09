@@ -64,7 +64,7 @@ async function connect(port, shotDir) {
     await sleep(100);
     while (Date.now() - start < ms && await ev(`[...document.querySelectorAll('.status')].some((e) => /Loading/.test(e.innerText))`)) await sleep(150);
   };
-  const nav = async (label) => { await clickText('.sidebar-button', label); await settled(); return true; };
+  const nav = async (label) => { await clickText('.sidebar-label', label); await settled(); return true; };
   const setSelect = (label, value) => ev(`(() => { const f=[...document.querySelectorAll('.trend-field')].find(x=>x.innerText.startsWith(${JSON.stringify(label)})); const s=f.querySelector('select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s, ${JSON.stringify(value)}); s.dispatchEvent(new Event('change',{bubbles:true})); return s.value; })()`);
   const chartReady = () => waitFor(`!!document.querySelector('.trend-chart-wrap canvas') && document.querySelector('.trend-chart-wrap').style.opacity==='1'`, 'the chart');
 

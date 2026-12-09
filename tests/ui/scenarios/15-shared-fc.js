@@ -5,8 +5,11 @@ let expected = null;
 module.exports = async (t) => {
   const { ev, waitFor, check, nav } = t;
   await nav('Salvage');
-  await waitFor(`document.querySelector('.main-pane').innerText.includes('Fleet Total')`, 'the Salvage page');
+  await waitFor(`document.querySelector('.main-pane').innerText.includes('Fleet-Wide Salvage Total')`, 'the Salvage page');
   const text = await ev(`document.querySelector('.main-pane h2').innerText`);
+  await ev(`(() => { const c = [...document.querySelectorAll('.main-pane label')].find(l => /Group by account/.test(l.textContent)); if (c && c.querySelector('input').checked) c.querySelector('input').click(); })()`);
+  await t.sleep(300);
+  check(await ev(`tableTitle(document.querySelector('.main-pane table'))`) === 'Salvage', 'the Salvage export is named Salvage (the total line is passed over), as the plugin\'s');
   const shown = Number(text.replace(/[^0-9]/g, ''));
   check(shown === expected, `Fleet Total counts the shared chest once: shows ${shown.toLocaleString()}, expected ${expected.toLocaleString()}`);
 };

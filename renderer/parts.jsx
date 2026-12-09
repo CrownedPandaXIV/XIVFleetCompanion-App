@@ -11,34 +11,25 @@ function partStatus(row) {
   return row.spare_location ? `Spare: ${row.spare_location}` : 'Needs Crafting';
 }
 
-// Same grouping pattern as groupSubsByCharacter, keyed off the fields
-// get-parts-needed actually returns (character_name/world instead of
-// sub_name's owning row) rather than reusing that function directly.
-function groupNeedsByCharacter(rows) {
-  const order = [];
-  const groups = {};
-  for (const row of rows) {
-    const key = `${row.character_name} (${row.world})`;
-    if (!groups[key]) {
-      groups[key] = [];
-      order.push(key);
-    }
-    groups[key].push(row);
-  }
-  return order.map((key) => [key, groups[key]]);
-}
-
-// The Parts detail's own columns (rows are needed parts). Character and World are "context" columns: shown
-// automatically when the tab is sorted into one flat table, and available to add in the per-character view.
+// The Parts detail's own columns (rows are needed parts): one table (per account while grouped), as the plugin's,
+// with each character named once, on its first part (while the table isn't sorted by a column).
 const PARTS_DETAIL_COLUMN_DEFS = [
+  { key: 'character', label: 'Character', locked: true, cell: (n) => (n.sameCharacterAbove ? '' : <CharacterName name={n.character_name} world={n.world} />), sort: (r) => r.character_name },
   { key: 'sub', label: 'Sub', locked: true, cell: (n) => n.sub_name, sort: (r) => r.sub_name },
-  { key: 'character', label: 'Character', default: false, cell: (n) => <CharacterName name={n.character_name} world={n.world} />, sort: (r) => r.character_name },
-  { key: 'rank', label: 'Rank', cell: (n) => n.rank, sort: (r) => r.rank },
+  // A sub not built yet shows "new" (as the plugin's).
+  { key: 'rank', label: 'Rank', cell: (n) => (Number(n.rank) > 0 ? n.rank : <span className="dim" title="A sub not built yet: its first build.">new</span>), sort: (r) => r.rank },
   // The class, then the slot ("Shark Hull"), as the plugin's.
   { key: 'needed', label: 'Needed', cell: (n) => needsLabel(n), sort: (r) => needsLabel(r) },
   { key: 'slot', label: 'Slot', cell: (n) => n.slot, sort: (r) => r.slot },
-  { key: 'status', label: 'Status', cell: (n) => partStatus(n), sort: (r) => partStatus(r) }
+  { key: 'status', label: 'Status', cell: (n) => <PartStatusCell need={n} />, sort: (r) => partStatus(r) }
 ];
+
+// Covered (a spare, or another sub's old part) in green, to craft in amber; a reused part says whose (as the plugin's).
+function PartStatusCell({ need }) {
+  if (!need.spare_location) return <span className="tone-warn">{partStatus(need)}</span>;
+  const title = need.recycled_from ? `When ${need.recycled_from} gets its new ${need.slot}, its old one can go on ${need.sub_name}.` : undefined;
+  return <span className="tone-good" title={title}>{partStatus(need)}</span>;
+}
 // With Look ahead on: when each part is due (its sub's next build), or now.
 const PARTS_DETAIL_AHEAD_COLUMN_DEFS = [
   ...PARTS_DETAIL_COLUMN_DEFS,
@@ -55,36 +46,19 @@ function PartDue({ need }) {
 }
 const PARTS_DETAIL_DUPLICATE_EXTRAS = ['x_world'];
 
-function FlatPartsDetailTable({ needs, cols, sortColumn, sortDirection, onSortClick }) {
+// One table of needed parts; each character named once, on its first part, while not sorted by a column.
+function PartsDetailTable({ needs, cols, sort, onSortClick }) {
   return (
     <table>
       <thead>
-        <tr><ColumnHeadCells cols={cols} sortColumn={sortColumn} sortDirection={sortDirection} onSortClick={onSortClick} /></tr>
+        <tr><ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={onSortClick} /></tr>
       </thead>
       <tbody>
         {needs.map((n, i) => (
-          <tr key={i}><ColumnBodyCells cols={cols} row={n} /></tr>
+          <tr key={i}><ColumnBodyCells cols={cols} row={{ ...n, sameCharacterAbove: !sort.sortColumn && i > 0 && String(needs[i - 1].cid) === String(n.cid) }} /></tr>
         ))}
       </tbody>
     </table>
-  );
-}
-
-function PartsDetailTable({ characterLabel, needs, cols, onSortClick }) {
-  return (
-    <div className="account-group">
-      <h2>{characterLabel} <span className="count">({needs.length})</span></h2>
-      <table>
-        <thead>
-          <tr><ColumnHeadCells cols={cols} onSortClick={onSortClick} /></tr>
-        </thead>
-        <tbody>
-          {needs.map((n, i) => (
-            <tr key={i}><ColumnBodyCells cols={cols} row={n} /></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 
@@ -138,7 +112,7 @@ function PartsSummaryTable({ rows, aheadDays }) {
     <div>
       <div className="controls">
         {partsSummarySort.sortColumn && (
-          <button onClick={() => partsSummarySort.resetSort()}>Reset Sorting</button>
+          <button title={RESET_SORT_HOVER} onClick={() => partsSummarySort.resetSort()}>Reset Sorting</button>
         )}
         <span style={{ marginLeft: partsSummarySort.sortColumn ? '16px' : 0 }}><ColumnPicker cols={summaryCols} /></span>
       </div>
@@ -279,7 +253,6 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
   const [draft, setDraft] = useState(null);
   const local = draft || rule;
   const setLocal = setDraft;
-  const [saveStatus, setSaveStatus] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const filterState = parseSubFilterToSlots(local.sub_filter);
 
@@ -295,18 +268,14 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
   }
 
   async function handleSave() {
-    setSaveStatus('Saving...');
     const result = await onSave(local, rule);
-    setSaveStatus(result.success ? 'Saved.' : `Failed: ${result.error}`);
     if (result.success) setDraft(null);
   }
 
   async function handleDelete() {
     setConfirmDelete(false);
     if (!rule.id) { onDelete(rule); return; } // never saved: just taken off the list
-    setSaveStatus('Deleting...');
-    const result = await onDelete(rule);
-    setSaveStatus(result.success ? '' : `Not deleted: ${result.error}`);
+    await onDelete(rule);
   }
 
   const slotCell = (slotKey) => (
@@ -376,7 +345,6 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
           </React.Fragment>
         )}
         {draft && rule.id && <div className="unsaved-note" style={{ marginLeft: 0 }}>Not saved yet</div>}
-        {saveStatus && <div style={{ fontSize: '0.8em', color: 'var(--dim)' }}>{saveStatus}</div>}
       </td>
     </tr>
   );
@@ -388,8 +356,6 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
   // Rows added but not saved yet, each with its own id (not its place in the list, which sorting changes).
   const [newRules, setNewRules] = useState([]);
   const nextNewId = useRef(0);
-  // A new rule moves to its place among the saved ones once saved, so "Saved." shows here rather than in its row.
-  const [panelStatus, setPanelStatus] = useState('');
   const [roster, setRoster] = useState([]);
   const [error, setError] = useState(null);
   const subRulesCols = useTableColumns({ tableKey: 'subRules', ownDefs: SUB_RULE_COLUMN_DEFS, rows: null, idOf: () => null });
@@ -429,12 +395,10 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
 
   async function handleSave(edited, row) {
     const { newId, ...rule } = edited;
-    const result = rule.id ? await window.api.updateSubBuildRule(rule) : await window.api.addSubBuildRule(rule);
+    const result = await runEdit(`the rank ${rule.rank} rule`,
+      () => (rule.id ? window.api.updateSubBuildRule(rule) : window.api.addSubBuildRule(rule)));
     if (result.success) {
-      if (row.newId) {
-        setNewRules((prev) => prev.filter((r) => r.newId !== row.newId));
-        setPanelStatus(`Rank ${rule.rank} rule saved.`);
-      }
+      if (row.newId) setNewRules((prev) => prev.filter((r) => r.newId !== row.newId));
       await fetchRules();
       onChanged();
     }
@@ -446,7 +410,7 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
       setNewRules((prev) => prev.filter((r) => r.newId !== row.newId));
       return { success: true };
     }
-    const result = await window.api.deleteSubBuildRule(row.id);
+    const result = await runEdit(`deleting the rank ${row.rank} rule`, () => window.api.deleteSubBuildRule(row.id));
     if (result.success) {
       await fetchRules();
       onChanged();
@@ -472,16 +436,16 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
 
   return (
     <div className="sub-rules">
+      <EditLine />
       <div className="controls">
         <button onClick={handleAddRow}>Add Rule</button>
-        {panelStatus && <span className="save-status">{panelStatus}</span>}
         {error && <span className="error-inline">Could not update the rules: {error}</span>}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={subRulesCols} /></span>
         {subRulesSort.sortColumn && (
-          <button style={{ marginLeft: '16px' }} onClick={() => subRulesSort.resetSort()}>Reset Sorting</button>
+          <button style={{ marginLeft: '16px' }} title={RESET_SORT_HOVER} onClick={() => subRulesSort.resetSort()}>Reset Sorting</button>
         )}
       </div>
-      <table>
+      <table data-export-title="Sub Rules">
         <thead>
           <tr>
             <ColumnHeadCells cols={subRulesCols} sortColumn={subRulesSort.sortColumn} sortDirection={subRulesSort.sortDirection} onSortClick={subRulesSort.handleSortClick} />
@@ -511,8 +475,9 @@ function PartsView({ refreshKey }) {
   // Bumped after a Sub Rule is saved or deleted, so the parts it decides are read again (as the plugin does).
   const [rulesChanged, setRulesChanged] = useState(0);
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
-  const [subView, setSubView] = useState('summary'); // summary | detail | shopping
+  const [subView, setSubView] = useState('summary'); // summary | detail | shopping | rules
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
   // Look ahead: also the parts of builds coming up within this many days (0: only what is needed now). Per PC.
   const [aheadDays, setAheadDays] = useState(() => {
@@ -530,37 +495,14 @@ function PartsView({ refreshKey }) {
     excludeExtras: PARTS_DETAIL_DUPLICATE_EXTRAS,
     rows,
     idOf: (r) => r.cid,
-    refreshKey,
-    contextKeys: ['character'],
-    contextActive: !!partsDetailSort.sortColumn
+    refreshKey
   });
-  const partsDetailRows = partsDetailCols.rows;
+  // The Filter box, as the plugin's: character, world, account, sub, slot and part needed (and on Detail, the status).
+  const [partsFilter, setPartsFilter] = usePageFilter('parts');
+  const partMatches = (r, withStatus) => matchesFilter(partsFilter, r.character_name, r.world, r.account_label, r.sub_name, r.slot, needsLabel(r),
+    withStatus ? partStatus(r) : null);
+  const partsDetailRows = partsDetailCols.rows && partsDetailCols.rows.filter((r) => partMatches(r, true));
   const partsDetailSortOnClick = (col) => partsDetailSort.handleSortClick(col, groupByAccountEnabled, setGroupByAccountEnabled);
-  const [showRules, setShowRules] = useState(() => {
-    const saved = localStorage.getItem('partsRulesPanelVisible');
-    return saved === null ? true : saved === 'true';
-  });
-  // The rules panel's width: at least 180px, and never so wide that the parts table has less than 320px left.
-  // (The room is the page's own, beside the app's sidebar; the window's width until the page is drawn.)
-  const pageRef = useRef(null);
-  const clampRulesWidth = (w) => {
-    const room = pageRef.current ? pageRef.current.clientWidth : window.innerWidth;
-    return Math.max(180, Math.min(Number.isFinite(w) ? w : 420, room - 320));
-  };
-  const [rulesPanelWidth, setRulesPanelWidth] = useState(() => {
-    const saved = localStorage.getItem('partsRulesPanelWidth');
-    return clampRulesWidth(saved === null ? 420 : Number(saved));
-  });
-  const draggingRef = useRef(false);
-
-  useEffect(() => {
-    localStorage.setItem('partsRulesPanelVisible', String(showRules));
-  }, [showRules]);
-
-  useEffect(() => {
-    localStorage.setItem('partsRulesPanelWidth', String(rulesPanelWidth));
-  }, [rulesPanelWidth]);
-
   useEffect(() => {
     let current = true;
     window.api.getPartsNeeded({ aheadDays }).then((result) => {
@@ -575,42 +517,27 @@ function PartsView({ refreshKey }) {
     return () => { current = false; };
   }, [refreshKey, aheadDays, rulesChanged]);
 
-  // Plain mouse-drag resize, clamped (clampRulesWidth) so neither the panel nor the parts table becomes unusable;
-  // remembered on this PC. A smaller window brings a wide panel back within the window.
-  useEffect(() => {
-    function handleMouseMove(e) {
-      if (!draggingRef.current) return;
-      setRulesPanelWidth(clampRulesWidth(window.innerWidth - e.clientX));
-    }
-    function handleResize() {
-      setRulesPanelWidth((w) => clampRulesWidth(w));
-    }
-    window.addEventListener('resize', handleResize);
-    function handleMouseUp() {
-      draggingRef.current = false;
-    }
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseup', handleMouseUp);
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  // Once the page is drawn (after loading), its own room is known: bring a remembered width within it.
-  const drawn = rows !== null;
-  useEffect(() => {
-    if (drawn) setRulesPanelWidth((w) => clampRulesWidth(w));
-  }, [drawn]);
-
   if (error && rows === null) return <div className="error">Failed to load: {error}</div>;
   if (rows === null) return <div className="status">Loading...</div>;
 
+  // The heading, as the plugin's: every part needed (Look ahead's too), how many to craft, and the subs ready for them now.
+  const toCraft = rows.filter((r) => !r.spare_location).length;
+  const comingUp = rows.filter((r) => r.due_at !== null && r.due_at !== undefined).length;
+  const readyText = readyCountText(subsReadyForParts(rows.filter((r) => r.due_at === null || r.due_at === undefined)));
+
   return (
-    <div ref={pageRef} style={{ display: 'flex', alignItems: 'flex-start' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
+    <div>
         {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
+        <UpdatedLine at={loadedAt} />
+        <h2 className="routes-heading">
+          {rows.length === 0 ? 'Every sub has the build it should have.'
+            : `${rows.length} part${rows.length === 1 ? '' : 's'} needed, ${toCraft} to craft${comingUp > 0 ? ` (${comingUp} for builds coming up)` : ''}`}
+        </h2>
+        {readyText && <div className="routes-gain tone-good">{readyText}</div>}
+        <div className="supplies-note">
+          From each sub's Sub Rules, or Fight Club's best build from rank 85 for a sub with Fight Club builds ticked (both set below and on the
+          Subs page, or in the plugin). Spares in bags, retainers and the FC chest are used first, then the parts other subs give up when upgraded.
+        </div>
         <div className="controls">
           <button onClick={() => setSubView('summary')} className={`sub-tab${subView === 'summary' ? ' active' : ''}`} aria-pressed={subView === 'summary'}>
             Summary
@@ -620,6 +547,9 @@ function PartsView({ refreshKey }) {
           </button>{' '}
           <button onClick={() => setSubView('shopping')} className={`sub-tab${subView === 'shopping' ? ' active' : ''}`} aria-pressed={subView === 'shopping'}>
             Shopping List
+          </button>{' '}
+          <button onClick={() => setSubView('rules')} className={`sub-tab${subView === 'rules' ? ' active' : ''}`} aria-pressed={subView === 'rules'}>
+            Sub Rules
           </button>
           <label style={{ marginLeft: '16px', whiteSpace: 'nowrap' }} title={LOOK_AHEAD_HELP}>
             Look ahead{' '}
@@ -638,19 +568,17 @@ function PartsView({ refreshKey }) {
             </label>
           )}
           {subView === 'detail' && partsDetailSort.sortColumn && (
-            <button style={{ marginLeft: '16px' }} onClick={() => partsDetailSort.resetSort(setGroupByAccountEnabled)}>
+            <button style={{ marginLeft: '16px' }} title={RESET_SORT_HOVER} onClick={() => partsDetailSort.resetSort(setGroupByAccountEnabled)}>
               Reset Sorting
             </button>
           )}
           {subView === 'detail' && <span style={{ marginLeft: '16px' }}><ColumnPicker cols={partsDetailCols} /></span>}
-          {subView !== 'shopping' && (
-            <button style={{ marginLeft: '16px' }} onClick={() => setShowRules((v) => !v)}>
-              {showRules ? 'Hide Rules' : 'Show Rules'}
-            </button>
-          )}
+          <FilterBox page="parts" value={partsFilter} onChange={setPartsFilter} />
         </div>
 
-        {subView === 'summary' && <PartsSummaryTable rows={rows} aheadDays={aheadDays} />}
+        {subView === 'rules' && <SubRulesPanel refreshKey={refreshKey} onChanged={() => setRulesChanged((n) => n + 1)} />}
+
+        {subView === 'summary' && <PartsSummaryTable rows={rows.filter((r) => partMatches(r, false))} aheadDays={aheadDays} />}
 
         {subView === 'shopping' && <ShoppingListView refreshKey={`${refreshKey}|${rulesChanged}`} aheadDays={aheadDays} />}
 
@@ -660,47 +588,23 @@ function PartsView({ refreshKey }) {
           </div>
         )}
 
-        {subView === 'detail' && rows.length > 0 && partsDetailSort.sortColumn && (
-          <FlatPartsDetailTable
-            needs={applyColumnSort(partsDetailRows, partsDetailSort.sortColumn, partsDetailSort.sortDirection, partsDetailCols.accessors)}
-            cols={partsDetailCols}
-            sortColumn={partsDetailSort.sortColumn}
-            sortDirection={partsDetailSort.sortDirection}
-            onSortClick={partsDetailSortOnClick}
-          />
+        {subView === 'detail' && rows.length > 0 && partsDetailRows.length === 0 && <div className="status">Nothing matches.</div>}
+        {subView === 'detail' && partsDetailRows.length > 0 && partsDetailSort.sortColumn && (
+          <PartsDetailTable needs={applyColumnSort(partsDetailRows, partsDetailSort.sortColumn, partsDetailSort.sortDirection, partsDetailCols.accessors)}
+            cols={partsDetailCols} sort={partsDetailSort} onSortClick={partsDetailSortOnClick} />
         )}
 
-        {subView === 'detail' && rows.length > 0 && !partsDetailSort.sortColumn && groupByAccountEnabled &&
-          groupByAccount(partsDetailRows).map((accountGroup) => (
-            <div key={accountGroup.label}>
-              <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{accountGroup.label}</h1>
-              {groupNeedsByCharacter(accountGroup.rows).map(([characterLabel, needs]) => (
-                <PartsDetailTable key={characterLabel} characterLabel={characterLabel} needs={needs} cols={partsDetailCols} onSortClick={partsDetailSortOnClick} />
-              ))}
+        {subView === 'detail' && partsDetailRows.length > 0 && !partsDetailSort.sortColumn && groupByAccountEnabled &&
+          groupByAccount(partsDetailRows).map((group) => (
+            <div key={group.label} className="account-group">
+              <h2>{group.label} <span className="count">· {group.rows.length} part{group.rows.length === 1 ? '' : 's'}</span></h2>
+              <PartsDetailTable needs={group.rows} cols={partsDetailCols} sort={partsDetailSort} onSortClick={partsDetailSortOnClick} />
             </div>
           ))}
 
-        {subView === 'detail' && rows.length > 0 && !partsDetailSort.sortColumn && !groupByAccountEnabled &&
-          groupNeedsByCharacter(partsDetailRows).map(([characterLabel, needs]) => (
-            <PartsDetailTable key={characterLabel} characterLabel={characterLabel} needs={needs} cols={partsDetailCols} onSortClick={partsDetailSortOnClick} />
-          ))}
-      </div>
-
-      {showRules && subView !== 'shopping' && (
-        <React.Fragment>
-          <div
-            onMouseDown={() => {
-              draggingRef.current = true;
-            }}
-            title="Drag to resize"
-            style={{ width: '6px', alignSelf: 'stretch', cursor: 'col-resize', background: 'var(--border-strong)', flexShrink: 0 }}
-          />
-          <div style={{ width: `${rulesPanelWidth}px`, minWidth: '180px', flexShrink: 0, overflowX: 'auto' }}>
-            <h2 style={{ padding: '0 0 8px' }}>Sub Rules</h2>
-            <SubRulesPanel refreshKey={refreshKey} onChanged={() => setRulesChanged((n) => n + 1)} />
-          </div>
-        </React.Fragment>
-      )}
+        {subView === 'detail' && partsDetailRows.length > 0 && !partsDetailSort.sortColumn && !groupByAccountEnabled && (
+          <PartsDetailTable needs={partsDetailRows} cols={partsDetailCols} sort={partsDetailSort} onSortClick={partsDetailSortOnClick} />
+        )}
     </div>
   );
 }

@@ -1,8 +1,8 @@
 module.exports = async (t) => {
   const { call, ev, sleep, waitFor, shot, check, clickText, setSelect, chartReady } = t;
   await waitFor(`document.querySelectorAll('.sidebar-button').length>0`, 'sidebar');
-  check((await ev(`[...document.querySelectorAll('.sidebar-button')].map(b=>b.innerText.trim()).includes('Trends')`)), 'Trends appears in the sidebar');
-  await clickText('.sidebar-button', 'Trends');
+  check((await ev(`[...document.querySelectorAll('.sidebar-label')].map(b=>b.innerText.trim()).includes('Trends')`)), 'Trends appears in the sidebar');
+  await clickText('.sidebar-label', 'Trends');
   await chartReady(); await sleep(400);
   check(await ev(`document.querySelector('h1').innerText`) === 'Trends', 'Trends page opens');
   check((await ev(`document.querySelector('.trend-summary-value').innerText`)).length > 0, 'summary shows a current value: ' + await ev(`document.querySelector('.trend-summary-value').innerText`));

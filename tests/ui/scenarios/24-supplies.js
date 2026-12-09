@@ -21,13 +21,15 @@ module.exports = async (t) => {
     'over 14 days: 60 ceruleum, 10.4 a day, 5.8 days left: ' + (row && row.slice(1, 5).map((c) => c.text).join(' | ')));
   check(row && row[3].cls.includes('supply-warn') && /^Runs out about /.test(row[3].title), 'under a week shows amber, with the date on hover');
   check(row && row[5].text === '300' && row[7].text === 'Not enough history' && row[8].text === '', 'no repair kit history: not enough to say');
+  check(row && row[6].text === '—' && row[6].title === 'Not enough history yet (needs a day).', 'per day without history: the reason on hover, as the plugin: ' + (row && row[6].title));
+  check(row && /^Account: acct\d+\nLast synced /.test(row[0].title), 'the character\'s account and last sync on hover, as the plugin: ' + (row && row[0].title));
   // Held counts against the low-supply warnings (100 ceruleum, 1,000 repair kits for this run), as the Roster: 60 is
   // under 100 (amber), 300 under half of 1,000 (red), each with the warning on hover.
   check(row && row[1].cls.includes('tone-warn') && /low-ceruleum warning of 100 /.test(row[1].title), 'held ceruleum under its warning shows amber, the warning on hover: ' + (row && `${row[1].cls} / ${row[1].title}`));
   check(row && row[5].cls.includes('tone-danger') && /low-repair-kit warning of 1,000 /.test(row[5].title), 'held repair kits under half their warning show red: ' + (row && row[5].cls));
-  const groups = await ev(`[...document.querySelectorAll('.supplies .account-group > h1')].map(h => h.innerText.trim())`);
-  check(groups.length > 1 && groups[0] === 'acct0', 'grouped by account: ' + groups.join(', '));
-  const firstRows = await ev(`[...document.querySelectorAll('.supplies .account-group')].find(g => g.querySelector('h1')?.innerText.trim() === 'acct1').querySelectorAll('tbody tr')[0].children[0].innerText.trim()`);
+  const groups = await ev(`[...document.querySelectorAll('.supplies > .account-group > h2')].map(h => h.innerText.trim())`);
+  check(groups.length > 1 && /^acct0 · \d+ characters?$/.test(groups[0]), 'grouped by account, each heading with its count, as Subs and the plugin: ' + groups.join(', '));
+  const firstRows = await ev(`[...document.querySelectorAll('.supplies > .account-group')].find(g => g.querySelector('h2')?.innerText.trim().startsWith('acct1 ')).querySelectorAll('tbody tr')[0].children[0].innerText.trim()`);
   check(firstRows === 'Bex Kitteh 1 (Cuchulainn)', 'Roster order inside an account: ' + firstRows);
 
   // Over 7 days instead, saved for every PC.
@@ -67,9 +69,18 @@ module.exports = async (t) => {
   check(kit.length === 1 && Number(kit[0].setting_value) === 1500, 'the repair kit price is saved from the Supplies page: ' + JSON.stringify(kit));
   await t.query(`DELETE FROM fleet_economics_settings WHERE setting_key = 'repair_kit_cost'`);
 
+  // Sorting by a column shows one table, with Reset Sorting instead of Group by account (as Subs and the plugin).
+  await ev(`[...document.querySelectorAll('.supplies-table th')].find(th => th.textContent.includes('Ceruleum / day')).querySelector('span').click()`);
+  await sleep(300);
+  check(await ev(`document.querySelectorAll('.supplies > .account-group > h2').length`) === 0 && await ev(`document.querySelectorAll('.supplies > .supplies-table').length`) === 1
+        && await ev(`!![...document.querySelectorAll('.supplies-controls button')].find(b => b.innerText === 'Reset Sorting')`), 'sorted: one table and Reset Sorting');
+  check(await ev(`[...document.querySelectorAll('.supplies-controls button')].find(b => b.innerText === 'Reset Sorting').title`) === "Back to the table's own order (the Character Roster's for characters).", 'Reset Sorting has the plugin\'s hover');
+  await ev(`[...document.querySelectorAll('.supplies-controls button')].find(b => b.innerText === 'Reset Sorting').click()`);
+  await sleep(300);
+  check(await ev(`document.querySelectorAll('.supplies > .account-group > h2').length`) > 1, 'Reset Sorting: grouped again');
   await ev(`[...document.querySelectorAll('.supplies-controls label')].find(l => l.innerText.includes('Group by account')).querySelector('input').click()`);
   await sleep(300);
-  check(await ev(`document.querySelectorAll('.supplies .account-group > h1').length`) === 0 && await ev(`document.querySelectorAll('.supplies > .supplies-table').length`) === 1, 'ungrouped: one table');
+  check(await ev(`document.querySelectorAll('.supplies > .account-group > h2').length`) === 0 && await ev(`document.querySelectorAll('.supplies > .supplies-table').length`) === 1, 'ungrouped: one table');
 };
 
 module.exports.before = async (db) => {

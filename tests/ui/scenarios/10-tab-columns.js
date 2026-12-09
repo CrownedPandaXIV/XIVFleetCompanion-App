@@ -31,13 +31,12 @@ module.exports = async (t) => {
     },
     {
       name: 'Subs', nav: 'Subs',
-      default: ['sub', 'status', 'rank', 'next rank', 'next build', 'build', 'repair in', 'speed', 'range', 'current route', 'current gil/day', 'target route', 'target gil/day', 'voyage planner', 'fight club builds'],
+      default: ['character', 'sub', 'status', 'rank', 'next rank', 'next build', 'build', 'repair in', 'speed', 'range', 'current route', 'current gil/day', 'target route', 'target gil/day', 'voyage planner', 'fight club builds'],
       move: ['rank', 'status'], remove: 'Range', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
-      afterSort: { header: 'rank', expectFirst: ['character', 'sub'] },
     },
     {
       name: 'Retainers', nav: 'Retainers',
-      default: ['owner', 'retainer', 'class/level', 'gil', 'avg ilvl', 'venture type', 'status', 'target mode', 'target value', 'only crafted?', 'actions'],
+      default: ['owner', 'retainer', 'class/level', 'gil', 'avg ilvl', 'venture type', 'status', 'gear target'],
       move: ['gil', 'retainer'], remove: 'Venture type', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
       editTarget: true,
     },
@@ -48,13 +47,12 @@ module.exports = async (t) => {
     },
     {
       name: 'Parts detail', nav: 'Parts', prepare: async () => { await pressWhenThere('Detail'); },
-      default: ['sub', 'rank', 'needed', 'slot', 'status'],
+      default: ['character', 'sub', 'rank', 'needed', 'slot', 'status'],
       move: ['status', 'rank'], remove: 'Slot', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
-      afterSort: { header: 'rank', expectFirst: ['character', 'sub'] },
     },
     {
       name: 'Route Optimization', nav: 'Route Optimization',
-      default: ['character', 'sub', 'current route', 'current gil/day', 'target route', 'target gil/day', 'gil/day gain', 'voyage planner'],
+      default: ['character', 'sub', 'rank', 'current route', 'current gil/day', 'target route', 'target gil/day', 'gil/day gain', 'voyage planner'],
       move: ['gil/day gain', 'sub'], remove: 'Sub', extra: { label: 'Account', pattern: /^acct[0-2]$/ },
     },
     {
@@ -148,23 +146,27 @@ module.exports = async (t) => {
 
     // the tab's own controls still work in a moved layout
     if (spec.editTarget) {
-      await c.drag('actions', 'owner'); await sleep(300);
-      check((await c.headers())[0] === 'actions', `${label}: the Actions column can be moved to the front`);
+      await c.drag('gear target', 'owner'); await sleep(300);
+      check((await c.headers())[0] === 'gear target', `${label}: the Gear target column can be moved to the front`);
+      const row = `document.querySelector('tbody tr')`;
+      await ev(`${row}.querySelector('button.gear-target-edit').click()`);
+      await waitFor(`!!${row}.querySelector('.gear-target-box')`, 'the Gear target box', 5000);
       await ev(`(() => {
-        const heads = [...document.querySelector('thead').querySelectorAll('th')];
-        const tr = document.querySelector('tbody tr');
-        const set = (el, v, proto) => { Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v); el.dispatchEvent(new Event(proto === HTMLSelectElement.prototype ? 'change' : 'input', { bubbles: true })); };
-        set(tr.querySelector('select'), 'level', HTMLSelectElement.prototype);
+        const box = ${row}.querySelector('.gear-target-box');
+        const sel = box.querySelector('select');
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, 'level');
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
       })()`);
       await sleep(200);
-      await ev(`(() => { const tr = document.querySelector('tbody tr'); const num = tr.querySelector('input[type=number]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(num, '90'); num.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      await ev(`(() => { const num = ${row}.querySelector('.gear-target-box input[type=number]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(num, '90'); num.dispatchEvent(new Event('input', { bubbles: true })); })()`);
       await sleep(200);
-      await ev(`[...document.querySelector('tbody tr').querySelectorAll('button')].find(b => b.innerText.trim() === 'Save').click()`);
-      await waitFor(`document.querySelector('tbody tr').innerText.includes('Saved.')`, 'the target to save', 10000);
-      check(true, `${label}: saving a target works from the moved Actions column`);
-      await sleep(600);
-      await ev(`[...document.querySelector('tbody tr').querySelectorAll('button')].find(b => b.innerText.trim() === 'Clear').click()`);
-      await waitFor(`document.querySelector('tbody tr').innerText.includes('Cleared.')`, 'the target to clear', 10000);
+      await ev(`[...${row}.querySelectorAll('.gear-target-box button')].find(b => b.innerText.trim() === 'Save').click()`);
+      await waitFor(`!${row}.querySelector('.gear-target-box') && ${row}.innerText.includes('Level 90')`, 'the target to save', 10000);
+      check(true, `${label}: saving a target works from the moved Gear target column ("Level 90")`);
+      await ev(`${row}.querySelector('button.gear-target-edit').click()`);
+      await waitFor(`!!${row}.querySelector('.gear-target-box')`, 'the Gear target box again', 5000);
+      await ev(`[...${row}.querySelectorAll('.gear-target-box button')].find(b => b.innerText.trim() === 'Clear').click()`);
+      await waitFor(`!${row}.querySelector('.gear-target-box') && !${row}.innerText.includes('Level 90')`, 'the target to clear', 10000);
       check(true, `${label}: and clearing it works too`);
     }
 

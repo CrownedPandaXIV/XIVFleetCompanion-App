@@ -337,7 +337,7 @@ function ColumnPicker({ cols }) {
               <span>
                 <button disabled={i === 0} onClick={() => cols.moveBy(d.key, -1)} title="Move earlier">▲</button>
                 <button disabled={i === cols.visibleDefs.length - 1} onClick={() => cols.moveBy(d.key, 1)} title="Move later">▼</button>
-                <button disabled={cols.lockedKeys.includes(d.key)} onClick={() => cols.remove(d.key)} title={cols.lockedKeys.includes(d.key) ? 'This column always shows' : 'Remove this column'}>✕</button>
+                <button disabled={cols.lockedKeys.includes(d.key)} onClick={() => cols.remove(d.key)} title={cols.lockedKeys.includes(d.key) ? 'This column always shows' : 'Hide this column'}>✕</button>
               </span>
             </div>
           ))}
@@ -345,7 +345,7 @@ function ColumnPicker({ cols }) {
           {cols.available.length > 8 && (
             <input className="column-chooser-search" placeholder="Search columns" value={search} onChange={(e) => setSearch(e.target.value)} />
           )}
-          {cols.available.length === 0 && <div className="status">Every available column is already shown.</div>}
+          {cols.available.length === 0 && <div className="status">Every column is shown.</div>}
           {cols.available.length > 0 && matching.length === 0 && <div className="status">Nothing matches.</div>}
           <div className="column-chooser-add">
             {groups.map((g) => (
@@ -438,6 +438,27 @@ function ResizableHeader({ label, columnKey, widths, startResize, sortable, sort
 // -> desc -> back to unsorted (which also restores Group by Account to
 // whatever it was before sorting started, per explicit design). A
 // separate "Reset Sorting" button does the same reset directly.
+// A page's Filter box, as the plugin's: every word typed must appear (any case) in one of the row's values.
+function matchesFilter(query, ...values) {
+  const haystack = values.filter((v) => v !== null && v !== undefined).join('\n').toLowerCase();
+  return String(query || '').toLowerCase().split(/\s+/).filter(Boolean).every((word) => haystack.includes(word));
+}
+
+// What's typed in each page's Filter box, kept while the app is open (as the plugin keeps it between pages).
+const pageFilters = new Map();
+function usePageFilter(page) {
+  const [value, setValue] = useState(() => pageFilters.get(page) || '');
+  const set = (v) => { pageFilters.set(page, v); setValue(v); };
+  return [value, set];
+}
+
+function FilterBox({ value, onChange, page }) {
+  return (
+    <input type="search" className={`filter-box filter-${page}`} placeholder="Filter" aria-label="Filter" value={value}
+      onChange={(e) => onChange(e.target.value)} style={{ width: '180px', marginLeft: '16px' }} />
+  );
+}
+
 function useColumnSort() {
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc');
@@ -534,6 +555,32 @@ function sortByRoster(rows) {
   });
 }
 
+// Salvage brought back (get-salvage's broughtBack, characters/salvage-brought-back.js): what every voyage recorded
+// brought back, at the fixed salvage prices, with each month on hover. On the Salvage page and the Summary.
+function broughtBackSince(back) {
+  return new Date(back.since).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function BroughtBackLine({ back, full }) {
+  if (!back) return null;
+  return (
+    <div className="brought-back" title={back.hover}>
+      Brought back since {broughtBackSince(back)}: <span className="gil">{Math.round(back.gil).toLocaleString()} gil</span>
+      {full && `, ${back.pieces.toLocaleString()} ${back.pieces === 1 ? 'piece' : 'pieces'} from ${back.voyages.toLocaleString()} ${back.voyages === 1 ? 'voyage' : 'voyages'}.`}
+    </div>
+  );
+}
+// Per account, when there's more than one.
+function BroughtBackAccounts({ back }) {
+  if (!back || back.accounts.length < 2) return null;
+  return (
+    <div className="brought-back brought-back-accounts dim">
+      {back.accounts.map((a, i) => (
+        <React.Fragment key={a.label || ''}>{i > 0 && ' · '}{a.label || 'Ungrouped'}: {Math.round(a.gil).toLocaleString()} gil</React.Fragment>
+      ))}
+    </div>
+  );
+}
+
 function groupByAccount(rows) {
   const groups = {};
   for (const row of rows) {
@@ -618,7 +665,7 @@ function NoLabelNote({ characters = 0, setups = 0 }) {
     : `${characters} character${characters === 1 ? ' has' : 's have'} no account label`;
   return (
     <div className="supplies-note no-label-note">
-      <span className="note-warn">{what},</span> so the app can't tell which account {setups ? (setups === 1 ? 'it syncs' : 'they sync') : (characters === 1 ? 'it is on' : 'they are on')} or
+      <span className="note-warn">{what},</span> so Fleet Companion can't tell which account {setups ? (setups === 1 ? 'it syncs' : 'they sync') : (characters === 1 ? 'it is on' : 'they are on')} or
       spot two games syncing the same character. In each game's Fleet Companion plugin settings, fill in Account Label,
       for example with the account's name.
     </div>
@@ -730,16 +777,77 @@ function tableToRows(table) {
   return rows;
 }
 
-// A name for the export: the tab, and the nearest heading above the table.
+// How often every page reloads (Settings → Auto-Refresh, in minutes), for the "Updated … ago" line.
+const RefreshEveryContext = React.createContext(5);
+
+// When a page's data last arrived: the time each new value (a successful load) came in.
+function useLoadedAt(value) {
+  const [at, setAt] = useState(null);
+  useEffect(() => { if (value) setAt(Date.now()); }, [value]);
+  return at;
+}
+
+// "Updated 12s ago (every 5 minutes)." under a page's controls, as the plugin's.
+function UpdatedLine({ at }) {
+  const every = React.useContext(RefreshEveryContext);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  if (!at) return null;
+  return <div className="dim updated-line">Updated {formatAge(now - at)} (every {every === 1 ? 'minute' : `${every} minutes`}).</div>;
+}
+
+// The last change saved, as the plugin's edit line: "Saving..." while one is being saved, then "Saved: the Income
+// window." (or "Couldn't save the Income window: why") for 8 seconds, on whichever page shows <EditLine />.
+const editState = { saving: 0, note: null, listeners: new Set() };
+function editChanged() { editState.listeners.forEach((f) => f()); }
+// Saves through save() (which returns { success, error }) and notes the result under what.
+async function runEdit(what, save) {
+  editState.saving++;
+  editChanged();
+  let result;
+  try { result = await save(); } catch (err) { result = { success: false, error: err.message }; }
+  editState.saving--;
+  editState.note = { what, error: result && result.success === false ? (result.error || 'unknown error') : null, at: Date.now() };
+  editChanged();
+  return result;
+}
+function EditLine({ inline = false }) {
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    const f = () => redraw((n) => n + 1);
+    editState.listeners.add(f);
+    const t = setInterval(f, 1000);
+    return () => { editState.listeners.delete(f); clearInterval(t); };
+  }, []);
+  const Tag = inline ? 'span' : 'div';
+  const cls = `edit-line${inline ? ' inline' : ''}`;
+  if (editState.saving > 0) return <Tag className={`${cls} dim`}>Saving...</Tag>;
+  const n = editState.note;
+  if (!n || Date.now() - n.at > 8000) return null;
+  return n.error === null
+    ? <Tag className={`${cls} tone-good`}>Saved: {n.what}.</Tag>
+    : <Tag className={`${cls} tone-warn`}>Couldn't save {n.what}: {n.error}</Tag>;
+}
+
+// The Reset Sorting button's hover, as the plugin's.
+const RESET_SORT_HOVER = "Back to the table's own order (the Character Roster's for characters).";
+
+// A name for the export: the tab, and the nearest heading above the table (a table's data-export-title instead,
+// and headings marked data-export-skip passed over, as the plugin's).
 function tableTitle(table) {
-  const tab = document.querySelector('.sidebar-button.active');
+  if (table.dataset && table.dataset.exportTitle) {
+    const tab0 = document.querySelector('.sidebar-button.active .sidebar-label');
+    return [tab0 ? tab0.textContent.trim() : '', table.dataset.exportTitle].filter(Boolean).join(' - ');
+  }
+  const tab = document.querySelector('.sidebar-button.active .sidebar-label');
   let heading = null;
   for (let node = table; node && !heading && node !== document.body; node = node.parentElement) {
     for (let sibling = node.previousElementSibling; sibling && !heading; sibling = sibling.previousElementSibling) {
-      if (/^H[1-4]$/.test(sibling.tagName)) heading = sibling;
+      if (/^H[1-4]$/.test(sibling.tagName) && !sibling.hasAttribute('data-export-skip')) heading = sibling;
     }
   }
-  const parts = [tab ? tab.textContent.trim() : '', heading ? heading.childNodes[0].textContent.trim() : ''].filter(Boolean);
+  // Its text before any span, without a closing colon ("Loot per Voyage: 1,234 gil a day" -> "Loot per Voyage"), as the plugin's.
+  const parts = [tab ? tab.textContent.trim() : '', heading ? heading.childNodes[0].textContent.trim().replace(/:$/, '').trim() : ''].filter(Boolean);
   return [...new Set(parts)].join(' - ') || 'Table';
 }
 
