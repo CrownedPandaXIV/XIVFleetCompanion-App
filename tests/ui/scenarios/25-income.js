@@ -41,8 +41,8 @@ module.exports = async (t) => {
 
   const cal = await rowOf('Cal Kitteh 2');
   check(cal && cal[2].text === 'Not enough history', 'no salvage history: not enough to say: ' + texts(cal));
-  const groups = await ev(`[...document.querySelectorAll('.income .account-group > h1')].map(h => h.innerText.trim())`);
-  check(groups.length > 1 && groups[0] === 'acct0', 'grouped by account: ' + groups.join(', '));
+  const groups = await ev(`[...document.querySelectorAll('.income > .account-group > h2')].map(h => h.innerText.trim())`);
+  check(groups.length > 1 && /^acct0 · \d+ characters?$/.test(groups[0]), 'grouped by account, each heading with its count, as Subs and the plugin: ' + groups.join(', '));
   check(/1,500 gil each/.test(await ev(`document.querySelector('.supplies-note').innerText`)), 'the note names the repair kit cost');
 
   // Over 3 days instead, saved for every PC.
@@ -54,9 +54,16 @@ module.exports = async (t) => {
   const saved = await t.query(`SELECT setting_value FROM fleet_economics_settings WHERE setting_key = 'income_window_days'`);
   check(saved.length === 1 && Number(saved[0].setting_value) === 3, 'the window is saved: ' + JSON.stringify(saved));
 
+  // Sorting by a column shows one table, with Reset Sorting instead of Group by account (as Subs and the plugin).
+  await ev(`[...document.querySelectorAll('.income-table th')].find(th => th.textContent.includes('Real net / day')).querySelector('span').click()`);
+  await sleep(300);
+  check(await ev(`document.querySelectorAll('.income > .account-group > h2').length`) === 0 && await ev(`document.querySelectorAll('.income-table').length`) === 1
+        && await ev(`!![...document.querySelectorAll('.income button')].find(b => b.innerText === 'Reset Sorting')`), 'sorted: one table and Reset Sorting');
+  await ev(`[...document.querySelectorAll('.income button')].find(b => b.innerText === 'Reset Sorting').click()`);
+  await sleep(300);
   await ev(`[...document.querySelectorAll('.income label')].find(l => l.innerText.includes('Group by account')).querySelector('input').click()`);
   await sleep(300);
-  check(await ev(`document.querySelectorAll('.income .account-group > h1').length`) === 0 && await ev(`document.querySelectorAll('.income-table').length`) === 1, 'ungrouped: one table');
+  check(await ev(`document.querySelectorAll('.income > .account-group > h2').length`) === 0 && await ev(`document.querySelectorAll('.income-table').length`) === 1, 'ungrouped: one table');
 };
 
 module.exports.before = async (db) => {

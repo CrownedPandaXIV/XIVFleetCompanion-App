@@ -19,6 +19,10 @@ function supplyDaysClass(days) {
   return 'tone-good';
 }
 
+// Red under 3 days, amber under 7, else as usual (as the plugin's "Runs out first" and "Tanks last").
+const supplyDaysAlert = (days) => (typeof days !== 'number' || days === Infinity ? '' : days < 3 ? 'supply-danger' : days < 7 ? 'supply-warn' : '');
+const PER_DAY_UNKNOWN = 'Not enough history yet (needs a day).';
+
 const supplyPerDayText = (perDay) => (perDay === null || perDay === undefined ? '—' : perDay < 100 ? perDay.toFixed(1) : Math.round(perDay).toLocaleString());
 const supplyRunsOut = (at) => (at ? `Runs out about ${new Date(at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '');
 
@@ -31,7 +35,11 @@ function supplyColumnDefs(metric, label) {
   const what = metric === 'ceruleum' ? 'ceruleum' : 'repair-kit';
   return [
     { key: `${metric}_have`, label, td: (r) => <td className={`num ${toneClass(r[metric].tone) || 'dim'}`} title={supplyLowTitle(r[metric], what)}>{r[metric].have.toLocaleString()}</td>, sort: (r) => r[metric].have },
-    { key: `${metric}_per_day`, label: `${label} / day`, cell: (r) => supplyPerDayText(r[metric].perDay), sort: (r) => r[metric].perDay },
+    {
+      key: `${metric}_per_day`, label: `${label} / day`,
+      td: (r) => <td className={r[metric].perDay === null || r[metric].perDay === undefined ? 'dim' : undefined} title={r[metric].perDay === null || r[metric].perDay === undefined ? PER_DAY_UNKNOWN : undefined}>{supplyPerDayText(r[metric].perDay)}</td>,
+      sort: (r) => r[metric].perDay,
+    },
     {
       key: `${metric}_days`, label: `${label}: days left`,
       td: (r) => <td className={supplyDaysClass(r[metric].days)} title={supplyRunsOut(r[metric].runsOutAt)}>{supplyDaysText(r[metric].days)}</td>,
@@ -43,7 +51,10 @@ function supplyColumnDefs(metric, label) {
 
 // The Supplies table's own columns (rows are characters with subs).
 const SUPPLY_COLUMN_DEFS = [
-  { key: 'character', label: 'Character', locked: true, cell: (r) => <CharacterName name={r.name} world={r.world} />, sort: (r) => r.name },
+  {
+    key: 'character', label: 'Character', locked: true, sort: (r) => r.name,
+    td: (r) => <td title={`Account: ${r.account_label || 'none'}${r.last_synced_at ? `\nLast synced ${new Date(r.last_synced_at).toLocaleString()}` : ''}`}><CharacterName name={r.name} world={r.world} /></td>,
+  },
   ...supplyColumnDefs('ceruleum', 'Ceruleum'),
   ...supplyColumnDefs('repair_kits', 'Repair kits'),
 ];
@@ -64,7 +75,7 @@ const FC_CREDIT_ACCOUNT_COLUMN_DEFS = [
   { key: 'held', label: 'Ceruleum held', cell: (a) => creditNumber(a.held), sort: (a) => a.held },
   { key: 'chest', label: 'In FC chests', cell: (a) => creditNumber(a.chest), sort: (a) => a.chest },
   { key: 'per_day', label: 'Use per day', cell: (a) => supplyPerDayText(a.perDay), sort: (a) => a.perDay },
-  { key: 'days', label: 'Tanks last', cell: (a) => creditDaysText(a.days), sort: (a) => creditDaysSort(a.days) },
+  { key: 'days', label: 'Tanks last', td: (a) => <td className={a.days === null || a.days === undefined ? 'dim' : supplyDaysAlert(a.days) || undefined}>{creditDaysText(a.days)}</td>, sort: (a) => creditDaysSort(a.days) },
 ];
 const FC_CREDIT_FC_COLUMN_DEFS = [
   { key: 'fc', label: 'Free Company', locked: true, cell: (fc) => <>{fc.fc_name ? <span className="fc-name">{fc.fc_name}</span> : '—'}<WorldAfter world={fc.fc_world} /></>, sort: (fc) => fc.fc_name },
@@ -73,7 +84,7 @@ const FC_CREDIT_FC_COLUMN_DEFS = [
   { key: 'tanks', label: 'Tanks they buy', cell: (fc) => creditNumber(fc.tanks), sort: (fc) => fc.tanks },
   { key: 'chest', label: 'In FC chest', cell: (fc) => creditNumber(fc.chest), sort: (fc) => fc.chest },
   { key: 'per_day', label: "Members' use per day", cell: (fc) => supplyPerDayText(fc.perDay), sort: (fc) => fc.perDay },
-  { key: 'days', label: 'Tanks last', cell: (fc) => creditDaysText(fc.days), sort: (fc) => creditDaysSort(fc.days) },
+  { key: 'days', label: 'Tanks last', td: (fc) => <td className={fc.days === null || fc.days === undefined ? 'dim' : supplyDaysAlert(fc.days) || undefined}>{creditDaysText(fc.days)}</td>, sort: (fc) => creditDaysSort(fc.days) },
 ];
 const FC_CREDIT_DUPLICATE_EXTRAS = ['x_account', 'x_chest_ceruleum'];
 
@@ -120,7 +131,7 @@ function FcCreditsSection({ credits, onSaveTankCost, refreshKey }) {
         </div>
         <div className="account-group supply-card">
           <div className="supply-card-label">Fleet: those tanks last</div>
-          <div className="supply-card-value">{creditDaysText(f.days)}</div>
+          <div className={`supply-card-value ${f.days === null || f.days === undefined ? 'dim' : supplyDaysAlert(f.days)}`}>{creditDaysText(f.days)}</div>
           <div className="supply-card-note">at {supplyPerDayText(f.perDay)} ceruleum a day, on top of the {n(f.held)} held and {n(f.chest)} in FC chests</div>
         </div>
       </div>
@@ -233,10 +244,13 @@ function SuppliesView({ refreshKey }) {
           {' '}gil
         </label>
         {kitError && <span className="error-inline">{kitError}</span>}
-        <label>
-          <input type="checkbox" checked={groupByAccountEnabled} onChange={(e) => setGroupByAccountEnabled(e.target.checked)} />
-          {' '}Group by account
-        </label>
+        {!supplySort.sortColumn && (
+          <label>
+            <input type="checkbox" checked={groupByAccountEnabled} onChange={(e) => setGroupByAccountEnabled(e.target.checked)} />
+            {' '}Group by account
+          </label>
+        )}
+        {supplySort.sortColumn && <button onClick={() => supplySort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
         <ColumnPicker cols={supplyCols} />
         {saveError && <span className="error-inline">{saveError}</span>}
       </div>
@@ -258,7 +272,7 @@ function SuppliesView({ refreshKey }) {
         </div>
         <div className="account-group supply-card">
           <div className="supply-card-label">Runs out first</div>
-          <div className="supply-card-value">
+          <div className={`supply-card-value ${soonest ? supplyDaysAlert(soonest.days) : ''}`}>
             {soonest ? `${soonest.r.name}: ${soonest.what} in ${supplyDaysText(soonest.days).toLowerCase()}` : 'Nothing is running out'}
           </div>
         </div>
@@ -271,13 +285,14 @@ function SuppliesView({ refreshKey }) {
       </div>
 
       {rows.length === 0 && <div className="status">No characters with subs built yet.</div>}
-      {rows.length > 0 && groupByAccountEnabled && groupByAccount(rows).map((group) => (
+      {/* One table per account under its heading, as Subs and the plugin's account bands; one table while sorted. */}
+      {rows.length > 0 && !supplySort.sortColumn && groupByAccountEnabled && groupByAccount(rows).map((group) => (
         <div key={group.label} className="account-group">
-          <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
+          <h2>{group.label} <span className="count">· {group.rows.length} character{group.rows.length === 1 ? '' : 's'}</span></h2>
           {suppliesTable(group.rows)}
         </div>
       ))}
-      {rows.length > 0 && !groupByAccountEnabled && suppliesTable(rows)}
+      {rows.length > 0 && (supplySort.sortColumn || !groupByAccountEnabled) && suppliesTable(rows)}
 
       {data.credits && <FcCreditsSection credits={data.credits} refreshKey={refreshKey} onSaveTankCost={(cost) => save(data.windowDays, data.targetDays, cost)} />}
     </div>

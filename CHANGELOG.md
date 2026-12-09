@@ -57,6 +57,12 @@ All notable changes to the app are recorded here. Versions follow
   games last synced ("Synced 5m ago", ", partly" in amber when a game here couldn't see everything, or "Not synced
   yet"), with the time, what it couldn't see and any characters synced elsewhere on hover. Folded: the sync icon.
 - **Columns list, as the plugin's:** "Every column is shown." and the cross's hover "Hide this column".
+- **Supplies, as the plugin's:** grouped by account in the same way as Subs (each account's heading with how many
+  characters; sorting by a column shows one table, with Reset Sorting); "Runs out first", the FC credits' "Tanks last"
+  and "Fleet: those tanks last" coloured by days (amber under 7, red under 3); hover a character for its account and
+  last sync, and a use per day of "—" for why (not enough history yet).
+- **Income grouped by account as Subs and Supplies:** each account's heading with how many characters (was a large
+  heading with the name only); sorting by a column shows one table, with Reset Sorting.
 - **Times ago, as the plugin writes them:** "12s ago", "5m ago", "3h ago", then "3 days ago" (were "just now",
   "5 min ago", "3 h ago"), in the header's Plugin data note, the sidebar and the PCs page.
 - **Income, Loot per Voyage:** a **By Route** heading over the routes table, with "Each route's voyages, best gil a voyage

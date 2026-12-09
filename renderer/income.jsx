@@ -324,10 +324,13 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
       {topControls}
       {tabButtons}
       <div className="controls">
-        <label>
-          <input type="checkbox" checked={groupByAccountEnabled} onChange={(e) => setGroupByAccountEnabled(e.target.checked)} />
-          {' '}Group by account
-        </label>
+        {!incomeSort.sortColumn && (
+          <label>
+            <input type="checkbox" checked={groupByAccountEnabled} onChange={(e) => setGroupByAccountEnabled(e.target.checked)} />
+            {' '}Group by account
+          </label>
+        )}
+        {incomeSort.sortColumn && <button onClick={() => incomeSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
         <ColumnPicker cols={incomeCols} />
       </div>
 
@@ -364,13 +367,14 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
 
       {allRows.length === 0 && <div className="status">No characters with subs built yet.</div>}
       {allRows.length > 0 && rows.length === 0 && <div className="status">Nothing matches.</div>}
-      {rows.length > 0 && groupByAccountEnabled && groupByAccount(rows).map((group) => (
+      {/* One table per account under its heading, as Subs, Supplies and the plugin's account bands; one table while sorted. */}
+      {rows.length > 0 && !incomeSort.sortColumn && groupByAccountEnabled && groupByAccount(rows).map((group) => (
         <div key={group.label} className="account-group">
-          <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
+          <h2>{group.label} <span className="count">· {group.rows.length} character{group.rows.length === 1 ? '' : 's'}</span></h2>
           {incomeTable(group.rows)}
         </div>
       ))}
-      {rows.length > 0 && !groupByAccountEnabled && incomeTable(rows)}
+      {rows.length > 0 && (incomeSort.sortColumn || !groupByAccountEnabled) && incomeTable(rows)}
     </div>
   );
 }
