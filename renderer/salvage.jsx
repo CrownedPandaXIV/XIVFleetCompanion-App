@@ -70,6 +70,8 @@ const SALVAGE_DUPLICATE_EXTRAS = ['x_world'];
 
 function SalvageView({ refreshKey }) {
   const [rows, setRows] = useState(null);
+  const [back, setBack] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
 
@@ -89,6 +91,7 @@ function SalvageView({ refreshKey }) {
     window.api.getSalvage().then((result) => {
       if (result.success) {
         setRows(sortRows(result.rows));
+        setBack(result.broughtBack || null);
         setError(null);
       } else {
         setError(result.error);
@@ -144,8 +147,10 @@ function SalvageView({ refreshKey }) {
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={salvageCols} /></span>
         <FilterBox page="salvage" value={salvageFilter} onChange={setSalvageFilter} />
       </div>
+      <UpdatedLine at={loadedAt} />
 
       <h2 data-export-skip style={{ padding: '8px 24px' }}>Fleet-Wide Salvage Total: <span className="gil">{fleetTotal.toLocaleString()} gil</span>{shown.length < rows.length ? <span className="dim"> (the characters shown)</span> : null}</h2>
+      <div style={{ padding: '0 24px 6px' }}><BroughtBackLine back={back} full /><BroughtBackAccounts back={back} /></div>
       <div className="salvage-counts" style={{ padding: '0 24px' }}>{shownStandard.toLocaleString()} standard, {shownExtravagant.toLocaleString()} extravagant</div>
       <div className="dim" style={{ padding: '0 24px 8px' }}>Salvage in bags, retainers and saddlebags, and in the FC chest (counted on one member), at the fixed salvage prices.</div>
 

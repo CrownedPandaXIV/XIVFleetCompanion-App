@@ -51,6 +51,7 @@ const FC_DUPLICATE_EXTRAS = [];
 
 function FCDirectoryView({ refreshKey }) {
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
 
@@ -119,10 +120,11 @@ function FCDirectoryView({ refreshKey }) {
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={fcCols} /></span>
         <FilterBox page="fcs" value={fcsFilter} onChange={setFcsFilter} />
       </div>
+      <UpdatedLine at={loadedAt} />
 
       <TrendCard title="FC points, all Free Companies (total)" metricKey="fc_points" collapsible storageKey="trendCard:fcPoints" refreshKey={refreshKey} />
 
-      {rows.length === 0 && <div className="status">No Free Companies found.</div>}
+      {rows.length === 0 && <div className="status">No Free Companies yet. They appear once FC Tracker has seen them on a PC running the plugin.</div>}
       {rows.length > 0 && shownRows.length === 0 && <div className="status">Nothing matches.</div>}
 
       {shownRows.length > 0 && fcSort.sortColumn && table(fcSorted)}

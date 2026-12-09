@@ -555,6 +555,32 @@ function sortByRoster(rows) {
   });
 }
 
+// Salvage brought back (get-salvage's broughtBack, characters/salvage-brought-back.js): what every voyage recorded
+// brought back, at the fixed salvage prices, with each month on hover. On the Salvage page and the Summary.
+function broughtBackSince(back) {
+  return new Date(back.since).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function BroughtBackLine({ back, full }) {
+  if (!back) return null;
+  return (
+    <div className="brought-back" title={back.hover}>
+      Brought back since {broughtBackSince(back)}: <span className="gil">{Math.round(back.gil).toLocaleString()} gil</span>
+      {full && `, ${back.pieces.toLocaleString()} ${back.pieces === 1 ? 'piece' : 'pieces'} from ${back.voyages.toLocaleString()} ${back.voyages === 1 ? 'voyage' : 'voyages'}.`}
+    </div>
+  );
+}
+// Per account, when there's more than one.
+function BroughtBackAccounts({ back }) {
+  if (!back || back.accounts.length < 2) return null;
+  return (
+    <div className="brought-back brought-back-accounts dim">
+      {back.accounts.map((a, i) => (
+        <React.Fragment key={a.label || ''}>{i > 0 && ' · '}{a.label || 'Ungrouped'}: {Math.round(a.gil).toLocaleString()} gil</React.Fragment>
+      ))}
+    </div>
+  );
+}
+
 function groupByAccount(rows) {
   const groups = {};
   for (const row of rows) {
@@ -751,6 +777,58 @@ function tableToRows(table) {
   return rows;
 }
 
+// How often every page reloads (Settings → Auto-Refresh, in minutes), for the "Updated … ago" line.
+const RefreshEveryContext = React.createContext(5);
+
+// When a page's data last arrived: the time each new value (a successful load) came in.
+function useLoadedAt(value) {
+  const [at, setAt] = useState(null);
+  useEffect(() => { if (value) setAt(Date.now()); }, [value]);
+  return at;
+}
+
+// "Updated 12s ago (every 5 minutes)." under a page's controls, as the plugin's.
+function UpdatedLine({ at }) {
+  const every = React.useContext(RefreshEveryContext);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  if (!at) return null;
+  return <div className="dim updated-line">Updated {formatAge(now - at)} (every {every === 1 ? 'minute' : `${every} minutes`}).</div>;
+}
+
+// The last change saved, as the plugin's edit line: "Saving..." while one is being saved, then "Saved: the Income
+// window." (or "Couldn't save the Income window: why") for 8 seconds, on whichever page shows <EditLine />.
+const editState = { saving: 0, note: null, listeners: new Set() };
+function editChanged() { editState.listeners.forEach((f) => f()); }
+// Saves through save() (which returns { success, error }) and notes the result under what.
+async function runEdit(what, save) {
+  editState.saving++;
+  editChanged();
+  let result;
+  try { result = await save(); } catch (err) { result = { success: false, error: err.message }; }
+  editState.saving--;
+  editState.note = { what, error: result && result.success === false ? (result.error || 'unknown error') : null, at: Date.now() };
+  editChanged();
+  return result;
+}
+function EditLine({ inline = false }) {
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    const f = () => redraw((n) => n + 1);
+    editState.listeners.add(f);
+    const t = setInterval(f, 1000);
+    return () => { editState.listeners.delete(f); clearInterval(t); };
+  }, []);
+  const Tag = inline ? 'span' : 'div';
+  const cls = `edit-line${inline ? ' inline' : ''}`;
+  if (editState.saving > 0) return <Tag className={`${cls} dim`}>Saving...</Tag>;
+  const n = editState.note;
+  if (!n || Date.now() - n.at > 8000) return null;
+  return n.error === null
+    ? <Tag className={`${cls} tone-good`}>Saved: {n.what}.</Tag>
+    : <Tag className={`${cls} tone-warn`}>Couldn't save {n.what}: {n.error}</Tag>;
+}
+
 // The Reset Sorting button's hover, as the plugin's.
 const RESET_SORT_HOVER = "Back to the table's own order (the Character Roster's for characters).";
 
@@ -768,7 +846,8 @@ function tableTitle(table) {
       if (/^H[1-4]$/.test(sibling.tagName) && !sibling.hasAttribute('data-export-skip')) heading = sibling;
     }
   }
-  const parts = [tab ? tab.textContent.trim() : '', heading ? heading.childNodes[0].textContent.trim() : ''].filter(Boolean);
+  // Its text before any span, without a closing colon ("Loot per Voyage: 1,234 gil a day" -> "Loot per Voyage"), as the plugin's.
+  const parts = [tab ? tab.textContent.trim() : '', heading ? heading.childNodes[0].textContent.trim().replace(/:$/, '').trim() : ''].filter(Boolean);
   return [...new Set(parts)].join(' - ') || 'Table';
 }
 

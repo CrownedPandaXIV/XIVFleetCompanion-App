@@ -287,6 +287,7 @@ function ForecastAccuracy({ refreshKey }) {
 
 function SubmarinesView({ refreshKey, onOpenPlanner }) {
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
   const subSort = useColumnSort();
@@ -321,18 +322,15 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
 
   // The tick shows at once. Once saved, the rows are read again, since Next build, Target route and Target gil/day
   // follow it (as the plugin does). If it isn't saved, the tick goes back and the reason shows.
-  const [toggleError, setToggleError] = useState(null);
   async function handleToggleCraft(cid, subName, enabled) {
     setRows((prev) =>
       prev.map((r) => (r.cid === cid && r.sub_name === subName ? { ...r, craft_enabled: enabled } : r))
     );
 
-    const result = await window.api.setCraftEnabled({ cid, subName, enabled });
+    const result = await runEdit(`Fight Club builds for ${subName}`, () => window.api.setCraftEnabled({ cid, subName, enabled }));
     if (result.success) {
-      setToggleError(null);
       load();
     } else {
-      setToggleError(`Fight Club builds for ${subName} not saved: ${result.error}`);
       setRows((prev) =>
         prev.map((r) => (r.cid === cid && r.sub_name === subName ? { ...r, craft_enabled: !enabled } : r))
       );
@@ -351,7 +349,6 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
   return (
     <div>
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
-      {toggleError && <div className="error">{toggleError}</div>}
       <div className="controls" style={{ display: 'flex', alignItems: 'center' }}>
         {!subSort.sortColumn && (
           <label>
@@ -376,6 +373,8 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
         </span>
         <span style={{ marginLeft: 'auto' }}><ForecastAccuracy refreshKey={refreshKey} /></span>
       </div>
+      <UpdatedLine at={loadedAt} />
+      <EditLine />
 
       {subRows.length === 0 && <div className="status">Nothing matches.</div>}
 

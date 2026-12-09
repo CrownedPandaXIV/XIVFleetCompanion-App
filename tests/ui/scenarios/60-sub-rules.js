@@ -27,7 +27,7 @@ module.exports = async (t) => {
   await press(saved, 'Save');
   // Saved, it moves among the saved rules (by rank), and says so above the table.
   await waitFor(`${rows}.findIndex((r) => r.querySelector('input[type=number]').value === '57') < ${saved}`, 'the first new rule saved', 15000);
-  check(await ev(`document.querySelector('.sub-rules .controls').innerText.includes('Rank 57 rule saved.')`), 'it says the rule was saved');
+  check(await ev(`document.querySelector('.sub-rules .edit-line').innerText`) === 'Saved: the rank 57 rule.', 'it says the rule was saved, as the plugin\'s edit line');
   const after = await ranks();
   check(after.includes('57') && after[after.length - 1] === '63', `the other new row keeps what was typed (${after.join(', ')})`);
 

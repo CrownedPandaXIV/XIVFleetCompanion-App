@@ -179,6 +179,7 @@ const RESULT_TYPES = {
   route: 'text',
   s0: 'text',
   s1: 'text',
+  salvage_pieces: 'text',
   sector: 'number',
   sector_id: 'number',
   sectors: 'array',

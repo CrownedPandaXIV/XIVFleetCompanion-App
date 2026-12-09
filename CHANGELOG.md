@@ -5,6 +5,13 @@ All notable changes to the app are recorded here. Versions follow
 
 ## 1.13.8 - 2026-12-07
 
+### Added
+- **Salvage brought back:** under the Salvage page's total, what the subs have brought back since the first voyage that
+  brought salvage ("Brought back since Oct 7, 2026: 12,345,000 gil, 650 pieces from 1,200 voyages."), at the fixed
+  salvage prices, from every voyage recorded. It doesn't drop when salvage is sold or moved to another character. Hover
+  it for each month; with more than one account, a line under it gives each account's figure (a Free Company counts on
+  the account its chest is counted on). The Summary shows the gil under Salvage Held, in a smaller font.
+
 ### Changed
 - **Summary laid out as the plugin's,** so the two match section for section:
   - **Needs Attention** at the top: subs back and waiting, subs ready for new parts, then low supplies, FC houses,
@@ -68,6 +75,23 @@ All notable changes to the app are recorded here. Versions follow
 - **Salvage, as the plugin's:** the total reads "Fleet-Wide Salvage Total:", with how many standard and extravagant
   pieces under it and a note on where salvage is counted; with none, "No salvage held." Each account's heading
   shows how many characters, as Subs and Supplies.
+- **"Updated 12s ago (every 5 minutes)." under each page's controls, as the plugin's:** when the page last loaded, and
+  how often every page reloads (Settings → Auto-Refresh). On Summary, Trends, Subs, Route Optimization, Parts, Supplies,
+  Salvage, Character Roster, Retainers, Free Companies, PCs, Inventory, Income and Gil & Market.
+- **Saved line, as the plugin's:** after a change, "Saving..." and then "Saved: the Income window." (or "Couldn't save the
+  Income window: why") shows for 8 seconds, on Subs (Fight Club builds), Character Roster (order, removing a character),
+  Retainers (gear targets), PCs (removing a PC), Gil & Market (unsold days), Income (window), Supplies (days, repair kit and
+  tank prices), the Shopping List (parts made) and Sub Rules. It replaces the separate notes and errors those had.
+- **Income, Loot per Voyage and Retainer Ventures, as the plugin's:** the day's total is in the heading ("Loot per Voyage:
+  17,357 gil a day"); under the note, the voyages, gil and pieces of salvage (or the rewards and gil) on a line of their
+  own; the market prices end "from Universalis"; and the note says how market prices are taken.
+- **Inventory wording, as the plugin's:** "Choose one or more characters to see what they and their retainers hold." (and
+  the same for Free Companies); "Nothing held." or "Nothing matches." (was "No items found."); the Where Is It? hint says
+  where it looks (the separate line above the search box is gone); "Nothing the fleet holds matches."; and "The first 50 items that match; type more of the name to narrow
+  it down."
+- **Retainers: Status sorts, as the plugin's:** by when the venture is done, those without one last.
+- **Free Companies, with none yet:** "No Free Companies yet. They appear once FC Tracker has seen them on a PC running the
+  plugin.", as the plugin's (was "No Free Companies found.").
 - **Reset Sorting has the plugin's hover:** "Back to the table's own order (the Character Roster's for characters)."
 - **Export file names:** Salvage's table is named "Salvage" (was after the total line), and Sub Rules' "Parts - Sub Rules" (was
   after the parts count), as the plugin's.
@@ -80,6 +104,8 @@ All notable changes to the app are recorded here. Versions follow
 - **Database views:** what each retainer wears now says which pieces are high quality and the order they're worn in,
   for the plugin's Avg ilvl hover (older plugins read the view as before).
 
+- **Voyage Planner:** while the market prices load, "Getting market prices from Universalis..." shows beside the price
+  switch, as the plugin's.
 ## 1.13.7 - 2026-12-07
 
 ### Fixed

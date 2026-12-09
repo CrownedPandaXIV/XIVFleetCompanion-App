@@ -174,7 +174,7 @@ const RETAINER_COLUMN_DEFS = [
   { key: 'avgIlvl', label: 'Avg ilvl', sort: (r) => (typeof r.avg_ilvl === 'number' ? r.avg_ilvl : null),
     td: (r) => <AvgIlvlCell avgIlvl={r.avg_ilvl} gearSlots={r.gear_slots} jobAbbreviation={r.job_abbreviation} targetMode={r.target_mode} targetValue={r.target_value} onlyCrafted={r.only_crafted} /> },
   { key: 'ventureType', label: 'Venture type', cell: (r) => r.venture_type || '—', sort: (r) => r.venture_type },
-  { key: 'status', label: 'Status', sortable: false, cell: (r) => <RetainerStatusCell hasVenture={r.has_venture} ventureEndsAt={r.venture_ends_at} hasJob={!!r.job_abbreviation} /> },
+  { key: 'status', label: 'Status', sort: (r) => (r.has_venture && Number(r.venture_ends_at) > 0 ? Number(r.venture_ends_at) : null), cell: (r) => <RetainerStatusCell hasVenture={r.has_venture} ventureEndsAt={r.venture_ends_at} hasJob={!!r.job_abbreviation} /> },
   // The target ("ilvl 90, crafted only"), and Edit: a small box with the mode, value and crafted-only, Save and Clear,
   // as the plugin's Gear target column (MainWindow.Edits.cs TargetCell).
   { key: 'target', label: 'Gear target', sort: (r) => (r.target_mode ? `${r.target_mode} ${String(r.target_value ?? 0).padStart(4, '0')}` : null),
@@ -209,25 +209,21 @@ function useClosingPopover() {
 function GearTargetCell({ retainer: r, ctx }) {
   const { open, setOpen, box } = useClosingPopover();
   const [draft, setDraft] = useState({ mode: '', value: '', crafted: false });
-  const [status, setStatus] = useState('');
   const start = () => {
     setDraft({ mode: r.target_mode || '', value: r.target_value ?? '', crafted: !!r.only_crafted });
-    setStatus('');
     setOpen(true);
   };
   async function save() {
-    setStatus('Saving...');
-    const result = await ctx.onSaveTarget(r.retainer_id, {
+    const result = await ctx.onSaveTarget(r.retainer_id, r.retainer_name, {
       targetMode: draft.mode || null,
       targetValue: draft.value === '' || (!draft.mode && Number(draft.value) === 0) ? null : Number(draft.value),
       onlyCrafted: draft.crafted,
     });
-    if (result.success) setOpen(false); else setStatus(`Failed: ${result.error}`);
+    if (result.success) setOpen(false);
   }
   async function clear() {
-    setStatus('Clearing...');
-    const result = await ctx.onClearTarget(r.retainer_id);
-    if (result.success) setOpen(false); else setStatus(`Failed: ${result.error}`);
+    const result = await ctx.onClearTarget(r.retainer_id, r.retainer_name);
+    if (result.success) setOpen(false);
   }
   return (
     <td style={{ whiteSpace: 'nowrap', position: 'relative' }}>
@@ -256,7 +252,6 @@ function GearTargetCell({ retainer: r, ctx }) {
               <button type="button" onClick={clear}>Clear</button>{' '}
               <button type="button" onClick={() => setOpen(false)}>Cancel</button>
             </div>
-            {status && <div className="dim" style={{ fontSize: '0.85em' }}>{status}</div>}
           </div>
         )}
       </span>
@@ -266,6 +261,7 @@ function GearTargetCell({ retainer: r, ctx }) {
 
 function RetainersView({ refreshKey }) {
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
 
@@ -299,14 +295,14 @@ function RetainersView({ refreshKey }) {
     fetchRetainerTargets();
   }, [refreshKey, fetchRetainerTargets]);
 
-  async function handleSaveTarget(retainerId, payload) {
-    const result = await window.api.saveRetainerTarget({ retainerId, ...payload });
+  async function handleSaveTarget(retainerId, name, payload) {
+    const result = await runEdit(`${name}'s gear target`, () => window.api.saveRetainerTarget({ retainerId, ...payload }));
     if (result.success) await fetchRetainerTargets();
     return result;
   }
 
-  async function handleClearTarget(retainerId) {
-    const result = await window.api.deleteRetainerTarget(retainerId);
+  async function handleClearTarget(retainerId, name) {
+    const result = await runEdit(`clearing ${name}'s gear target`, () => window.api.deleteRetainerTarget(retainerId));
     if (result.success) await fetchRetainerTargets();
     return result;
   }
@@ -359,6 +355,8 @@ function RetainersView({ refreshKey }) {
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={retainersCols} /></span>
         <FilterBox page="retainers" value={retainersFilter} onChange={setRetainersFilter} />
       </div>
+      <UpdatedLine at={loadedAt} />
+      <EditLine />
 
       <UnseenRetainers rows={rows} />
 

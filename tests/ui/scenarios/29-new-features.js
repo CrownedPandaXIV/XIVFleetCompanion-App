@@ -60,11 +60,18 @@ module.exports = async (t) => {
   const lootGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
   check(lootGroups.length > 0 && lootGroups.every((h) => / · \d+ subs?$/.test(h)), 'the subs grouped by account, as the plugin: ' + lootGroups.join(', '));
   await shot('loot');
+  const lootHeading = await ev(`document.querySelector('.income-loot > h2').innerText.trim()`);
+  check(/^Loot per Voyage: [\d,]+ gil a day$/.test(lootHeading), 'the day\'s loot in the heading, as the plugin: ' + lootHeading);
+  const lootCounts = await ev(`document.querySelector('.income-loot .income-counts').innerText.trim()`);
+  check(/^\d+ voyages?, [\d,]+ gil, [\d,]+ pieces of salvage\.$/.test(lootCounts), 'voyages, gil and pieces of salvage, as the plugin: ' + lootCounts);
+  check(await ev(`tableTitle(document.querySelector('.loot-routes'))`) === 'Income - By Route', 'the routes export is named after its heading');
   await incomeTab('Retainer Ventures');
   await waitFor(`!!document.querySelector('.venture-income')`, 'the venture income table', 20000);
   const ventureRow = await ev(`(() => { const tr = [...document.querySelectorAll('.venture-income tbody tr')].find(r => r.children[0].innerText.trim().replace(/ \\([^()]*\\)$/, '') === ${JSON.stringify(pick.name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
   check(ventureRow && ventureRow[1] === '2' && ventureRow[2] === '3', 'venture rewards per character: 2 retainers, 3 rewards: ' + JSON.stringify(ventureRow));
+  const ventureHeading = await ev(`document.querySelector('.income-loot > h2').innerText.trim()`);
+  check(/^Retainer Ventures: [\d,]+ gil a day$/.test(ventureHeading), 'the day\'s venture income in the heading, as the plugin: ' + ventureHeading);
   const ventureGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
   check(ventureGroups.length > 0 && ventureGroups.every((h) => / · \d+ characters?$/.test(h)), 'the ventures grouped by account, as the plugin: ' + ventureGroups.join(', '));
   await shot('ventures');

@@ -203,12 +203,14 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
       <MarketNote market={data.market} />
       {part === 'loot' && (<React.Fragment>
-      <h2 style={{ padding: '16px 24px 0' }}>Loot per Voyage</h2>
+      <h2 style={{ padding: '16px 24px 0' }}>Loot per Voyage: <span className="gil">{incomeGil(data.totals.perDay)} gil</span> a day</h2>
       <div className="supplies-note">
         What each voyage really brought back over the last {data.windowDays} days, from Submarine Tracker (items at what a vendor pays;
-        salvage at the Salvage page's prices). {data.totals.voyages.toLocaleString()} voyage{data.totals.voyages === 1 ? '' : 's'},
-        {' '}<span className="gil">{incomeGil(data.totals.gil)} gil</span>, <span className="gil">{incomeGil(data.totals.perDay)} gil</span> a day.
-        {live && <> At market prices: {['world', 'dc', 'region'].map((sc, i) => <React.Fragment key={sc}>{i > 0 ? ', ' : ''}<span className="gil">{incomeGil(data.market.loot[sc].perDay)}</span> a day ({MARKET_SCOPE_LABELS[sc]})</React.Fragment>)}.</>}
+        salvage at the Salvage page's prices). Market prices: the cheapest listing, skipping a lone listing far below the others and
+        checked against the last week's sales.
+        <div className="income-counts">{data.totals.voyages.toLocaleString()} voyage{data.totals.voyages === 1 ? '' : 's'},
+        {' '}<span className="gil">{incomeGil(data.totals.gil)} gil</span>, {(data.totals.salvage || 0).toLocaleString()} pieces of salvage.</div>
+        {live && <div>At market prices: {['world', 'dc', 'region'].map((sc, i) => <React.Fragment key={sc}>{i > 0 ? ', ' : ''}<span className="gil">{incomeGil(data.market.loot[sc].perDay)}</span> a day ({MARKET_SCOPE_LABELS[sc]})</React.Fragment>)}, from Universalis.</div>}
       </div>
       {subs.length === 0 && lootCols.rows.length > 0 && <div className="status">Nothing matches.</div>}
       {lootCols.rows.length === 0 && <div className="status">No voyages recorded in this time. Submarine Tracker records a voyage when its loot is collected on a PC running it.</div>}
@@ -230,11 +232,12 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
       </React.Fragment>)}
 
       {part === 'ventures' && (<React.Fragment>
-      <h2 style={{ padding: '16px 24px 0' }}>Retainer Ventures</h2>
+      <h2 style={{ padding: '16px 24px 0' }}>Retainer Ventures: <span className="gil">{incomeGil(v.perDay)} gil</span> a day</h2>
       <div className="supplies-note">
         Venture rewards AutoRetainer recorded over the last {data.windowDays} days, at what a vendor pays (items are often worth more on
-        the market board). {v.rewards.toLocaleString()} reward{v.rewards === 1 ? '' : 's'}, <span className="gil">{incomeGil(v.gil)} gil</span>, <span className="gil">{incomeGil(v.perDay)} gil</span> a day.
-        {live && <> At market prices: {['world', 'dc', 'region'].map((sc, i) => <React.Fragment key={sc}>{i > 0 ? ', ' : ''}<span className="gil">{incomeGil(data.market.ventures[sc].perDay)}</span> a day ({MARKET_SCOPE_LABELS[sc]})</React.Fragment>)}.</>}
+        the market board).
+        <div className="income-counts">{v.rewards.toLocaleString()} reward{v.rewards === 1 ? '' : 's'}, <span className="gil">{incomeGil(v.gil)} gil</span>.</div>
+        {live && <div>At market prices: {['world', 'dc', 'region'].map((sc, i) => <React.Fragment key={sc}>{i > 0 ? ', ' : ''}<span className="gil">{incomeGil(data.market.ventures[sc].perDay)}</span> ({MARKET_SCOPE_LABELS[sc]})</React.Fragment>)} a day, from Universalis.</div>}
       </div>
       {data.ventures.length === 0 && <div className="status">No venture rewards recorded in this time (AutoRetainer: "Record statistics").</div>}
       {data.ventures.length > 0 && venturesShown.length === 0 && <div className="status">Nothing matches.</div>}
@@ -253,6 +256,7 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
 let incomeTabShown = 'subs';
 function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const [data, setData] = useState(null);
+  const loadedAt = useLoadedAt(data);
   const incomeSort = useColumnSort();
   const incomeCols = useTableColumns({
     tableKey: 'income', ownDefs: INCOME_COLUMN_DEFS, subject: 'character', excludeExtras: INCOME_DUPLICATE_EXTRAS,
@@ -260,7 +264,6 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   });
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
-  const [saveError, setSaveError] = useState(null);
   // Loot per Voyage and Retainer Ventures use the same saved window: they load again when it changes.
   const [windowSaves, setWindowSaves] = useState(0);
   // The Filter box, as the plugin's: every table on the page (characters by character, world and account).
@@ -283,13 +286,10 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
   useEffect(load, [refreshKey]);
 
   async function saveWindow(windowDays) {
-    const result = await window.api.saveIncomeSettings({ windowDays });
+    const result = await runEdit('the Income window', () => window.api.saveIncomeSettings({ windowDays }));
     if (result.success) {
-      setSaveError(null);
       load();
       setWindowSaves((n) => n + 1);
-    } else {
-      setSaveError(result.error);
     }
   }
 
@@ -321,7 +321,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
     <div className="controls income-controls">
       {windowChoice}
       <FilterBox page="income" value={incomeFilter} onChange={setIncomeFilter} />
-      {saveError && <span className="error-inline">{saveError}</span>}
+      <EditLine inline />
     </div>
   );
   if (shownTab !== 'subs') {
@@ -329,6 +329,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
       <div className="income">
         {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
         {topControls}
+        <UpdatedLine at={loadedAt} />
         {tabButtons}
         {shownTab && <IncomeLootSection refreshKey={`${refreshKey}|${windowSaves}`} part={shownTab} filter={incomeFilter} />}
       </div>
@@ -345,6 +346,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
     <div className="income">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
       {topControls}
+      <UpdatedLine at={loadedAt} />
       {tabButtons}
       <div className="controls">
         {!incomeSort.sortColumn && (

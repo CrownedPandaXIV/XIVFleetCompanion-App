@@ -60,6 +60,7 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const accountCols = useTableColumns({ tableKey: 'marketAccounts', ownDefs: MARKET_ACCOUNT_COLUMN_DEFS, rows: null, idOf: () => null });
   const listingSort = useColumnSort();
   const [data, setData] = useState(null);
+  const loadedAt = useLoadedAt(data);
   const live = !!(data && data.market && data.market.live && !data.market.live.error);
   const listingDefs = React.useMemo(() => (live ? [...MARKET_LISTING_COLUMN_DEFS.slice(0, 5), ...MARKET_CHEAPEST_DEFS, ...MARKET_LISTING_COLUMN_DEFS.slice(5)] : MARKET_LISTING_COLUMN_DEFS), [live]);
   const listingCols = useTableColumns({ tableKey: 'marketListings', ownDefs: listingDefs, rows: null, idOf: () => null });
@@ -67,7 +68,6 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
   const undercutCols = useTableColumns({ tableKey: 'marketUndercut', ownDefs: MARKET_UNDERCUT_COLUMN_DEFS, rows: null, idOf: () => null });
   const [error, setError] = useState(null);
   const [daysInput, setDaysInput] = useState('');
-  const [saveError, setSaveError] = useState(null);
   // A refresh doesn't replace what is being typed in the box.
   const typing = useRef(false);
   // The Filter box, as the plugin's: the undercut and unsold listings by item, retainer, character, world and account.
@@ -91,10 +91,9 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
   async function saveDays() {
     const minDays = Number(daysInput);
     if (minDays === data.minDays) return;
-    const result = await window.api.saveMarketSettings({ minDays });
-    if (result.success) { setSaveError(null); load(); } else {
-      // Not saved: the box goes back to what is saved, and the reason shows beside it.
-      setSaveError(result.error);
+    const result = await runEdit('the unsold days', () => window.api.saveMarketSettings({ minDays }));
+    if (result.success) { load(); } else {
+      // Not saved: the box goes back to what is saved, and the reason shows beside it (the edit line).
       setDaysInput(String(data.minDays));
     }
   }
@@ -108,6 +107,7 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
     <div className="market">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
       <div className="controls"><FilterBox page="market" value={marketFilter} onChange={setMarketFilter} /></div>
+      <UpdatedLine at={loadedAt} />
       <div className="supplies-summary">
         <div className="account-group supply-card">
           <div className="supply-card-label">Fleet gil</div>
@@ -168,7 +168,7 @@ function MarketView({ refreshKey, uses = { subs: true, retainers: true } }) {
               {' '}days
             </label>
             <ColumnPicker cols={listingCols} />
-            {saveError && <span className="error-inline">{saveError}</span>}
+            <EditLine inline />
           </div>
           <div className="supplies-note">
             Since the plugin first saw each listing (a repriced listing keeps its time). Prices are what you listed them at

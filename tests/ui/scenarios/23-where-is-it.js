@@ -40,7 +40,7 @@ module.exports = async (t) => {
   const statusText = () => ev(`[...document.querySelectorAll('.where-is-it > .status')].map(s => s.innerText).join(' ')`);
 
   await type('t');
-  check(/at least 2 letters/.test(await statusText()), 'one letter asks for more');
+  check(/at least two letters of an item.s name/.test(await statusText()), 'one letter asks for more');
 
   await type('test ore');
   let found = await results();
@@ -81,7 +81,7 @@ module.exports = async (t) => {
   found = await results();
   check(found.length === 1 && /^Test Log\s+4 in 3 places$/.test(found[0].title), 'the words in any order find Test Log: ' + found.map((f) => f.title).join(' / '));
   await type('test ore ingot');
-  check(/Nothing held matches/.test(await statusText()), 'a name needs every word');
+  check(/Nothing the fleet holds matches/.test(await statusText()), 'a name needs every word');
 
   // Hide equipped gear: worn gear (on Dara and on Bex's retainer) is left out, and the total with it.
   await type('log test');
@@ -106,7 +106,7 @@ module.exports = async (t) => {
   await sleep(300);
 
   await type('100%');
-  check(/Nothing held matches/.test(await statusText()), '% is taken literally: ' + await statusText());
+  check(/Nothing the fleet holds matches/.test(await statusText()), '% is taken literally: ' + await statusText());
 
   await nav('Summary');
   await sleep(300);

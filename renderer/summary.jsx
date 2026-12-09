@@ -107,7 +107,7 @@ function WarningsLine({ thresholds, uses, onOpenSettings }) {
 
 // The subs right now (back, out with the next one counting down, in port), how many aren't on their best route and
 // the gil a day switching them would add, the parts to craft and the salvage held. Back and out follow the clock.
-function SubsBox({ subs, now, error, partsToCraft, salvageHeld, onNavigate }) {
+function SubsBox({ subs, now, error, partsToCraft, salvageHeld, salvageBack, onNavigate }) {
   const links = [['View Subs', 'subs'], ['View Route Optimization', 'routeOpt'], ['View Parts', 'parts']];
   if (!subs) {
     return (
@@ -135,6 +135,7 @@ function SubsBox({ subs, now, error, partsToCraft, salvageHeld, onNavigate }) {
         ? <div className="subs-now-parts tone-warn">{plural(partsToCraft, 'part', 'parts')} to craft</div>
         : <div className="subs-now-parts dim">No parts to craft</div>)}
       {salvageHeld !== null && <div className="subs-now-salvage">Salvage Held: <span className="gil">{summaryGil(salvageHeld)} gil</span></div>}
+      {salvageHeld !== null && <BroughtBackLine back={salvageBack} />}
     </SummaryBox>
   );
 }
@@ -207,11 +208,13 @@ function SuppliesBox({ warnings, soonest, thresholds, uses, onOpenSettings, onNa
 // tables of FC houses, low supplies and idle retainers (each only when something is in it), then the trends.
 function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses = { subs: true, retainers: true } }) {
   const [warnings, setWarnings] = useState(null);
+  const loadedAt = useLoadedAt(warnings);
   const [notSynced, setNotSynced] = useState([]);
   const [sharedSync, setSharedSync] = useState([]);
   const [thresholds, setThresholds] = useState({ repairKitThreshold: 0, ceruleumThreshold: 0, houseWarnDays: 7 });
   const [houseWarnings, setHouseWarnings] = useState(null);
   const [salvageTotal, setSalvageTotal] = useState(null);
+  const [salvageBack, setSalvageBack] = useState(null);
   const [partsNeeded, setPartsNeeded] = useState(null);
   const [readySubs, setReadySubs] = useState(null);
   const [subs, setSubs] = useState(null);
@@ -271,7 +274,9 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
       setError('attention', result);
     });
     window.api.getSalvage().then((result) => {
-      if (live && result.success) setSalvageTotal(result.rows.reduce((sum, r) => sum + Number(r.calculated_gil), 0));
+      if (!live || !result.success) return;
+      setSalvageTotal(result.rows.reduce((sum, r) => sum + Number(r.calculated_gil), 0));
+      setSalvageBack(result.broughtBack || null);
     });
     window.api.getPartsNeeded().then((result) => {
       if (!live) return;
@@ -316,6 +321,7 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
   return (
     <div className="summary">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
+      <UpdatedLine at={loadedAt} />
       <SharedSyncWarning characters={sharedSync} />
 
       <h2 style={{ padding: '8px 24px 0' }}>Needs Attention</h2>
@@ -333,7 +339,7 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
       </div>
 
       <div className="summary-boxes" style={{ display: 'flex', gap: '16px', padding: '8px 24px 16px', flexWrap: 'wrap' }}>
-        {uses.subs && <SubsBox subs={subs} now={now} error={subsError} partsToCraft={partsToCraft} salvageHeld={salvageTotal} onNavigate={onNavigate} />}
+        {uses.subs && <SubsBox subs={subs} now={now} error={subsError} partsToCraft={partsToCraft} salvageHeld={salvageTotal} salvageBack={salvageBack} onNavigate={onNavigate} />}
         {uses.retainers && <RetainersBox data={retainers} ventures={ventures} market={market} onNavigate={onNavigate} />}
         {uses.subs && <SuppliesBox warnings={warnings} soonest={attention ? attention.soonestRunsOutDays : null} thresholds={thresholds} uses={uses} onOpenSettings={onOpenSettings} onNavigate={onNavigate} />}
       </div>

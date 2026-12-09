@@ -306,6 +306,10 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
   // to a character elsewhere and sold there). Not picked: the chosen sub's own (else the most common world's).
   const [priceScope, setPriceScope] = useState('dc');
   const [pricePicked, setPricePicked] = useState({ world: null, dc: null, region: null });
+  // The scope and place the shown plan was priced for, and the ones being asked for: while they differ, "Getting market
+  // prices from Universalis..." shows (as the plugin's).
+  const [pricesFor, setPricesFor] = useState(null);
+  const [pricesAsked, setPricesAsked] = useState(null);
 
   useEffect(() => {
     window.api.getSubCalculator().then((r) => {
@@ -320,7 +324,14 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
     if (!base || base.missingGameData) return;
     let current = true;
     const place = base.live ? pricePlaceOf(base, chosen, priceScope, pricePicked) : null;
-    window.api.planSubVoyage({ rank, parts, route, place, scope: priceScope }).then((r) => { if (current) setPlan(r.success ? r : { error: r.error }); });
+    const key = place ? `${priceScope}|${place}` : null;
+    setPricesAsked(key);
+    window.api.planSubVoyage({ rank, parts, route, place, scope: priceScope }).then((r) => {
+      if (!current) return;
+      setPlan(r.success ? r : { error: r.error });
+      setPricesFor(key);
+      setPricesAsked(null);
+    });
     return () => { current = false; };
   }, [base, rank, parts, route, chosen, pricePicked, priceScope]);
   // Choosing another sub starts from its own world, data center and region again.
@@ -504,6 +515,7 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
               )}
               {plan.pricing && plan.pricing.error && <span className="tone-warn">Universalis: {plan.pricing.error} Vendor prices are shown.</span>}
               {plan.pricing && plan.pricing.stale && <span className="tone-warn">Some prices are from {plan.pricing.stale.since ? new Date(plan.pricing.stale.since).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'earlier'}: {plan.pricing.stale.problem}</span>}
+              {pricesAsked && pricesAsked !== pricesFor && !(plan.pricing && (plan.pricing.error || plan.pricing.stale)) && <span className="dim planner-getting">Getting market prices from Universalis...</span>}
             </div>
           )}
           <div className="supplies-summary planner-summary">

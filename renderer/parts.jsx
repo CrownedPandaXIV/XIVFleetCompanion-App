@@ -253,7 +253,6 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
   const [draft, setDraft] = useState(null);
   const local = draft || rule;
   const setLocal = setDraft;
-  const [saveStatus, setSaveStatus] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const filterState = parseSubFilterToSlots(local.sub_filter);
 
@@ -269,18 +268,14 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
   }
 
   async function handleSave() {
-    setSaveStatus('Saving...');
     const result = await onSave(local, rule);
-    setSaveStatus(result.success ? 'Saved.' : `Failed: ${result.error}`);
     if (result.success) setDraft(null);
   }
 
   async function handleDelete() {
     setConfirmDelete(false);
     if (!rule.id) { onDelete(rule); return; } // never saved: just taken off the list
-    setSaveStatus('Deleting...');
-    const result = await onDelete(rule);
-    setSaveStatus(result.success ? '' : `Not deleted: ${result.error}`);
+    await onDelete(rule);
   }
 
   const slotCell = (slotKey) => (
@@ -350,7 +345,6 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
           </React.Fragment>
         )}
         {draft && rule.id && <div className="unsaved-note" style={{ marginLeft: 0 }}>Not saved yet</div>}
-        {saveStatus && <div style={{ fontSize: '0.8em', color: 'var(--dim)' }}>{saveStatus}</div>}
       </td>
     </tr>
   );
@@ -362,8 +356,6 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
   // Rows added but not saved yet, each with its own id (not its place in the list, which sorting changes).
   const [newRules, setNewRules] = useState([]);
   const nextNewId = useRef(0);
-  // A new rule moves to its place among the saved ones once saved, so "Saved." shows here rather than in its row.
-  const [panelStatus, setPanelStatus] = useState('');
   const [roster, setRoster] = useState([]);
   const [error, setError] = useState(null);
   const subRulesCols = useTableColumns({ tableKey: 'subRules', ownDefs: SUB_RULE_COLUMN_DEFS, rows: null, idOf: () => null });
@@ -403,12 +395,10 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
 
   async function handleSave(edited, row) {
     const { newId, ...rule } = edited;
-    const result = rule.id ? await window.api.updateSubBuildRule(rule) : await window.api.addSubBuildRule(rule);
+    const result = await runEdit(`the rank ${rule.rank} rule`,
+      () => (rule.id ? window.api.updateSubBuildRule(rule) : window.api.addSubBuildRule(rule)));
     if (result.success) {
-      if (row.newId) {
-        setNewRules((prev) => prev.filter((r) => r.newId !== row.newId));
-        setPanelStatus(`Rank ${rule.rank} rule saved.`);
-      }
+      if (row.newId) setNewRules((prev) => prev.filter((r) => r.newId !== row.newId));
       await fetchRules();
       onChanged();
     }
@@ -420,7 +410,7 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
       setNewRules((prev) => prev.filter((r) => r.newId !== row.newId));
       return { success: true };
     }
-    const result = await window.api.deleteSubBuildRule(row.id);
+    const result = await runEdit(`deleting the rank ${row.rank} rule`, () => window.api.deleteSubBuildRule(row.id));
     if (result.success) {
       await fetchRules();
       onChanged();
@@ -446,9 +436,9 @@ function SubRulesPanel({ refreshKey, onChanged = () => {} }) {
 
   return (
     <div className="sub-rules">
+      <EditLine />
       <div className="controls">
         <button onClick={handleAddRow}>Add Rule</button>
-        {panelStatus && <span className="save-status">{panelStatus}</span>}
         {error && <span className="error-inline">Could not update the rules: {error}</span>}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={subRulesCols} /></span>
         {subRulesSort.sortColumn && (
@@ -485,6 +475,7 @@ function PartsView({ refreshKey }) {
   // Bumped after a Sub Rule is saved or deleted, so the parts it decides are read again (as the plugin does).
   const [rulesChanged, setRulesChanged] = useState(0);
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [subView, setSubView] = useState('summary'); // summary | detail | shopping | rules
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
@@ -537,6 +528,7 @@ function PartsView({ refreshKey }) {
   return (
     <div>
         {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
+        <UpdatedLine at={loadedAt} />
         <h2 className="routes-heading">
           {rows.length === 0 ? 'Every sub has the build it should have.'
             : `${rows.length} part${rows.length === 1 ? '' : 's'} needed, ${toCraft} to craft${comingUp > 0 ? ` (${comingUp} for builds coming up)` : ''}`}

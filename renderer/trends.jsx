@@ -402,6 +402,7 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
   const [rangeKey, setRangeKey] = useState(typeof saved.rangeKey === 'string' ? saved.rangeKey : '30d');
   const [zoom, setZoom] = useState(null); // { from, to } in ms, replaces the preset range
   const [result, setResult] = useState(null);
+  const loadedAt = useLoadedAt(result);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [mode, setMode] = useState('chart'); // chart | table
@@ -557,6 +558,7 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
 
   return (
     <div className="trends-root">
+      <UpdatedLine at={loadedAt} />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 20px', alignItems: 'flex-end', marginBottom: '12px' }}>
         <label className="trend-field">
           <span>Value</span>

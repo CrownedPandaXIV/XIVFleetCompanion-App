@@ -62,6 +62,7 @@ const ROUTE_OPT_DUPLICATE_EXTRAS = ['x_world'];
 
 function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
   const [rows, setRows] = useState(null);
+  const loadedAt = useLoadedAt(rows);
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
   const routeOptSort = useColumnSort();
@@ -134,6 +135,7 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={routeOptCols} /></span>
         <FilterBox page="routes" value={routesFilter} onChange={setRoutesFilter} />
       </div>
+      <UpdatedLine at={loadedAt} />
 
       {/* As the plugin's: how many to switch (or why none), what switching them all would make, and what this lists. */}
       <h2 className="routes-heading">{suboptimal.length === 0 ? routesNothingText(rows)

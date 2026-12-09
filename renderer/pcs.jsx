@@ -104,9 +104,9 @@ function PcsView({ refreshKey }) {
   const pcSort = useColumnSort();
   const pcCols = useTableColumns({ tableKey: 'pcs', ownDefs: PC_COLUMN_DEFS, rows: null, idOf: () => null });
   const [data, setData] = useState(null);
+  const loadedAt = useLoadedAt(data);
   const [error, setError] = useState(null);
 
-  const [removeError, setRemoveError] = useState(null);
   const load = () => window.api.getPcs().then((result) => {
     if (result.success) { setData(result); setError(null); } else setError(result.error);
   });
@@ -115,9 +115,8 @@ function PcsView({ refreshKey }) {
 
   // A PC no longer used (or renamed) stays listed until removed here.
   const removePc = async (p) => {
-    const result = await window.api.removePc(p.pc_name, p.account_label);
-    if (!result.success) { setRemoveError(result.error); return false; }
-    setRemoveError(null);
+    const result = await runEdit(`removing ${p.pc_name}`, () => window.api.removePc(p.pc_name, p.account_label));
+    if (!result.success) return false;
     await load();
     return true;
   };
@@ -143,7 +142,8 @@ function PcsView({ refreshKey }) {
         Each PC running the plugin, per account label, as of its last sync. The plugin's "Check what I can see" (/xivfleet check)
         on a PC also shows its result here. A PC no longer used can be removed with the × beside its name.
       </div>
-      {removeError && <div className="error">Could not remove the PC: {removeError}</div>}
+      <UpdatedLine at={loadedAt} />
+      <EditLine />
       <SharedSyncWarning characters={data.sharedSync} />
       <NoLabelNote setups={data.pcs.filter((p) => !p.account_label).length} />
       <NotSyncedAnywhereNote characters={data.ownerSkips} />

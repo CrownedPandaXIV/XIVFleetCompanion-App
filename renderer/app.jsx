@@ -543,10 +543,10 @@ function PluginDataStatus({ refreshKey }) {
 
 function App() {
   const [rows, setRows] = useState(null);
+  const rosterLoadedAt = useLoadedAt(rows);
   const [ownerSkips, setOwnerSkips] = useState([]);
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
-  const [saveStatus, setSaveStatus] = useState('');
   // false, or which Settings tab to open on (true: the last one used).
   const [showSettings, setShowSettings] = useState(false);
   const [currentView, setCurrentView] = useState('summary');
@@ -612,6 +612,7 @@ function App() {
     };
   }, []);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshEvery, setRefreshEvery] = useState(5);
   // What the player runs (play-style.js): { uses: { subs, retainers }, hidden: [view keys] }.
   const [playStyle, setPlayStyle] = useState({ style: 'both', uses: { subs: true, retainers: true }, hidden: [] });
   useEffect(() => {
@@ -680,6 +681,7 @@ function App() {
     window.api.getAutoRefreshInterval().catch(() => ({})).then((result) => {
       if (stopped) return;
       const minutes = (result && result.minutes) || 5;
+      setRefreshEvery(minutes);
       intervalId = setInterval(() => {
         setRefreshKey((k) => k + 1);
       }, minutes * 60 * 1000);
@@ -693,8 +695,7 @@ function App() {
 
   // Removes a character (see RemoveCharacterCell) and reloads every view.
   async function handleRemoveCharacter(row) {
-    const result = await window.api.removeCharacter(String(row.cid));
-    setSaveStatus(result.success ? `Removed ${row.name}.` : `Failed to remove ${row.name}: ${result.error}`);
+    const result = await runEdit(`removing ${row.name}`, () => window.api.removeCharacter(String(row.cid)));
     if (result.success) setRefreshKey((k) => k + 1);
     return result.success;
   }
@@ -724,16 +725,13 @@ function App() {
     setRows(merged);
 
     const fullOrderCids = merged.map((r) => r.cid);
-    setSaveStatus('Saving...');
     orderSaves.current.started++;
     orderSaves.current.running++;
-    let result;
     try {
-      result = await window.api.updateSortOrder(fullOrderCids);
+      await runEdit('the Character Roster order', () => window.api.updateSortOrder(fullOrderCids));
     } finally {
       orderSaves.current.running--;
     }
-    setSaveStatus(result.success ? 'Saved.' : `Failed to save: ${result.error}`);
     fetchRoster(); // what is saved now, and anything a load dropped meanwhile
   }
 
@@ -746,6 +744,7 @@ function App() {
     <div className="app-shell">
       <SidebarNav currentView={currentView} onSelect={setCurrentView} hidden={hiddenViews} badges={sidebarBadges} sync={thisPcSync} />
 
+      <RefreshEveryContext.Provider value={refreshEvery}>
       <div className="main-pane" key={lookKey}>
         <div className="header-row">
           <div>
@@ -825,9 +824,10 @@ function App() {
                 )}
                 <span style={{ marginLeft: '16px' }}><ColumnPicker cols={rosterCols} /></span>
                 <FilterBox page="roster" value={rosterFilter} onChange={setRosterFilter} />
-                {saveStatus && <span style={{ marginLeft: '16px', color: 'var(--dim)' }}>{saveStatus}</span>}
               </div>
             )}
+            <UpdatedLine at={rosterLoadedAt} />
+            <EditLine />
 
             {!error && rows !== null && (
               <TrendCard title="Gil, whole fleet" metricKey="gil" collapsible storageKey="trendCard:rosterGil" refreshKey={refreshKey} />
@@ -917,6 +917,7 @@ function App() {
         {/* A page key that isn't in VIEWS (an old saved one) shows a pointer rather than a blank page. */}
         {!activeView && <div className="status">Choose a page on the left.</div>}
       </div>
+      </RefreshEveryContext.Provider>
       <TableExportMenu />
     </div>
   );

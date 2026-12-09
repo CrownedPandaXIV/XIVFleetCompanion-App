@@ -105,8 +105,11 @@ module.exports = async (t) => {
   // Loot moved to a character on another world can be sold there: pick it.
   await ev(`(() => { const s = document.querySelector('.planner-place'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, 'Behemoth');
     s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+  // Behemoth answers slowly (see setup): while it does, the Planner says it's asking, as the plugin's.
+  await waitFor(`/Getting market prices from Universalis\\.\\.\\./.test(document.querySelector('.planner-prices').innerText)`, 'the asking line while prices load', 5000);
   await waitFor(`/market prices \\(World: Behemoth\\)/.test(document.body.innerText)`, 'priced on Behemoth', 20000);
   check(asked.some((u) => u.startsWith('/api/v2/Behemoth/')), 'another world picked: priced on that world');
+  check(await ev(`!/Getting market prices/.test(document.querySelector('.planner-prices').innerText)`), 'the asking line goes once the prices are in');
   await ev(`[...document.querySelectorAll('.planner-scope button')].find((b) => b.innerText === 'Region').click()`);
   await waitFor(`/market prices \\(Region: NA\\)/.test(document.body.innerText)`, 'priced on the region', 20000);
   check((await options())[0] === "NA (Sub1's region)", 'the Region switch lists the regions, the sub\'s own first');
@@ -143,7 +146,8 @@ module.exports.setup = () => new Promise((resolve) => {
       ] : id === '5112' && scope === 'world' ? [40, 9100, 9200, 9300].map((p, k) => ({ pricePerUnit: p, quantity: 1, hq: false, retainerName: `Other${k}`, worldName: 'Maduin' }))
         : [] };
     }
-    return send({ itemIDs: m[2].split(',').map(Number), items });
+    const answer = () => send({ itemIDs: m[2].split(',').map(Number), items });
+    return decodeURIComponent(m[1]) === 'Behemoth' ? setTimeout(answer, 2500) : answer();
   });
   server.listen(PORT, '127.0.0.1', resolve);
 });

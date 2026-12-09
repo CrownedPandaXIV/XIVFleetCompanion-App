@@ -90,14 +90,12 @@ const FC_CREDIT_DUPLICATE_EXTRAS = ['x_account', 'x_chest_ceruleum'];
 
 function FcCreditsSection({ credits, onSaveTankCost, refreshKey }) {
   const [costInput, setCostInput] = useState(String(credits.tankCost));
-  const [costError, setCostError] = useState(null);
   const typing = useRef(false);
   async function saveCost() {
     typing.current = false;
     if (Number(costInput) === credits.tankCost) return;
     const result = await onSaveTankCost(Number(costInput));
-    if (result.success) setCostError(null);
-    else { setCostError(result.error); setCostInput(String(credits.tankCost)); }
+    if (!result.success) setCostInput(String(credits.tankCost));
   }
   const accountSort = useColumnSort();
   const accountCols = useTableColumns({ tableKey: 'fcCreditAccounts', ownDefs: FC_CREDIT_ACCOUNT_COLUMN_DEFS, rows: credits.accounts, idOf: () => null });
@@ -120,7 +118,6 @@ function FcCreditsSection({ credits, onSaveTankCost, refreshKey }) {
             onBlur={saveCost}
             onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} />
         </label>
-        {costError && <span className="error-inline">{costError}</span>}
         <span className="supplies-note-inline">From the OIC Quartermaster at your Grand Company; check the price in game.</span>
       </div>
       <div className="supplies-summary">
@@ -154,6 +151,7 @@ function FcCreditsSection({ credits, onSaveTankCost, refreshKey }) {
 
 function SuppliesView({ refreshKey }) {
   const [data, setData] = useState(null);
+  const loadedAt = useLoadedAt(data);
   const supplySort = useColumnSort();
   const supplyCols = useTableColumns({
     tableKey: 'supplies', ownDefs: SUPPLY_COLUMN_DEFS, subject: 'character', excludeExtras: SUPPLY_DUPLICATE_EXTRAS,
@@ -162,12 +160,10 @@ function SuppliesView({ refreshKey }) {
   const [error, setError] = useState(null);
   const [groupByAccountEnabled, setGroupByAccountEnabled] = useState(true);
   const [targetInput, setTargetInput] = useState('');
-  const [saveError, setSaveError] = useState(null);
   const typing = useRef(false);
   // The price of a Magitek repair material (repair kit): for the gil of what to buy here, Fight Club's gil a day after
   // repairs and the Voyage Planner's repair cost. Saved when the box is left.
   const [kitInput, setKitInput] = useState('');
-  const [kitError, setKitError] = useState(null);
   const typingKit = useRef(false);
 
   function load() {
@@ -186,12 +182,11 @@ function SuppliesView({ refreshKey }) {
   useEffect(load, [refreshKey]);
 
   async function save(windowDays, targetDays, tankCost) {
-    const result = await window.api.saveSupplySettings({ windowDays, targetDays, tankCost });
+    const result = await runEdit(tankCost === undefined ? 'the Supplies days' : "the tank's price",
+      () => window.api.saveSupplySettings({ windowDays, targetDays, tankCost }));
     if (result.success) {
-      setSaveError(null);
       load();
     } else if (tankCost === undefined) {
-      setSaveError(result.error);
       setTargetInput(String(data.targetDays));
     }
     return result;
@@ -201,8 +196,8 @@ function SuppliesView({ refreshKey }) {
     typingKit.current = false;
     const gil = Number(kitInput) || 0;
     if (gil === (Number(data.repairKitCost) || 0)) return;
-    const result = await window.api.saveRepairKitCost(gil);
-    if (result.success) { setKitError(null); load(); } else { setKitError(result.error); setKitInput(data.repairKitCost ? String(data.repairKitCost) : ''); }
+    const result = await runEdit('the repair kit price', () => window.api.saveRepairKitCost(gil));
+    if (result.success) { load(); } else { setKitInput(data.repairKitCost ? String(data.repairKitCost) : ''); }
   }
 
   if (error && data === null) return <div className="error">Failed to load: {error}</div>;
@@ -243,7 +238,6 @@ function SuppliesView({ refreshKey }) {
             onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} />
           {' '}gil
         </label>
-        {kitError && <span className="error-inline">{kitError}</span>}
         {!supplySort.sortColumn && (
           <label>
             <input type="checkbox" checked={groupByAccountEnabled} onChange={(e) => setGroupByAccountEnabled(e.target.checked)} />
@@ -252,8 +246,9 @@ function SuppliesView({ refreshKey }) {
         )}
         {supplySort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => supplySort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
         <ColumnPicker cols={supplyCols} />
-        {saveError && <span className="error-inline">{saveError}</span>}
+        <EditLine inline />
       </div>
+      <UpdatedLine at={loadedAt} />
 
       <div className="supplies-summary">
         <div className="account-group supply-card">
