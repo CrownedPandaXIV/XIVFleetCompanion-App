@@ -540,7 +540,7 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
               <div className="supply-card-label">Repairs</div>
               <div className="supply-card-value">{plan.kitsPerVoyage === null ? '—' : `${plannerN(plan.kitsPerVoyage * plan.voyagesPerDay, 1)} kits a day`}</div>
               <div className="supply-card-note">
-                {plan.repairGilPerDay ? `${plannerN(plan.repairGilPerDay)} gil a day at ${plannerN(plan.repairKitCost)} a kit; ` : 'Set the repair kit price on the Supplies page for the gil; '}
+                {plan.repairGilPerDay ? <><span className="gil">{plannerN(plan.repairGilPerDay)}</span> gil a day at <span className="gil">{plannerN(plan.repairKitCost)}</span> a kit; </> : 'Set the repair kit price on the Supplies page for the gil; '}
                 parts last {plan.wear.every(Boolean) ? `${Math.min(...plan.wear.map((w) => w.voyagesLasting ?? Infinity))} voyages` : '—'}
               </div>
             </div>

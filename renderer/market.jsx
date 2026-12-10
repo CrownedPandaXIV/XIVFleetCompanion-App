@@ -9,10 +9,10 @@ const marketAge = (days) => (days < 1 ? 'under a day' : `${Math.floor(days)} day
 const MARKET_ACCOUNT_COLUMN_DEFS = [
   { key: 'account', label: 'Account', locked: true, cell: (a) => a.label, sort: (a) => a.label },
   { key: 'characters', label: 'Characters', cell: (a) => a.characters, sort: (a) => a.characters },
-  { key: 'character_gil', label: 'Character gil', cell: (a) => marketGil(a.characterGil), sort: (a) => a.characterGil },
+  { key: 'character_gil', label: 'Character gil', cell: (a) => <GilText gil={a.characterGil} />, sort: (a) => a.characterGil },
   { key: 'retainers', label: 'Retainers', cell: (a) => a.retainers, sort: (a) => a.retainers },
-  { key: 'retainer_gil', label: 'Retainer gil', cell: (a) => marketGil(a.retainerGil), sort: (a) => a.retainerGil },
-  { key: 'total', label: 'Total', cell: (a) => marketGil(a.total), sort: (a) => a.total },
+  { key: 'retainer_gil', label: 'Retainer gil', cell: (a) => <GilText gil={a.retainerGil} />, sort: (a) => a.retainerGil },
+  { key: 'total', label: 'Total', cell: (a) => <GilText gil={a.total} />, sort: (a) => a.total },
 ];
 // What someone else sells the same item and quality for (market.js compareListings): amber, with a hover saying why,
 // where a lone low listing was skipped or recent sales were used.
@@ -25,7 +25,7 @@ const MARKET_CHEAPEST_DEFS = ['world', 'dc', 'region'].map((scope) => ({
     const cheaper = o && o.price < Number(l.unit_price);
     return (
       <td className={`market-cheapest market-${scope}${cheaper ? ' supply-warn' : ''}`} title={[o && o.world ? `On ${o.world}` : '', o && o.note ? o.note : ''].filter(Boolean).join('. ')}>
-        {o ? <span className={o.adjusted ? 'tone-warn' : ''}>{marketGil(o.price)}{o.world && scope !== 'world' ? ` (${o.world})` : ''}</span> : 'None'}
+        {o ? <span className={o.adjusted ? 'tone-warn' : cheaper ? '' : 'gil'}>{marketGil(o.price)}{o.world && scope !== 'world' ? ` (${o.world})` : ''}</span> : 'None'}
       </td>
     );
   },
@@ -35,13 +35,13 @@ const MARKET_CHEAPEST_DEFS = ['world', 'dc', 'region'].map((scope) => ({
 const MARKET_LISTING_COLUMN_DEFS = [
   { key: 'item', label: 'Item', locked: true, cell: (l) => `${l.item_name}${l.hq ? ' (HQ)' : ''}`, sort: (l) => l.item_name },
   { key: 'qty', label: 'Quantity', cell: (l) => l.quantity, sort: (l) => l.quantity },
-  { key: 'price', label: 'Price each', cell: (l) => marketGil(l.unit_price), sort: (l) => Number(l.unit_price) },
+  { key: 'price', label: 'Price each', cell: (l) => <GilText gil={l.unit_price} />, sort: (l) => Number(l.unit_price) },
   {
     key: 'vendor', label: 'Vendor price',
-    td: (l) => <td className="market-vendor" title="What a vendor pays for one (salvage at the Salvage page's prices)">{l.vendor_price ? marketGil(l.vendor_price) : '—'}</td>,
+    td: (l) => <td className="market-vendor" title="What a vendor pays for one (salvage at the Salvage page's prices)"><GilText gil={l.vendor_price || null} /></td>,
     sort: (l) => l.vendor_price,
   },
-  { key: 'total', label: 'Total', cell: (l) => marketGil(l.value), sort: (l) => l.value },
+  { key: 'total', label: 'Total', cell: (l) => <GilText gil={l.value} />, sort: (l) => l.value },
   { key: 'age', label: 'Up for', cell: (l) => marketAge(l.ageDays), sort: (l) => l.ageDays },
   { key: 'retainer', label: 'Retainer', cell: (l) => l.retainer_name || '—', sort: (l) => l.retainer_name },
   { key: 'character', label: 'Character', cell: (l) => l.owner_name || '—', sort: (l) => l.owner_name },
@@ -49,7 +49,7 @@ const MARKET_LISTING_COLUMN_DEFS = [
 ];
 const MARKET_UNDERCUT_COLUMN_DEFS = [
   ...MARKET_LISTING_COLUMN_DEFS.slice(0, 4), // item, qty, price each, vendor price
-  { key: 'cheaper_by', label: 'Cheaper by', cell: (l) => marketGil(l.undercutBy), sort: (l) => l.undercutBy },
+  { key: 'cheaper_by', label: 'Cheaper by', cell: (l) => <GilText gil={l.undercutBy} />, sort: (l) => l.undercutBy },
   ...MARKET_CHEAPEST_DEFS,
   ...MARKET_LISTING_COLUMN_DEFS.slice(5), // up for, retainer, character, account
 ];

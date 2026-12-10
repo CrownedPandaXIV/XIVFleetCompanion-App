@@ -3,6 +3,14 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.9 - 2026-12-10
+
+### Changed
+- **Gil in gold everywhere:** every gil amount that wasn't green, amber or red is now gold, as in the plugin: Market's
+  Account table, Price each, Total, Vendor price, Cheaper by and rival prices, Route Finder's Gil / day, a gain of 0
+  on Routes, the repair figures in the Planner's Repairs note, each account's figure under Salvage brought back, and
+  the gil columns you can add to tables.
+
 ## 1.13.8 - 2026-12-07
 
 ### Added
