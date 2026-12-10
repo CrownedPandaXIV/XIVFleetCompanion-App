@@ -161,7 +161,11 @@ function makeExtraDef(entry) {
     group: entry.group,
     type: entry.type,
     extra: true,
-    cell: (row) => formatExtraValue(row.__x ? row.__x[entry.key] : undefined, entry.type, !!row.__x),
+    cell: (row) => {
+      const v = row.__x ? row.__x[entry.key] : undefined;
+      if (entry.key.endsWith('gil') && v !== undefined && v !== null) return <GilText gil={Math.round(Number(v))} />;
+      return formatExtraValue(v, entry.type, !!row.__x);
+    },
     sort: (row) => {
       const v = row.__x ? row.__x[entry.key] : null;
       if (v === null || v === undefined) return null;
@@ -575,7 +579,7 @@ function BroughtBackAccounts({ back }) {
   return (
     <div className="brought-back brought-back-accounts dim">
       {back.accounts.map((a, i) => (
-        <React.Fragment key={a.label || ''}>{i > 0 && ' · '}{a.label || 'Ungrouped'}: {Math.round(a.gil).toLocaleString()} gil</React.Fragment>
+        <React.Fragment key={a.label || ''}>{i > 0 && ' · '}{a.label || 'Ungrouped'}: <span className="gil">{Math.round(a.gil).toLocaleString()} gil</span></React.Fragment>
       ))}
     </div>
   );

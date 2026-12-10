@@ -63,7 +63,7 @@ const RF_COLUMN_DEFS = [
   ), sort: (r) => r.route.length },
   { key: 'voyage', label: 'Voyage', td: (r, ctx) => <td className="num"><span className="rf-barcell">{plannerHours(r.hours)}<RfBar value={r.hours} max={ctx.max.hours} dim /></span></td>, sort: (r) => r.hours },
   { key: 'exp', label: 'Exp / hour', td: (r, ctx) => <td className="num"><span className="rf-barcell"><span className={ctx.rankBy === 'exp' ? 'rf-lead' : ''}>{plannerN(r.expPerHour)}</span><RfBar value={r.expPerHour} max={ctx.max.exp} /></span></td>, sort: (r) => r.expPerHour },
-  { key: 'gil', label: 'Gil / day', td: (r, ctx) => <td className="num"><span className="rf-barcell"><span className={ctx.rankBy === 'gil' ? 'rf-lead' : ''}>{plannerN(r.gilPerDay)}</span><RfBar value={r.gilPerDay} max={ctx.max.gil} /></span></td>, sort: (r) => r.gilPerDay },
+  { key: 'gil', label: 'Gil / day', td: (r, ctx) => <td className="num"><span className="rf-barcell"><span className={ctx.rankBy === 'gil' ? 'rf-lead gil' : 'gil'}>{plannerN(r.gilPerDay)}</span><RfBar value={r.gilPerDay} max={ctx.max.gil} /></span></td>, sort: (r) => r.gilPerDay },
   { key: 'item', label: 'Item / day', td: (r, ctx) => <td className="num">{r.itemPerDay === null ? <span className="dim">—</span>
     : <span className="rf-barcell"><span className="rf-lead">{r.itemPerDay.toFixed(2)}</span><RfBar value={r.itemPerDay} max={ctx.max.item} /></span>}</td>, sort: (r) => r.itemPerDay || 0 },
   { key: 'tiers', label: 'Loot tier per stop', td: (r) => <td><RfTiers stops={r.stops} /></td>, sort: (r) => r.stops.reduce((s, x) => s + (x.tier || 0), 0) },
