@@ -3,6 +3,14 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.10 - 2026-12-10
+
+### Changed
+- **Inventory in a set order, as the plugin's:** a character's items come in roster order, the character's own bags
+  before its retainers (in hire order), then by where they are and the item; a Free Company's by chest tab and item.
+  Items held in the same amount are listed by name in the totals.
+- **Settings, What do you run?:** the note now says the Sub Calculator pages are left out with retainers only too.
+
 ## 1.13.9 - 2026-12-10
 
 ### Changed

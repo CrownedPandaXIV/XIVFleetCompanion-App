@@ -187,7 +187,7 @@ function CharacterInventoryTab({ refreshKey }) {
       if (!totals.has(key)) totals.set(key, { item_name: r.item_name, quantity: 0 });
       totals.get(key).quantity += r.quantity;
     }
-    return Array.from(totals.values()).sort((a, b) => b.quantity - a.quantity);
+    return Array.from(totals.values()).sort((a, b) => b.quantity - a.quantity || String(a.item_name).localeCompare(String(b.item_name)));
   })();
 
   // The aggregate view is always Item + Quantity; the normal view uses the chosen columns.
@@ -391,7 +391,7 @@ function FcInventoryTab({ refreshKey }) {
       if (!totals.has(key)) totals.set(key, { item_name: r.item_name, quantity: 0 });
       totals.get(key).quantity += r.quantity;
     }
-    return Array.from(totals.values()).sort((a, b) => b.quantity - a.quantity);
+    return Array.from(totals.values()).sort((a, b) => b.quantity - a.quantity || String(a.item_name).localeCompare(String(b.item_name)));
   })();
 
   // The aggregate view is always Item + Quantity; the normal view uses the chosen columns.
