@@ -3,6 +3,11 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.11 - 2026-12-10
+
+### Changed
+- **Old live prices warning (Gil & Market, Income):** says the date as well as the time the prices are from, as the plugin.
+
 ## 1.13.10 - 2026-12-10
 
 ### Changed
