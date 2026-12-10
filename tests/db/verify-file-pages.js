@@ -150,8 +150,9 @@ function report(name, problems) {
   console.log(`FAIL ${n}. ${name}\n   ${problems.slice(0, 12).join('\n   ')}`);
 }
 
-// Calls whose rows come in no particular order (the window sorts them): compared as sorted lists.
-const UNORDERED = new Set(['get-character-inventory', 'get-fc-inventory', 'get-supplies', 'get-income']);
+// Calls whose rows come in no particular order (the window sorts them): compared as sorted lists. The Inventory
+// calls are in their set order (as the plugin's), so they are compared as they come.
+const UNORDERED = new Set(['get-supplies', 'get-income']);
 const sortRows = (r) => (r && Array.isArray(r.rows) ? { ...r, rows: [...r.rows].sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) } : r);
 
 // Both are asked at the same moment: the clock (Date.now) stands still while they answer, so what's worked out from

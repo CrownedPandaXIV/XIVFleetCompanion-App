@@ -25,6 +25,8 @@ const SALVAGE_PRICES = {
 const BASE_ID_SQL = (col) => `(CASE WHEN ${col} >= 1000000 AND ${col} < 2000000 THEN ${col} - 1000000 ELSE ${col} END)`;
 const isHq = (id) => Number(id) >= 1000000 && Number(id) < 2000000;
 const baseItemId = (id) => (isHq(id) ? Number(id) - 1000000 : Number(id));
+// Numbers first, smallest first; a missing one after them.
+const inOrder = (a, b) => (a === null || a === undefined ? (b === null || b === undefined ? 0 : 1) : b === null || b === undefined ? -1 : Number(a) - Number(b));
 const itemLabel = (name, id) => `${name || `Item ${baseItemId(id)}`}${isHq(id) ? ' (HQ)' : ''}`;
 
 ipcMain.handle('get-salvage', async () => {
@@ -148,13 +150,14 @@ ipcMain.handle('get-character-inventory', async (event, cids) => {
     const { latestCharacter } = await snapshotFragments(client);
 
     const result = await client.query(`
-      SELECT inv.owner_cid, inv.retainer_id, inv.sorted_container, inv.item_id, inv.quantity,
+      SELECT inv.owner_cid, inv.retainer_id, inv.sorted_container, inv.sorted_slot_index, inv.item_id, inv.quantity,
              c.name AS owner_name, c.world AS owner_world,
              til.display_name AS container_name,
-             rl.name AS retainer_name,
-             it.name AS item_name
+             rl.name AS retainer_name, rl.hire_order_index,
+             it.name AS item_name, so.sort_index
       FROM companion_inventory_snapshot inv
       LEFT JOIN ${latestCharacter} c ON c.cid = inv.owner_cid
+      LEFT JOIN character_sort_order so ON so.cid = inv.owner_cid
       LEFT JOIN companion_inventory_type_lookup til ON til.sorted_container = inv.sorted_container
       LEFT JOIN companion_retainer_lookup rl ON rl.retainer_id = inv.retainer_id
       LEFT JOIN ffxiv_item it ON it.id::text = ${BASE_ID_SQL('inv.item_id')}::text
@@ -177,9 +180,16 @@ ipcMain.handle('get-character-inventory', async (event, cids) => {
         equipped: isEquipped({ kind: isRetainer ? 'retainer' : 'character', container: row.sorted_container }),
         item_id: row.item_id,
         item_name: itemLabel(row.item_name, row.item_id),
-        quantity: row.quantity
+        quantity: row.quantity,
+        sort: [row.sort_index, row.owner_name || `Character ${row.owner_cid}`, isRetainer ? 1 : 0, row.hire_order_index, Number(row.sorted_container) || 0, Number(row.sorted_slot_index) || 0]
       };
     });
+    // As the plugin's: roster order, then the character, its own bags before its retainers (in hire order), then
+    // where it is and the item.
+    rows.sort((a, b) => inOrder(a.sort[0], b.sort[0]) || a.sort[1].localeCompare(b.sort[1]) || a.sort[2] - b.sort[2]
+      || inOrder(a.sort[3], b.sort[3]) || a.location.localeCompare(b.location) || a.item_name.localeCompare(b.item_name)
+      || a.sort[4] - b.sort[4] || a.sort[5] - b.sort[5]);
+    for (const r of rows) delete r.sort;
 
     return { success: true, rows };
   }, (err) => {
@@ -256,7 +266,7 @@ ipcMain.handle('get-fc-inventory', async (event, fcIds) => {
   return withClient(async (client) => {
 
     const result = await client.query(`
-      SELECT fc.fc_id, fc.sorted_container, fc.item_id, fc.quantity, it.name AS item_name,
+      SELECT fc.fc_id, fc.sorted_container, fc.sorted_slot_index, fc.item_id, fc.quantity, it.name AS item_name,
              (SELECT fc_name FROM companion_character_housing ch
               WHERE ch.fc_id = fc.fc_id ORDER BY ch.updated_at DESC LIMIT 1) AS fc_name
       FROM companion_fc_inventory_snapshot fc
@@ -271,8 +281,13 @@ ipcMain.handle('get-fc-inventory', async (event, fcIds) => {
       tab: `Tab ${row.sorted_container - 20000 + 1}`,
       item_id: row.item_id,
       item_name: itemLabel(row.item_name, row.item_id),
-      quantity: row.quantity
+      quantity: row.quantity,
+      container: row.sorted_container,
+      slot: Number(row.sorted_slot_index) || 0
     }));
+    // As the plugin's: by Free Company, then chest tab, then item.
+    rows.sort((a, b) => a.fc_name.localeCompare(b.fc_name) || a.container - b.container || a.item_name.localeCompare(b.item_name) || a.slot - b.slot);
+    for (const r of rows) { delete r.container; delete r.slot; }
 
     return { success: true, rows };
   }, (err) => {
@@ -324,7 +339,7 @@ ipcMain.handle('get-fleet-inventory-summary', async () => {
         total_quantity: totalsByItemId.get(itemId),
         equipped_quantity: equippedByItemId.get(itemId)
       }))
-      .sort((a, b) => b.total_quantity - a.total_quantity || a.item_id - b.item_id);
+      .sort((a, b) => b.total_quantity - a.total_quantity || a.item_name.localeCompare(b.item_name));
 
     return { success: true, rows };
   }, (err) => {

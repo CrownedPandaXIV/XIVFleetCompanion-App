@@ -585,7 +585,7 @@ function PlayStyleSection() {
             {data.counts && `Your characters have ${data.counts.subs} sub${data.counts.subs === 1 ? '' : 's'} built and ${data.counts.retainers} retainer${data.counts.retainers === 1 ? '' : 's'} with a class. `}
             Showing: <strong className="play-style-now">{PLAY_STYLE_NAMES[data.style] || data.style}</strong>.
             {' '}Tabs and Summary sections for what you do not run are left out. With subs only, the Retainers page is left out;
-            with retainers only, Salvage, Subs, Supplies, Parts and Route Optimization are.
+            with retainers only, Salvage, Subs, Supplies, Parts, Route Optimization and the Sub Calculator pages are.
           </div>
         </div>
       )}

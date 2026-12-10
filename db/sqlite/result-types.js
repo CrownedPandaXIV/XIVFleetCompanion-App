@@ -189,6 +189,7 @@ const RESULT_TYPES = {
   snapshot_at: 'time',
   sort_index: 'number',
   sorted_container: 'number',
+  sorted_slot_index: 'number',
   speed: 'text',
   speed_bonus: 'text',
   starting: 'text',
