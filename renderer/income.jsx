@@ -103,7 +103,8 @@ function LivePricesNote({ market }) {
 
 function MarketStaleNote({ stale }) {
   if (!stale) return null;
-  const at = new Date(stale.since).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  // Date and time, as the plugin's.
+  const at = new Date(stale.since).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
   return <div className="warning market-stale-note">Some live prices are from {at}: {stale.problem} They update at the next refresh.</div>;
 }
 
