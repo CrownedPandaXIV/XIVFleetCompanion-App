@@ -20,8 +20,8 @@ module.exports = async (t) => {
   const line = await ev(`(() => { const e = document.querySelector('.forecast-accuracy'); return { text: e.innerText.trim(), title: e.title }; })()`);
   check(line.text === 'Next rank forecasts: within 3 hours on average over the last 1 rank-up', 'the average: ' + line.text);
   check(/Sub2 \(Bex Kitteh 1\) rank 83: said .+, ranked up .+, 3 hours late; worked out 28 hours before/.test(line.title), 'each rank-up on hover: ' + line.title);
-  const sameRow = await ev(`(() => { const e = document.querySelector('.forecast-accuracy'); return !!e.closest('.controls'); })()`);
-  check(sameRow, 'on the line with the Columns button, not a column');
+  const sameRow = await ev(`(() => { const e = document.querySelector('.forecast-accuracy'); return !e.closest('table'); })()`);
+  check(sameRow, 'on its own line under the controls (as the plugin), not a column');
   const saved = await query(`SELECT count(*)::int AS n FROM companion_rankup_forecast WHERE made_at = date_trunc('hour', now())`);
   check(saved[0].n > 0, `this hour's dates were saved: ${saved[0].n}`);
   await shot('forecast-accuracy');

@@ -44,7 +44,7 @@ const MARKET_LISTING_COLUMN_DEFS = [
   { key: 'total', label: 'Total', cell: (l) => <GilText gil={l.value} />, sort: (l) => l.value },
   { key: 'age', label: 'Up for', cell: (l) => marketAge(l.ageDays), sort: (l) => l.ageDays },
   { key: 'retainer', label: 'Retainer', cell: (l) => l.retainer_name || '—', sort: (l) => l.retainer_name },
-  { key: 'character', label: 'Character', cell: (l) => l.owner_name || '—', sort: (l) => l.owner_name },
+  { key: 'character', label: 'Character', cell: (l) => <CharacterName name={l.owner_name} world={l.world} />, sort: (l) => l.owner_name },
   { key: 'account', label: 'Account', cell: (l) => l.account_label || '—', sort: (l) => l.account_label },
 ];
 const MARKET_UNDERCUT_COLUMN_DEFS = [

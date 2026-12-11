@@ -152,7 +152,7 @@ function RouteOptimizationView({ refreshKey, onOpenPlanner }) {
       {suboptimal.length > 0 && !routeOptSort.sortColumn && groupByAccountEnabled &&
         groupByAccount(shown).map((group) => (
           <div key={group.label} className="account-group">
-            <h2>{group.label} <span className="count">({group.rows.length})</span></h2>
+            <h2>{group.label} <span className="count">· {group.rows.length} sub{group.rows.length === 1 ? '' : 's'}</span></h2>
             {table(group.rows)}
           </div>
         ))}

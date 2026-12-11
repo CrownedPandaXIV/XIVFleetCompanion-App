@@ -104,7 +104,7 @@ function jsStrings(src) {
         while (i < n && src[i] !== '>') {
           // Only the attributes a player reads; class names, styles, keys and the like are skipped.
           const attr = (/([\w-]+)\s*=\s*$/.exec(src.slice(Math.max(0, i - 40), i)) || [])[1];
-          const shown = !attr || READ_ATTRS.has(attr);
+          const shown = !attr || !(HIDDEN_ATTRS.has(attr) || attr.startsWith('data-') || attr.startsWith('aria-') && attr !== 'aria-label');
           if (src[i] === '"' || src[i] === "'") { const q = readQuoted(src[i]); if (shown) out.push(q); continue; }
           if (src[i] === '{') { const mark = out.length; adv(); skipJsExpr('}'); adv(); if (!shown) out.length = mark; continue; }
           if (src[i] === '/' && src[i + 1] === '>') selfClosing = true;
@@ -154,9 +154,12 @@ function jsStrings(src) {
   return joinConcatenated(out, src);
 }
 
-// JSX attributes whose text a player sees.
-const NOT_SHOWN_JS = /(console\.\w+|\blog\.\w+|logLine|require|querySelector\w*|classList\.\w+|getItem|setItem|removeItem|className\s*=|style\s*=)\(?[^'"`]*$/;
-const READ_ATTRS = new Set(['title', 'placeholder', 'aria-label', 'alt', 'label', 'children']);
+const NOT_SHOWN_JS = /(console\.\w+|\blog\.\w+|logLine|require|querySelector\w*|closest|matches|classList\.\w+|getItem|setItem|removeItem|className\s*=|style\s*=)\(?[^'"`]*$/;
+
+// JSX attributes whose text a player never sees (the rest can hold text, such as title, placeholder or a prop).
+const HIDDEN_ATTRS = new Set(['className', 'style', 'key', 'id', 'type', 'role', 'name', 'htmlFor', 'href', 'src', 'rel',
+  'target', 'ref', 'step', 'min', 'max', 'width', 'height', 'viewBox', 'd', 'fill', 'stroke', 'storageKey', 'metricKey',
+  'columnKey', 'page', 'tableId', 'sortKey', 'inputMode', 'autoComplete', 'pattern']);
 
 function unescapeJs(c) {
   return { n: '\n', t: '\t', r: '', '\\': '\\', "'": "'", '"': '"', '`': '`', $: '$' }[c] ?? c;
@@ -230,7 +233,9 @@ function csStrings(src) {
   return joinConcatenated(out, src).map((s) => ({ ...s, text: s.text.replace(/##.*$/s, '') }));
 }
 
-const NOT_SHOWN_CS = /(\bLog\.\w+|CalcTextSize|CheckWidth|Exception|PushId|OpenPopup|BeginPopup\w*|IsPopupOpen|GetValue\w*|ContainsKey|TryGetValue)\([^"]*$/;
+// The log (its message can come after other arguments), and strings that are only the argument of a call that measures,
+// names an id or looks up a key.
+const NOT_SHOWN_CS = /\bLog\.\w+\([^"]*$|(CalcTextSize|CheckWidth|PushId|OpenPopup|BeginPopup\w*|IsPopupOpen|GetValue\w*|ContainsKey|TryGetValue|Exception)\(\s*$/;
 
 function unescapeCs(c) {
   return { n: '\n', t: '\t', r: '', '\\': '\\', "'": "'", '"': '"', 0: '' }[c] ?? c;
@@ -262,12 +267,14 @@ function phrases(text) {
   const out = [];
   for (let part of text.split('{}')) {
     part = part.replace(/\s+/g, ' ').trim()
-      .replace(/^[\s·•:,;—–-]+/, '').replace(/[\s·•,;—–(-]+$/, '').trim();
+      .replace(/^[\s·•:,;—–-]+/, '').replace(/[\s·•,;:—–(-]+$/, '').trim();
     if (!part) continue;
     if (CODE.test(part) && !/^[A-Z][a-z]/.test(part)) continue;
     // Class-name lists ("income-table loot-subs").
     if (/-/.test(part) && /^[a-z0-9_-]+( [a-z0-9_-]+)*$/.test(part)) continue;
     if (/[{}]/.test(part) || /\d+px\b/.test(part) || /^(\.|var\(|input,|#)/.test(part)) continue;
+    // Date and time formats ("ddd, MMM d", "MMM d HH:mm").
+    if (/^(d{1,4}|M{1,4}|y{2,4}|H{1,2}|h{1,2}|m{1,2}|s{1,2}|tt|[\s,:./-])+$/.test(part)) continue;
     const words = part.match(/[A-Za-z][A-Za-z']+/g) || [];
     const loading = words.length === 1 && /(\.\.\.|…)$/.test(part);
     if (words.length < 2 && !loading) continue;

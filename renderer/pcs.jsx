@@ -27,10 +27,7 @@ function PcProblemsCell({ problems }) {
   return (
     <td className="pcs-problems">
       {list.length === 0 ? <span className="tone-good">Nothing</span> : (
-        <details>
-          <summary className="tone-warn">{list.length} thing{list.length === 1 ? '' : 's'}</summary>
-          <ul>{list.map((text) => <li key={text}>{text}</li>)}</ul>
-        </details>
+        <span className="tone-warn" title={list.join('\n')}>{list.length} thing{list.length === 1 ? '' : 's'}</span>
       )}
     </td>
   );
@@ -86,15 +83,15 @@ const PC_COLUMN_DEFS = [
     ) },
   {
     key: 'autoretainer', label: 'AutoRetainer',
-    td: (p) => <td className={pcYesClass(p.autoretainer_ready, 'warn')} title="AutoRetainer running (needed: nothing syncs without it)">{pcYes(p.autoretainer_ready)}</td>,
+    td: (p) => <td className={pcYesClass(p.autoretainer_ready, 'warn')} title="AutoRetainer running (needed: nothing syncs without it).">{pcYes(p.autoretainer_ready)}</td>,
     sort: (p) => pcYes(p.autoretainer_ready),
   },
-  { key: 'allagan', label: 'Allagan Tools', td: (p) => <td className={pcYesClass(p.allagantools_ready, 'warn')} title="Allagan Tools running (bags, retainers' items, FC chests and listings)">{pcYes(p.allagantools_ready)}</td>, sort: (p) => pcYes(p.allagantools_ready) },
+  { key: 'allagan', label: 'Allagan Tools', td: (p) => <td className={pcYesClass(p.allagantools_ready, 'warn')} title="Allagan Tools running (bags, retainers' items, FC chests and listings).">{pcYes(p.allagantools_ready)}</td>, sort: (p) => pcYes(p.allagantools_ready) },
   { key: 'fctracker', label: 'FC Tracker', td: (p) => <td className={pcYesClass(p.fctracker_found)} title="FC Tracker running in that game (optional: Free Company house details).">{pcYes(p.fctracker_found)}</td>, sort: (p) => pcYes(p.fctracker_found) },
   { key: 'subtracker', label: 'Submarine Tracker', td: (p) => <td className={pcYesClass(p.submarinetracker_found)} title="Submarine Tracker running in that game (loot per voyage; only needed with subs).">{pcYes(p.submarinetracker_found)}</td>, sort: (p) => pcYes(p.submarinetracker_found) },
   {
     key: 'ventures', label: 'Venture Log',
-    td: (p) => <td className={pcYesClass(p.venture_stats_found)} title="AutoRetainer's venture statistics files found: what each retainer's ventures brought back, for venture income (only with retainers)">{pcYes(p.venture_stats_found)}</td>,
+    td: (p) => <td className={pcYesClass(p.venture_stats_found)} title="AutoRetainer's venture statistics files found: what each retainer's ventures brought back, for venture income (only with retainers).">{pcYes(p.venture_stats_found)}</td>,
     sort: (p) => pcYes(p.venture_stats_found),
   },
   { key: 'problems', label: 'Could not see', td: (p) => <PcProblemsCell problems={p.problems} />, sort: (p) => (p.problems || []).length },
@@ -137,6 +134,7 @@ function PcsView({ refreshKey }) {
 
   return (
     <div className="pcs">
+      {data.pcs.length > 0 && <div className="controls"><ColumnPicker cols={pcCols} /></div>}
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
       <div className="supplies-note" style={{ paddingTop: '12px' }}>
         Each PC running the plugin, per account label, as of its last sync. The plugin's "Check what I can see" (/xivfleet check)
@@ -170,7 +168,6 @@ function PcsView({ refreshKey }) {
       {data.pcs.length === 0 && <div className="status">No PC has reported yet. Each one appears here at its next sync.</div>}
       {data.pcs.length > 0 && (
         <React.Fragment>
-          <div className="controls"><ColumnPicker cols={pcCols} /></div>
           <ColumnTable cols={pcCols} sort={pcSort} rows={data.pcs} rowKey={(p) => `${p.pc_name}|${p.account_label}`} className="pcs-table" ctx={{ newest, minVersion, onRemove: removePc }} />
         </React.Fragment>
       )}

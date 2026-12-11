@@ -3,7 +3,7 @@
 // restoring one. Everything here belongs to this PC (ipc/backups.js).
 
 const backupSize = (bytes) => (bytes === null || bytes === undefined ? '' : `${(bytes / 1048576).toFixed(1)} MB`);
-const backupWhen = (ms) => (ms ? new Date(ms).toLocaleString() : '');
+const backupWhen = (ms) => (ms ? whenText(ms) : '');
 
 function BackupsSection() {
   const [data, setData] = useState(null);

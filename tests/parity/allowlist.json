@@ -32,325 +32,301 @@
     {
       "side": "app",
       "text": "This PC last synced",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:131"
     },
     {
       "side": "app",
       "text": "No game on this PC has synced to this database yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:131"
     },
     {
       "side": "app",
       "text": "Fleet file",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:241"
     },
     {
       "side": "app",
       "text": "This PC keeps its fleet in the plugin's file (Settings > Database).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:241"
     },
     {
       "side": "app",
       "text": "The database is answering.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:244"
     },
     {
       "side": "app",
       "text": "Database offline",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:249"
     },
     {
       "side": "app",
       "text": "The database cannot be reached.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:249"
     },
     {
       "side": "app",
       "text": "Showing what was loaded at",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:259"
     },
     {
       "side": "app",
       "text": "Nothing could be loaded yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:260"
     },
     {
       "side": "app",
       "text": "Trying again every",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:265"
     },
     {
       "side": "app",
       "text": "Updating to version",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:284"
     },
     {
       "side": "app",
       "text": "is ready.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:296"
     },
     {
       "side": "app",
       "text": "Restart to update",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:297"
     },
     {
       "side": "app",
       "text": "What's new",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:298"
     },
     {
       "side": "app",
       "text": "It is also installed the next time you close the app.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:298"
     },
     {
       "side": "app",
       "text": "Updated to version",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:348"
     },
     {
       "side": "app",
       "text": "What's new in the",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:349"
     },
     {
       "side": "app",
-      "text": "versions since you last opened the app:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/app.jsx:349"
-    },
-    {
-      "side": "app",
-      "text": "What's new:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "versions since you last opened the app",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:349"
     },
     {
       "side": "app",
       "text": "Got it",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:350"
     },
     {
       "side": "app",
-      "text": "The game data couldn't be checked:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "The game data couldn't be checked",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:377"
     },
     {
       "side": "app",
       "text": "The game data couldn't be downloaded",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:382"
     },
     {
       "side": "app",
       "text": "The game data is already up to date.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:383"
     },
     {
       "side": "app",
-      "text": "The game data couldn't be updated:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "The game data couldn't be updated",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:387"
     },
     {
       "side": "app",
       "text": "Game data updated",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:390"
     },
     {
       "side": "app",
       "text": "The old game data was backed up first; Settings > Data > Game Data can put it back.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:391"
     },
     {
       "side": "app",
       "text": "This takes a minute or two.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:405"
     },
     {
       "side": "app",
       "text": "Downloading the new game data to see what changed...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:405"
     },
     {
       "side": "app",
       "text": "Updating the game data...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:405"
     },
     {
       "side": "app",
       "text": "New game data is available (it changed on",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:411"
     },
     {
       "side": "app",
       "text": "usually after a game patch).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:412"
     },
     {
       "side": "app",
       "text": "Update now",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:413"
     },
     {
       "side": "app",
       "text": "but this PC can't reach it yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:432"
     },
     {
       "side": "app",
       "text": "What's shown here is from before the move. The app tries again every minute.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:432"
     },
     {
       "side": "app",
       "text": "The database could not be updated.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:440"
     },
     {
       "side": "app",
       "text": "Everything that does not need the update keeps working; the app tries again in a few minutes.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:440"
     },
     {
       "side": "app",
       "text": "Filling in the game data (item names, worlds, recipes). This takes a minute or two; everything appears once it's done.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:448"
     },
     {
       "side": "app",
       "text": "A new database was set up.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:448"
     },
     {
       "side": "app",
       "text": "The database moved to another PC",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:456"
     },
     {
       "side": "app",
       "text": "), and this PC switched to it by itself.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:457"
     },
     {
       "side": "app",
       "text": "The game data is filled in.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:465"
     },
     {
       "side": "app",
       "text": "Most of the game data is filled in, but some of it could not be downloaded. Try again in Settings > Data > Game Data > Update.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:466"
     },
     {
       "side": "app",
       "text": "The game data could not be filled in",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:467"
     },
     {
       "side": "app",
       "text": "A newer version of the app has already updated this database. Update this copy so everything shows correctly.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:482"
     },
     {
       "side": "app",
       "text": "Plugin data: could not check",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:522"
     },
     {
       "side": "app",
       "text": "Plugin data: none yet",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:525"
     },
     {
       "side": "app",
-      "text": "Newest data the plugin wrote, per account:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/app.jsx:533"
-    },
-    {
-      "side": "app",
       "text": "The plugin only writes while the game is running.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:533"
     },
     {
       "side": "app",
-      "text": "Plugin data:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Newest data the plugin wrote, per account",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:533"
+    },
+    {
+      "side": "app",
+      "text": "Plugin data",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:536"
     },
     {
       "side": "app",
-      "text": "Loading...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/app.jsx:741"
-    },
-    {
-      "side": "app",
       "text": "Each character's latest data from the plugin. Drag rows to reorder.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:753"
     },
     {
       "side": "app",
-      "text": "Failed to load:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/app.jsx:836"
-    },
-    {
-      "side": "app",
-      "text": "No rows found.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/app.jsx:843"
-    },
-    {
-      "side": "app",
       "text": "Choose a page on the left.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:918"
     },
     {
@@ -412,6 +388,18 @@
       "text": "If the PC is off at that time, the backup runs when it is next on (while you are signed in).",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/backups.jsx:125"
+    },
+    {
+      "side": "app",
+      "text": "Where should backups go?",
+      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "where": "renderer/backups.jsx:129"
+    },
+    {
+      "side": "app",
+      "text": "Where should the second copy go?",
+      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "where": "renderer/backups.jsx:134"
     },
     {
       "side": "app",
@@ -487,6 +475,12 @@
     },
     {
       "side": "app",
+      "text": "Testing the backup (loading it into a temporary database)...",
+      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "where": "renderer/backups.jsx:178"
+    },
+    {
+      "side": "app",
       "text": "Restore...",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/backups.jsx:179"
@@ -541,6 +535,12 @@
     },
     {
       "side": "app",
+      "text": "Restoring (backing up first)...",
+      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "where": "renderer/backups.jsx:209"
+    },
+    {
+      "side": "app",
       "text": "Something went wrong.",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/backups.jsx:42"
@@ -565,27 +565,9 @@
     },
     {
       "side": "app",
-      "text": "Got the backup tools:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:71"
-    },
-    {
-      "side": "app",
       "text": "A copy of the whole database, made every day on this PC with PostgreSQL's own tools. Turn this on in the app on the PC that has the database, or on any PC once it has the backup tools. Everything here is for this PC only.",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/backups.jsx:81"
-    },
-    {
-      "side": "app",
-      "text": "Could not update:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:86"
-    },
-    {
-      "side": "app",
-      "text": "Last backup:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:91"
     },
     {
       "side": "app",
@@ -608,349 +590,235 @@
     {
       "side": "app",
       "text": "The Build Finder needs the game data's sub tables. Update them in Settings → Data → Game Data.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
       "where": "renderer/build-finder.jsx:253"
     },
     {
       "side": "app",
-      "text": "Couldn't find builds:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/build-finder.jsx:365"
-    },
-    {
-      "side": "app",
       "text": "Compare Builds needs the game data's sub tables. Update them in Settings → Data → Game Data.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
       "where": "renderer/compare.jsx:139"
     },
     {
       "side": "app",
-      "text": "Not in the game data",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/compare.jsx:326"
-    },
-    {
-      "side": "app",
       "text": "some live prices are from",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/income.jsx:101"
     },
     {
       "side": "app",
       "text": "the cheapest listing, skipping a lone listing far below the others and checked against the last week's sales. Items not sold on the market board count at what a vendor pays.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/income.jsx:131"
     },
     {
       "side": "app",
-      "text": "Loot per voyage failed to load:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Loot per voyage failed to load",
+      "why": "app only: the app reads loot per voyage separately",
       "where": "renderer/income.jsx:186"
     },
     {
       "side": "app",
       "text": "Loot per voyage and venture income: the database doesn't have these tables yet. The app adds them when it connects; if it couldn't, the banner at the top says why. Submarine Tracker records each voyage's loot; AutoRetainer records venture rewards.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: the app adds tables when it connects; the plugin is the one that makes them",
       "where": "renderer/income.jsx:190"
     },
     {
       "side": "app",
       "text": "days, at its vendor price (selling or moving it is not counted). Repairs: repair kits used",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/income.jsx:386"
     },
     {
       "side": "app",
-      "text": "(set the repair kit price on the Supplies page to count them)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/income.jsx:388"
-    },
-    {
-      "side": "app",
       "text": "live prices didn't arrive this time, vendor prices shown",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/income.jsx:98"
     },
     {
       "side": "app",
-      "text": "Couldn't load these bags:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Couldn't load these bags",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/inventory.jsx:227"
     },
     {
       "side": "app",
-      "text": "Search items...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/inventory.jsx:231"
-    },
-    {
-      "side": "app",
       "text": "Search FCs by name, member, or world...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app picks with chips and a search box; the plugin with a ticked list",
       "where": "renderer/inventory.jsx:298"
     },
     {
       "side": "app",
-      "text": "Couldn't load these chests:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Couldn't load these chests",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/inventory.jsx:430"
     },
     {
       "side": "app",
       "text": "Nothing held. The chest may be empty, or Allagan Tools hasn't seen it yet: it only knows a Free Company chest once it has been opened in the game.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/inventory.jsx:451"
     },
     {
       "side": "app",
       "text": "Search characters to add...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app picks with chips and a search box; the plugin with a ticked list",
       "where": "renderer/inventory.jsx:50"
     },
     {
       "side": "app",
-      "text": "Item name, e.g. Cobalt Ingot",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/inventory.jsx:579"
-    },
-    {
-      "side": "app",
-      "text": "Searching...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/inventory.jsx:587"
-    },
-    {
-      "side": "app",
-      "text": "Search failed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/inventory.jsx:589"
-    },
-    {
-      "side": "app",
       "text": "The Levelling Plan needs the game data's sub tables. Update them in Settings → Data → Game Data.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
       "where": "renderer/levelling.jsx:269"
     },
     {
       "side": "app",
       "text": "the next one",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: a fallback when a sector is missing from the data; the plugin's hover leaves it out",
       "where": "renderer/levelling.jsx:28"
     },
     {
       "side": "app",
-      "text": "on the way to",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/levelling.jsx:29"
-    },
-    {
-      "side": "app",
       "text": "Market listings: the database doesn't have this table yet. The app adds it when it connects; if it couldn't, the banner at the top says why. A retainer's listings are seen when it is opened at a summoning bell with Allagan Tools running.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: the app adds tables when it connects; the plugin is the one that makes them",
       "where": "renderer/market.jsx:154"
     },
     {
       "side": "app",
-      "text": "Up for at least",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/market.jsx:162"
-    },
-    {
-      "side": "app",
-      "text": "All characters",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/parts.jsx:194"
-    },
-    {
-      "side": "app",
-      "text": "Not saved yet",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/parts.jsx:347"
-    },
-    {
-      "side": "app",
-      "text": "Failed to load rules:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Failed to load rules",
+      "why": "app only: the app reads the Sub Rules on their own; the plugin reads them with the parts, so their errors are the page's",
       "where": "renderer/parts.jsx:428"
     },
     {
       "side": "app",
-      "text": "Could not update the rules:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Could not update the rules",
+      "why": "app only: the app reads the Sub Rules on their own; the plugin reads them with the parts, so their errors are the page's",
       "where": "renderer/parts.jsx:442"
     },
     {
       "side": "app",
-      "text": "Also list the parts of each sub's next build (the Subs page's Next build) when it is due within this many days, so they can be bought or crafted ahead of time. Spares go to what is needed now first. Applies to Summary, Detail and the Shopping List.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/parts.jsx:471"
-    },
-    {
-      "side": "app",
       "text": "From each sub's Sub Rules, or Fight Club's best build from rank 85 for a sub with Fight Club builds ticked (both set below and on the Subs page, or in the plugin). Spares in bags, retainers and the FC chest are used first, then the parts other subs give up when upgraded.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: names the other side (\"or in the plugin\" / \"or in the app\")",
       "where": "renderer/parts.jsx:537"
     },
     {
       "side": "app",
       "text": "The database isn't up to date for this page yet. The app updates it when it connects; if it couldn't, the banner at the top says why. Each PC then reports here at its next sync.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: the app adds tables when it connects; the plugin is the one that makes them",
       "where": "renderer/pcs.jsx:128"
     },
     {
       "side": "app",
       "text": "Each PC running the plugin, per account label, as of its last sync. The plugin's \"Check what I can see\" (/xivfleet check) on a PC also shows its result here. A PC no longer used can be removed with the × beside its name.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app says 'The plugin's'; the plugin also covers 'Just this PC'",
       "where": "renderer/pcs.jsx:141"
     },
     {
       "side": "app",
       "text": "is still on. A PC that's no longer used can be removed with the × beside its name.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
       "where": "renderer/pcs.jsx:153"
     },
     {
       "side": "app",
       "text": "Its PC runs a plugin older than 0.10.0.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/pcs.jsx:191"
     },
     {
       "side": "app",
       "text": "Their PCs run a plugin older than 0.10.0.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/pcs.jsx:191"
     },
     {
       "side": "app",
       "text": "Its plugin last read the database",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/pcs.jsx:76"
     },
     {
       "side": "app",
-      "text": "FC Tracker running in that game (optional: Free Company house details).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/pcs.jsx:93"
-    },
-    {
-      "side": "app",
-      "text": "Submarine Tracker running in that game (loot per voyage; only needed with subs).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/pcs.jsx:94"
-    },
-    {
-      "side": "app",
-      "text": "AutoRetainer's venture statistics files found: what each retainer's ventures brought back, for venture income (only with retainers)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/pcs.jsx:97"
-    },
-    {
-      "side": "app",
-      "text": "Working out…",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/planner.jsx:273"
-    },
-    {
-      "side": "app",
       "text": "The Voyage Planner needs the game data's sub tables. Update them in Settings → Data → Game Data.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
       "where": "renderer/planner.jsx:376"
     },
     {
       "side": "app",
-      "text": "Couldn't work out the plan:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/planner.jsx:430"
-    },
-    {
-      "side": "app",
-      "text": "Loot and breakpoints: XIVStats (updated",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/planner.jsx:563"
-    },
-    {
-      "side": "app",
       "text": "been seen yet, so Where Is It?, the Shopping List and salvage counts leave them out. Open",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's fold summary; same text as the plugin",
       "where": "renderer/retainers.jsx:391"
     },
     {
       "side": "app",
       "text": "The plugin's Check what I can see (/xivfleet check) shows what each PC can see.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app names the plugin",
       "where": "renderer/retainers.jsx:399"
     },
     {
       "side": "app",
       "text": "Clear the filter to drag characters into a new order",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reorders by dragging; the plugin with Up/Down buttons",
       "where": "renderer/roster.jsx:161"
     },
     {
       "side": "app",
       "text": "Drag to reorder",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reorders by dragging; the plugin with Up/Down buttons",
       "where": "renderer/roster.jsx:161"
     },
     {
       "side": "app",
       "text": "Below the low-ceruleum warning (Settings → General → Warnings)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Settings page path; the plugin's settings window differs",
       "where": "renderer/roster.jsx:19"
     },
     {
       "side": "app",
       "text": "Below the low-repair-kit warning (Settings → General → Warnings)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Settings page path; the plugin's settings window differs",
       "where": "renderer/roster.jsx:20"
     },
     {
       "side": "app",
       "text": "Removing...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app confirms in the row; the plugin in a popup",
       "where": "renderer/roster.jsx:84"
     },
     {
       "side": "app",
       "text": "Yes, remove",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app confirms in the row; the plugin in a popup",
       "where": "renderer/roster.jsx:84"
     },
     {
       "side": "app",
       "text": "from the app",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: says where the removal is done",
       "where": "renderer/roster.jsx:98"
     },
     {
       "side": "app",
       "text": "The Route Finder needs the game data's sub tables. Update them in Settings → Data → Game Data.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
       "where": "renderer/route-finder.jsx:137"
     },
     {
       "side": "app",
-      "text": "Not read yet: every sector is allowed. The plugin reads it in the workshop once the Voyage Control Panel's submarines are opened (AutoRetainer does at each collection).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/route-finder.jsx:191"
-    },
-    {
-      "side": "app",
-      "text": "Read at the workshop",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/route-finder.jsx:348"
+      "text": "Couldn't work out the unlocks",
+      "why": "app only: the app works the unlocks out in its main process, which can fail; the plugin works them out on the page",
+      "where": "renderer/route-finder.jsx:352"
     },
     {
       "side": "app",
       "text": "No sub from rank 85 has a Target route: Fight Club Data isn't imported (Settings → Data → Fight Club Data), or lists nothing for their ranks.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: where Fight Club Data is imported is said each side's way",
       "where": "renderer/routes.jsx:34"
     },
     {
       "side": "app",
       "text": "Fight Club recommends routes from rank 85 (import its data in Settings, here or in the plugin).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: names the other side (\"here or in the plugin\" / \"here or in the app\")",
       "where": "renderer/routes.jsx:41"
     },
     {
@@ -961,32 +829,26 @@
     },
     {
       "side": "app",
-      "text": "rows will be imported. This replaces all existing Fight Club data.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:106"
-    },
-    {
-      "side": "app",
-      "text": "Couldn't load these settings:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:1061"
-    },
-    {
-      "side": "app",
       "text": "Close Settings and open it again once the database is back.",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/settings.jsx:1061"
     },
     {
       "side": "app",
-      "text": "Auto-Refresh",
+      "text": "Couldn't load these settings",
       "why": "backlog: found by the first run (December 2026), not yet decided",
+      "where": "renderer/settings.jsx:1061"
+    },
+    {
+      "side": "app",
+      "text": "Auto-Refresh",
+      "why": "app only: Auto-Refresh (asked whether the plugin should get it)",
       "where": "renderer/settings.jsx:1107"
     },
     {
       "side": "app",
       "text": "Refresh every",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Auto-Refresh (asked whether the plugin should get it)",
       "where": "renderer/settings.jsx:1112"
     },
     {
@@ -1022,223 +884,217 @@
     {
       "side": "app",
       "text": "Importing...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's import dialog; the plugin shows Saving... on its edit line",
       "where": "renderer/settings.jsx:150"
     },
     {
       "side": "app",
-      "text": "Success — imported",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:155"
-    },
-    {
-      "side": "app",
-      "text": "Could not load backups:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Could not load backups",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:196"
     },
     {
       "side": "app",
       "text": "Backup made.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:219"
     },
     {
       "side": "app",
-      "text": "Backup failed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Backup failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:219"
     },
     {
       "side": "app",
-      "text": "Restore failed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Restore failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:227"
     },
     {
       "side": "app",
-      "text": "Restored, except:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Restored, except",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:231"
     },
     {
       "side": "app",
       "text": "tables. The state before the restore was saved as a backup, in case you want to undo.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:232"
     },
     {
       "side": "app",
-      "text": "Delete failed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Delete failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:242"
     },
     {
       "side": "app",
       "text": "Game Data",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:257"
     },
     {
       "side": "app",
       "text": "Item names, recipes, worlds and the rest of the game's own lists. A note at the top says when new ones are out; this checks now.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:258"
     },
     {
       "side": "app",
       "text": "Last updated",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:261"
     },
     {
       "side": "app",
       "text": "No update has been made from here yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:262"
     },
     {
       "side": "app",
-      "text": "Newest source:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Newest source",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:272"
     },
     {
       "side": "app",
       "text": "Everything is up to date",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:275"
     },
     {
       "side": "app",
       "text": "tables checked).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:275"
     },
     {
       "side": "app",
-      "text": "Will be updated:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Will be updated",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:279"
     },
     {
       "side": "app",
-      "text": "columns renamed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "columns renamed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:284"
     },
     {
       "side": "app",
-      "text": "new columns:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "new columns",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:285"
     },
     {
       "side": "app",
-      "text": "no longer in the file (kept):",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "no longer in the file (kept)",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:286"
     },
     {
       "side": "app",
-      "text": "Will NOT be changed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Will NOT be changed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:294"
     },
     {
       "side": "app",
-      "text": "Already up to date:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Already up to date",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:301"
     },
     {
       "side": "app",
       "text": "Each table is replaced in one step: if anything goes wrong, that table is left as it was.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:305"
     },
     {
       "side": "app",
       "text": "Apply update",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:306"
     },
     {
       "side": "app",
       "text": "Make a backup of the game tables before updating? (Recommended: it lets you undo the update from the Backups list below.)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:311"
     },
     {
       "side": "app",
       "text": "Back up, then update",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:312"
     },
     {
       "side": "app",
       "text": "Update without a backup",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:313"
     },
     {
       "side": "app",
       "text": "Updating... this can take a minute.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:320"
     },
     {
       "side": "app",
       "text": "A backup was made first (see Backups below).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:324"
     },
     {
       "side": "app",
       "text": "failed and left as it was",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:330"
     },
     {
       "side": "app",
       "text": "not changed",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:331"
     },
     {
       "side": "app",
       "text": "Hide backups",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:339"
     },
     {
       "side": "app",
       "text": "Backups...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:339"
     },
     {
       "side": "app",
       "text": "Copies of the game tables, kept inside the database (the newest",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:343"
     },
     {
       "side": "app",
       "text": "No backups yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:350"
     },
     {
       "side": "app",
       "text": "Restore this backup?",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:357"
     },
     {
       "side": "app",
       "text": "Yes, restore",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:359"
     },
     {
@@ -1249,7 +1105,7 @@
     },
     {
       "side": "app",
-      "text": "Set up by:",
+      "text": "Set up by",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/settings.jsx:397"
     },
@@ -1273,7 +1129,7 @@
     },
     {
       "side": "app",
-      "text": "Could not list them:",
+      "text": "Could not list them",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "renderer/settings.jsx:419"
     },
@@ -1298,463 +1154,391 @@
     {
       "side": "app",
       "text": "Downloading and loading the game data. This takes a minute or two...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:464"
     },
     {
       "side": "app",
-      "text": "Update failed:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Update failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:467"
     },
     {
       "side": "app",
-      "text": "tables. Not updated (kept as they were):",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "tables. Not updated (kept as they were)",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:469"
     },
     {
       "side": "app",
       "text": "Updated all",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:470"
     },
     {
       "side": "app",
       "text": "Item names, recipes, worlds and the rest of the game's own lists, filled in by themselves the first time. After a game patch, this updates them.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:476"
     },
     {
       "side": "app",
       "text": "Not loaded yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:480"
     },
     {
       "side": "app",
       "text": "This is version",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:506"
     },
     {
       "side": "app",
       "text": "Check for updates",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:507"
     },
     {
       "side": "app",
-      "text": "Couldn't check:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:510"
-    },
-    {
-      "side": "app",
       "text": "The app also looks by itself when it starts and every hour, and downloads a new version in the background.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:511"
     },
     {
       "side": "app",
       "text": "Get test versions",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:516"
     },
     {
       "side": "app",
       "text": "On: this PC gets new versions to try before everyone else, and every normal update too. Turning it off keeps the version you have until a normal version is newer.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:521"
     },
     {
       "side": "app",
       "text": "Try new versions on this PC before everyone else gets them. Test versions may still have problems.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:522"
     },
     {
       "side": "app",
       "text": "Hide what's new",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:527"
     },
     {
       "side": "app",
       "text": "What changed in this version and the few before it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:528"
     },
     {
       "side": "app",
-      "text": "Failed to save:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Failed to save",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:565"
     },
     {
       "side": "app",
       "text": "Saved. The tabs change when Settings is closed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:568"
     },
     {
       "side": "app",
       "text": "This PC shows",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:610"
     },
     {
       "side": "app",
       "text": "The full app",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:612"
     },
     {
       "side": "app",
       "text": "your fleet's pages (Summary, Subs, Trends and the rest) and the database tools",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:612"
     },
     {
       "side": "app",
       "text": "The Database Helper",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:615"
     },
     {
       "side": "app",
       "text": "only the database tools, with no fleet pages",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:615"
     },
     {
       "side": "app",
       "text": "Both are this same app, and both keep the database up to date and make this PC's backups. The Database Helper only leaves out the pages that show your fleet: it keeps setup, the connection and moving the database, backups and restore, Remove everything and the PCs list. Your fleet is still in the game, through the plugin. Good for the PC that keeps the database, or one that only plays. For this PC only: switch back any time, nothing is lost.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's This PC shows / What do you run? save step",
       "where": "renderer/settings.jsx:617"
     },
     {
       "side": "app",
       "text": "Only this PC changes; the plugin has the same looks in its own Settings.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: says where the other side's looks are",
       "where": "renderer/settings.jsx:654"
     },
     {
       "side": "app",
-      "text": "XIV Fleet Companion couldn't work without these plugins. A big thank you to the people who make them:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:674"
-    },
-    {
-      "side": "app",
-      "text": "Reading file...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:68"
-    },
-    {
-      "side": "app",
-      "text": "How to install them:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Setup Help → The plugin",
+      "why": "medium: the app's Setup Help tab",
       "where": "renderer/settings.jsx:680"
     },
     {
       "side": "app",
-      "text": "Setup Help → The plugin",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "How to install them",
+      "why": "medium: the app's Setup Help tab",
       "where": "renderer/settings.jsx:680"
     },
     {
       "side": "app",
       "text": "Universalis (universalis.app) collects market board prices from players. With this on, the app asks it for the listings and the last week's sales of each item on the character's home world, data center and region. The market price is the cheapest listing, skipping a lone listing far below the others and checked against those sales. It's shown next to the vendor prices: the market value of loot and venture rewards on the Income page, which of your listings someone sells cheaper on the Gil & Market page, and the Sub Calculator's loot. The Parts page's Shopping List shows what its parts and materials cost to buy from the cheapest listings (on the world, data center or region you pick there). Only item numbers and world, data center or region names are sent. Prices are kept for 30 minutes. Items not sold on the market board (such as salvage) keep their vendor price.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: says the app asks it; the plugin says the plugin",
       "where": "renderer/settings.jsx:710"
     },
     {
       "side": "app",
-      "text": "Columns found in file:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:75"
-    },
-    {
-      "side": "app",
       "text": "Checking the connection and the database...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:831"
     },
     {
       "side": "app",
       "text": "Timing each database question behind Income and Summary...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:850"
     },
     {
       "side": "app",
       "text": "Income and Summary",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:852"
     },
     {
       "side": "app",
-      "text": "Note: this file has no column for",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:87"
-    },
-    {
-      "side": "app",
       "text": "Speed Check",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:871"
     },
     {
       "side": "app",
       "text": "If tabs are slow to load, this finds out why: how long reaching the database takes, how the app finds your characters, what else the database is busy with, and how long each tab takes. It only reads, and takes up to a minute.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:872"
     },
     {
       "side": "app",
       "text": "Run speed check",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:876"
     },
     {
       "side": "app",
       "text": "Couldn't copy: try again",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:877"
     },
     {
       "side": "app",
-      "text": "The speed check couldn't run:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "The speed check couldn't run",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:880"
     },
     {
       "side": "app",
       "text": "Time to load",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:887"
     },
     {
       "side": "app",
       "text": "couldn't load",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:890"
     },
     {
       "side": "app",
       "text": "Where Income and Summary spend their time",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:894"
     },
     {
       "side": "app",
       "text": "couldn't measure",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:898"
     },
     {
       "side": "app",
       "text": "questions to the database",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:898"
     },
     {
       "side": "app",
       "text": "Copy results includes the full detail.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:907"
     },
     {
       "side": "app",
-      "text": "Patch label (optional):",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:94"
-    },
-    {
-      "side": "app",
-      "text": "Failed to load the shopping list:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/shopping.jsx:312"
-    },
-    {
-      "side": "app",
       "text": "Needs the vendor list from the game data: check for game data updates in Settings → Data and apply them.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: the plugin always has the vendor list (it reads the game's files)",
       "where": "renderer/shopping.jsx:334"
     },
     {
       "side": "app",
-      "text": "Could not update the shopping list:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/shopping.jsx:349"
-    },
-    {
-      "side": "app",
       "text": "Tick parts off as you craft them; every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest, it leaves the list by itself. The materials below are for every part on the list, made or not.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: says who sees the ticks each side's way (\"here or in the app\", \"every game on this PC\")",
       "where": "renderer/shopping.jsx:361"
     },
     {
       "side": "app",
       "text": "Vendor prices need the vendor list from the game data: check for game data updates in Settings → Data and apply them.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: the plugin always has the vendor list (it reads the game's files)",
       "where": "renderer/shopping.jsx:369"
     },
     {
       "side": "app",
-      "text": "The app saves each sub's Next rank date every hour while it is open. The average counts dates worked out a day or more before the rank-up, early or late; a rank-up counts from when its voyage came back.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "The app saves each sub's Next rank date every hour while it's open. The average counts dates worked out a day or more before the rank-up, early or late; a rank-up counts from when its voyage came back.",
+      "why": "medium: the app saves while it's open, the plugin while a game shows the fleet",
       "where": "renderer/subs.jsx:279"
     },
     {
       "side": "app",
-      "text": "couldn't be loaded:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "couldn't be loaded",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/summary.jsx:147"
     },
     {
       "side": "app",
       "text": "needs a database update (see the banner at the top)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: the app's banner for an old database",
       "where": "renderer/summary.jsx:149"
     },
     {
       "side": "app",
+      "text": "venture done",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/summary.jsx:155"
+    },
+    {
+      "side": "app",
       "text": "(Settings → General → Warnings)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's Settings page path; the plugin's settings window differs",
       "where": "renderer/supplies.jsx:30"
     },
     {
       "side": "app",
       "text": "now lowest first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:410"
     },
     {
       "side": "app",
       "text": "now highest first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:410"
     },
     {
       "side": "app",
       "text": "Click to sort, drag to move",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:412"
     },
     {
       "side": "app",
       "text": "Click to sort",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:412"
     },
     {
       "side": "app",
       "text": "Width of",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:422"
     },
     {
       "side": "app",
       "text": "Left and Right arrows change it",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:422"
     },
     {
       "side": "app",
       "text": "Drag to resize",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
       "where": "renderer/tables.jsx:426"
     },
     {
       "side": "app",
       "text": "while the rest of its account is. Its data is as it was then. Untick it in the plugin and use × to remove it, or tick it again.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
       "where": "renderer/tables.jsx:620"
     },
     {
       "side": "app",
       "text": "once on the game that plays it. From then on, only the game a character last logged in on syncs it, so the old copy is left alone.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/tables.jsx:643"
     },
     {
       "side": "app",
       "text": "in AutoRetainer's settings, open Advanced → Character Synchronization and click Prune deleted characters (AutoRetainer asks for the JustBackup plugin first, so it can keep a backup).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/tables.jsx:647"
     },
     {
       "side": "app",
       "text": "stopped switching for 3 days.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the plugin",
       "where": "renderer/tables.jsx:658"
     },
     {
       "side": "app",
-      "text": "or spot two games syncing the same character. In each game's Fleet Companion plugin settings, fill in Account Label, for example with the account's name.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/tables.jsx:672"
-    },
-    {
-      "side": "app",
       "text": "unknown error",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's clipboard and save dialog errors",
       "where": "renderer/tables.jsx:814"
     },
     {
       "side": "app",
       "text": "Couldn't copy the table: click in the window and try again.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's clipboard and save dialog errors",
       "where": "renderer/tables.jsx:900"
     },
     {
       "side": "app",
-      "text": "Export this table to CSV",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/tables.jsx:908"
-    },
-    {
-      "side": "app",
-      "text": "Could not load trend data:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/trends.jsx:548"
-    },
-    {
-      "side": "app",
-      "text": "Time span",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/trends.jsx:578"
-    },
-    {
-      "side": "app",
-      "text": "Could not load this chart:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/trends.jsx:617"
-    },
-    {
-      "side": "app",
       "text": "Drag the bottom-right corner of the table to make it taller or shorter.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's table can be resized by dragging",
       "where": "renderer/trends.jsx:687"
     },
     {
       "side": "app",
       "text": "Unknown value",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app only: an error message for a bad value, not shown normally",
       "where": "renderer/trends.jsx:882"
     },
     {
       "side": "app",
       "text": "Show chart",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app opens a chart in the page; the plugin in its own view",
       "where": "renderer/trends.jsx:940"
     },
     {
       "side": "app",
       "text": "Trends for",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's chart title; the plugin's chart view has Back to Trends",
       "where": "renderer/trends.jsx:980"
     },
     {
@@ -1837,7 +1621,7 @@
     },
     {
       "side": "plugin",
-      "text": "Backup tools:",
+      "text": "Backup tools",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:80"
     },
@@ -1850,362 +1634,260 @@
     {
       "side": "plugin",
       "text": "it stopped",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: a background task that failed without a message",
       "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:103"
     },
     {
       "side": "plugin",
       "text": "The Build Finder needs the game's sub data, which couldn't be read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
       "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:153"
     },
     {
       "side": "plugin",
-      "text": "Leave out builds that reach the goals only by the lower of XIVStats' and Pepper's figures.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:227"
-    },
-    {
-      "side": "plugin",
-      "text": "Breakpoints: XIVStats, checked against Pepper's FFXIV Ship Guide. Every rank and part combination (10,000 builds a rank) is checked. Parts you own: fitted on a sub, or spare in a bag, a retainer or the FC chest.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:598"
-    },
-    {
-      "side": "plugin",
-      "text": "from the Build Finder",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:702"
-    },
-    {
-      "side": "plugin",
-      "text": "Put the sectors in the fastest order the build with the most range can fly.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:190"
-    },
-    {
-      "side": "plugin",
-      "text": "not read yet: every sector is allowed",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:206"
-    },
-    {
-      "side": "plugin",
-      "text": "Voyage · gil at market prices",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:426"
-    },
-    {
-      "side": "plugin",
-      "text": "Voyage · gil at vendor prices",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:426"
-    },
-    {
-      "side": "plugin",
-      "text": "Open this build and its route in Sub Calculator → Voyage Planner.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:493"
-    },
-    {
-      "side": "plugin",
-      "text": "This build is in Compare Builds: open it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:72"
-    },
-    {
-      "side": "plugin",
       "text": "Compare Builds needs the game's sub data, which couldn't be read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
       "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:91"
     },
     {
       "side": "plugin",
       "text": "Not connected to the database.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the plugin can run without a database (fleet file)",
       "where": "XIVFleetCompanion/Windows/MainWindow.Connections.cs:45"
     },
     {
       "side": "plugin",
       "text": "Live prices didn't arrive this time, vendor prices shown.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Connections.cs:86"
     },
     {
       "side": "plugin",
-      "text": "Needs attention",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1011"
-    },
-    {
-      "side": "plugin",
       "text": "Retainers without a venture",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1016"
     },
     {
       "side": "plugin",
       "text": "Subs and what needs attention every 30 seconds; characters, Free Companies and retainers every minute; the rest every 5 minutes.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the plugin's pages refresh on fixed times (asked: Auto-Refresh)",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1021"
     },
     {
       "side": "plugin",
-      "text": "d MMM HH:mm",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1110"
-    },
-    {
-      "side": "plugin",
       "text": "Below the low-ceruleum warning of",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds this hover from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1172"
     },
     {
       "side": "plugin",
       "text": "Ceruleum / day",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds these column names from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1174"
     },
     {
       "side": "plugin",
       "text": "Ceruleum: days left",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds these column names from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1175"
     },
     {
       "side": "plugin",
       "text": "Buy ceruleum",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds these column names from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1176"
     },
     {
       "side": "plugin",
       "text": "Below the low-repair-kit warning of",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds this hover from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1181"
     },
     {
       "side": "plugin",
       "text": "Repair kits / day",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds these column names from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1183"
     },
     {
       "side": "plugin",
       "text": "Repair kits: days left",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds these column names from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1184"
     },
     {
       "side": "plugin",
       "text": "Buy repair kits",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app builds these column names from a template",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1185"
     },
     {
       "side": "plugin",
-      "text": "Ceruleum from FC Credits couldn't be read:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Ceruleum from FC Credits couldn't be read",
+      "why": "plugin only: the plugin reads FC Credits on their own; in the app the whole page fails",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1203"
     },
     {
       "side": "plugin",
-      "text": "What one Magitek repair material (repair kit) costs you, in gil: for the cost of what to buy, Fight Club's gil a day after repairs and the Voyage Planner's repairs.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1252"
-    },
-    {
-      "side": "plugin",
-      "text": "ddd, MMM d, HH:mm",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1362"
-    },
-    {
-      "side": "plugin",
       "text": "Something needs a look",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:307"
     },
     {
       "side": "plugin",
       "text": "Not syncing",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:314"
     },
     {
       "side": "plugin",
       "text": "Syncing is off",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:329"
     },
     {
       "side": "plugin",
       "text": "Turn syncing on in Settings.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:333"
     },
     {
       "side": "plugin",
       "text": "This PC syncs every",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:334"
     },
     {
       "side": "plugin",
-      "text": "by CrownedPandaXIV. Thanks to kawaii, NightmareXIV and the Puni.sh team (AutoRetainer), Critical_Impact (Allagan Tools), erdelf (FC Tracker) and Infi (Submarine Tracker) for their plugins.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:390"
+      "text": "by CrownedPandaXIV.",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:395"
     },
     {
       "side": "plugin",
       "text": "not running (optional)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:418"
     },
     {
       "side": "plugin",
-      "text": "Sync interval:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "and right after a character logs out",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:424"
     },
     {
       "side": "plugin",
-      "text": "and right after a character logs out",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Sync interval",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:424"
     },
     {
       "side": "plugin",
       "text": "Goes through every character and shows what AutoRetainer, Allagan Tools and FC Tracker have for it, without writing anything (also /xivfleet check).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:431"
     },
     {
       "side": "plugin",
       "text": "Fleet Companion Status",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:438"
     },
     {
       "side": "plugin",
       "text": "Sync this game's fleet",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:443"
     },
     {
       "side": "plugin",
       "text": "Last sync: never",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:451"
     },
     {
       "side": "plugin",
       "text": "last played in another game, so that game syncs",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:456"
     },
     {
       "side": "plugin",
       "text": "Another game on this PC also syncs with no Account Label. Give each game its own Account Label in Settings (for example, the account's name), or they keep overwriting each other's status.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:481"
     },
     {
       "side": "plugin",
       "text": "Another game on this PC also syncs as \"",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:482"
     },
     {
       "side": "plugin",
       "text": "\". Give each game its own Account Label in Settings, or they keep overwriting each other's status.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:482"
     },
     {
       "side": "plugin",
       "text": "More than one game syncs this fleet: give this one an Account Label in Settings (for example, the account's name), so they can be told apart.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:488"
     },
     {
       "side": "plugin",
       "text": "Fleet data: not chosen yet (open the Summary to choose)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:497"
     },
     {
       "side": "plugin",
       "text": "Database: set up",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:500"
     },
     {
       "side": "plugin",
       "text": "Database: not set up yet (open the settings)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:500"
     },
     {
       "side": "plugin",
       "text": "AutoRetainer: running",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:502"
     },
     {
       "side": "plugin",
       "text": "AutoRetainer: not running",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:502"
     },
     {
       "side": "plugin",
       "text": "Allagan Tools: running",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:503"
     },
     {
       "side": "plugin",
       "text": "Allagan Tools: not running",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:503"
     },
     {
       "side": "plugin",
       "text": "XIV Fleet Companion v",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:51"
     },
     {
       "side": "plugin",
       "text": "Test Database Connection",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:513"
-    },
-    {
-      "side": "plugin",
-      "text": "None back",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:842"
-    },
-    {
-      "side": "plugin",
-      "text": "No ventures done",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:881"
-    },
-    {
-      "side": "plugin",
-      "text": "No venture rewards recorded yet (AutoRetainer: \"Record statistics\")",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:890"
-    },
-    {
-      "side": "plugin",
-      "text": "Nobody low",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:925"
     },
     {
       "side": "plugin",
@@ -2461,7 +2143,7 @@
     },
     {
       "side": "plugin",
-      "text": "Fleet data:",
+      "text": "Fleet data",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:387"
     },
@@ -2473,39 +2155,27 @@
     },
     {
       "side": "plugin",
-      "text": "PostgreSQL here:",
+      "text": "PostgreSQL here",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:389"
     },
     {
       "side": "plugin",
-      "text": "Tailscale here:",
+      "text": "Tailscale here",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:389"
     },
     {
       "side": "plugin",
-      "text": "Last sync:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:391"
-    },
-    {
-      "side": "plugin",
-      "text": "Sync problem:",
+      "text": "Sync problem",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:392"
     },
     {
       "side": "plugin",
-      "text": "Sync warning:",
+      "text": "Sync warning",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:392"
-    },
-    {
-      "side": "plugin",
-      "text": "Database version:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:393"
     },
     {
       "side": "plugin",
@@ -2539,7 +2209,7 @@
     },
     {
       "side": "plugin",
-      "text": "Windows could not remove the scheduled task:",
+      "text": "Windows could not remove the scheduled task",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:480"
     },
@@ -2558,548 +2228,314 @@
     {
       "side": "plugin",
       "text": "The Sub Rules can't be shown until the database is up to date: the plugin updates it at its next sync.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the plugin reads the rules with the parts, from a newer database",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:113"
     },
     {
       "side": "plugin",
       "text": "Move characters up or down, then save. The order is the Character Roster's everywhere",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:280"
     },
     {
       "side": "plugin",
       "text": "in the game and the app.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:280"
     },
     {
       "side": "plugin",
       "text": "Save order",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:283"
     },
     {
       "side": "plugin",
       "text": "To top",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:321"
     },
     {
       "side": "plugin",
-      "text": "days counts as unsold for a while",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:342"
-    },
-    {
-      "side": "plugin",
       "text": "Remove this PC from the list (a PC no longer used, or renamed) This removes the PC's row and its last \"Check what I can see\" result. Characters and their data stay. If the plugin still runs there, the PC comes back at its next sync.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's remove popups; the app confirms in the row",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:435"
     },
     {
       "side": "plugin",
       "text": "This removes the character and what is stored for it: subs, retainers (and their market listings), inventory and Free Company details. Its chart history and venture rewards are kept but don't show. If the plugin still syncs it, it comes back at the next sync (with its chart history), so untick it in the plugin's Characters list first.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's popup text; the app confirms in the row",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:460"
     },
     {
       "side": "plugin",
       "text": "Can't be undone. If a game still syncs this character, it comes back at the next sync.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's remove popups; the app confirms in the row",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:473"
     },
     {
       "side": "plugin",
-      "text": "every PC sees it (in the app too).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:512"
-    },
-    {
-      "side": "plugin",
       "text": "every game on this PC sees it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: says who sees the ticks each side's way (\"here or in the app\", \"every game on this PC\")",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:512"
-    },
-    {
-      "side": "plugin",
-      "text": "Leave out gear being worn by the characters and their retainers.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:122"
     },
     {
       "side": "plugin",
       "text": "Choose characters",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin picks from a ticked list; the app with chips",
       "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:131"
     },
     {
       "side": "plugin",
       "text": "Choose Free Companies",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin picks from a ticked list; the app with chips",
       "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:175"
     },
     {
       "side": "plugin",
-      "text": "Reading...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:205"
-    },
-    {
-      "side": "plugin",
       "text": "NOT money",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: part of a query, not shown",
       "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:275"
     },
     {
       "side": "plugin",
-      "text": "Plan as if every sector were discovered: how long it takes once the Free Company has found them.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Levelling.cs:103"
-    },
-    {
-      "side": "plugin",
-      "text": "Stop starting from this sub; the build stays as it is.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Levelling.cs:224"
-    },
-    {
-      "side": "plugin",
-      "text": "Open this stage's build and route in Sub Calculator → Voyage Planner.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Levelling.cs:520"
-    },
-    {
-      "side": "plugin",
       "text": "The Levelling Plan needs the game's sub data, which couldn't be read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
       "where": "XIVFleetCompanion/Windows/MainWindow.Levelling.cs:82"
     },
     {
       "side": "plugin",
       "text": "Change order",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:174"
     },
     {
       "side": "plugin",
       "text": "Move characters up or down in the Character Roster order (used everywhere",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:175"
     },
     {
       "side": "plugin",
       "text": "in the game and the app).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:175"
     },
     {
       "side": "plugin",
-      "text": "Allagan Tools hasn't seen this retainer's items yet: open it at a summoning bell on a PC running the plugin.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:210"
-    },
-    {
-      "side": "plugin",
       "text": "Which retainer",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: ImGui fold title; the app's fold uses the warning line as its summary",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:265"
     },
     {
       "side": "plugin",
       "text": "Click for gear suggestions.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: ImGui shows gear suggestions on hover/click differently",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:306"
     },
     {
       "side": "plugin",
       "text": "Hover a slot's status for gear suggestions.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: ImGui shows gear suggestions on hover/click differently",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:313"
     },
     {
       "side": "plugin",
       "text": "in another game on this PC",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the Just this PC mode",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:376"
     },
     {
       "side": "plugin",
-      "text": "AutoRetainer's venture statistics found: what each retainer's ventures brought back (only with retainers)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:405"
-    },
-    {
-      "side": "plugin",
       "text": "Each game on this PC that syncs, per account label, as of its last sync.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the Just this PC mode",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:425"
     },
     {
       "side": "plugin",
       "text": "\"Check what I can see\" (/xivfleet check) on a PC also shows its result here. A PC no longer used can be removed with the Remove button beside it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app says 'The plugin's'; the plugin also covers 'Just this PC'",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:426"
     },
     {
       "side": "plugin",
-      "text": "no account label, so Fleet Companion can't tell which account",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:474"
-    },
-    {
-      "side": "plugin",
       "text": "is still on. A PC that's no longer used can be removed with the Remove button beside it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:490"
     },
     {
       "side": "plugin",
       "text": "1. Log in as",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the plugin numbers the steps; the app lists them",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:530"
     },
     {
       "side": "plugin",
       "text": "2. If you'd rather not wait, tidy AutoRetainer on the game that doesn't play",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the plugin numbers the steps; the app lists them",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:532"
     },
     {
       "side": "plugin",
       "text": "while the rest of its account is. Its data is as it was then. Untick it in the plugin and use Remove to remove it, or tick it again.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:95"
     },
     {
       "side": "plugin",
       "text": "market / day",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:173"
     },
     {
       "side": "plugin",
       "text": "0 characters compared",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:234"
     },
     {
       "side": "plugin",
       "text": "Repairs: repair kits used at",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:241"
     },
     {
       "side": "plugin",
-      "text": "Repairs: repair kits used (set the repair kit price on the Supplies page",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:242"
+      "text": "gil each.",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:263"
     },
     {
       "side": "plugin",
-      "text": "(here or in the app)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:242"
-    },
-    {
-      "side": "plugin",
-      "text": "to count them).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:242"
+      "text": "Repairs: repair kits used (set the repair kit price on the Supplies page to count them).",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:263"
     },
     {
       "side": "plugin",
       "text": "market / voyage",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:320"
     },
     {
       "side": "plugin",
       "text": "Working out...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the plugin works the numbers out in the background",
       "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:351"
     },
     {
       "side": "plugin",
-      "text": "Also the parts of each sub's next build due within that many days (the Subs page's Next build), after what's needed now, soonest first.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:120"
-    },
-    {
-      "side": "plugin",
-      "text": "Look ahead needs the routes:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Reading the routes...",
+      "why": "plugin only: the plugin works Look ahead out itself and waits for the routes",
       "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:121"
     },
     {
       "side": "plugin",
-      "text": "Reading the routes...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Look ahead needs the routes",
+      "why": "plugin only: the plugin works Look ahead out itself and waits for the routes",
       "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:121"
     },
     {
       "side": "plugin",
       "text": "or in the app",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: names the other side (\"or in the plugin\" / \"or in the app\")",
       "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:130"
     },
     {
       "side": "plugin",
-      "text": "ddd, MMM d",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:69"
-    },
-    {
-      "side": "plugin",
       "text": "The Voyage Planner needs the game's sub data, which couldn't be read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
       "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:339"
     },
     {
       "side": "plugin",
-      "text": "Stop starting from this sub; the build and route stay as they are.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:351"
-    },
-    {
-      "side": "plugin",
-      "text": "from the Voyage Planner",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:388"
-    },
-    {
-      "side": "plugin",
-      "text": "of 5 sectors)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:393"
-    },
-    {
-      "side": "plugin",
       "text": "Reading Universalis's list...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin fetches Universalis's list of worlds when the Voyage Planner opens; the app has it from the start",
       "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:551"
-    },
-    {
-      "side": "plugin",
-      "text": "Universalis's list couldn't be read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:551"
-    },
-    {
-      "side": "plugin",
-      "text": "checked against Pepper's FFXIV Ship Guide. Range, voyage time and wear as Submarine Tracker works them out. Expected loot counts a breakpoint only when both sources agree it's met. Bonus experience as Pepper's guide gives it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:704"
-    },
-    {
-      "side": "plugin",
-      "text": "Routes: every set of up to 5 sectors, each in the fastest order the sub's range allows. Loot and breakpoints: XIVStats, checked against Pepper's FFXIV Ship Guide; what opens what: XIVStats; unlock odds: Pepper's guide.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:109"
-    },
-    {
-      "side": "plugin",
-      "text": "most gil a day first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:280"
-    },
-    {
-      "side": "plugin",
-      "text": "most of the item a day first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:280"
-    },
-    {
-      "side": "plugin",
-      "text": "best experience an hour first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:280"
-    },
-    {
-      "side": "plugin",
-      "text": "Sectors discovered but not explored yet: this voyage explores them.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:450"
-    },
-    {
-      "side": "plugin",
-      "text": "Open this build and route in Sub Calculator → Voyage Planner.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:493"
-    },
-    {
-      "side": "plugin",
-      "text": "Opens from a sector on the map before, by chance.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:591"
     },
     {
       "side": "plugin",
       "text": "The Route Finder needs the game's sub data, which couldn't be read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
       "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:87"
     },
     {
       "side": "plugin",
-      "text": "MMM d HH:mm",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:187"
-    },
-    {
-      "side": "plugin",
-      "text": "The app saves each sub's Next rank date every hour while it's open.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:190"
-    },
-    {
-      "side": "plugin",
       "text": "The plugin saves each sub's Next rank date every hour while a game shows the fleet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the app saves while it's open, the plugin while a game shows the fleet",
       "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:190"
     },
     {
       "side": "plugin",
       "text": "here or in the app).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: names the other side (\"here or in the plugin\" / \"here or in the app\")",
       "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:195"
     },
     {
       "side": "plugin",
-      "text": "ddd MMM d, HH:mm",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:81"
-    },
-    {
-      "side": "plugin",
-      "text": "Save warnings",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:114"
-    },
-    {
-      "side": "plugin",
       "text": "the Warnings",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's edit line name, file dialog and fleet-file wording",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:117"
     },
     {
       "side": "plugin",
-      "text": "Undo changes",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:122"
-    },
-    {
-      "side": "plugin",
       "text": "Saved in the database, for the app too.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's edit line name, file dialog and fleet-file wording",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:148"
     },
     {
       "side": "plugin",
-      "text": "Choose Fight Club's spreadsheet (.xlsx)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:157"
-    },
-    {
-      "side": "plugin",
-      "text": "Reading the file...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:187"
-    },
-    {
-      "side": "plugin",
-      "text": "Columns found in the file:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:195"
-    },
-    {
-      "side": "plugin",
-      "text": "This file has no column for",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:202"
-    },
-    {
-      "side": "plugin",
-      "text": "rows will be imported. This replaces all the Fight Club data there is now. Rows with a problem start unticked.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:208"
-    },
-    {
-      "side": "plugin",
-      "text": "the Fight Club data",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:253"
-    },
-    {
-      "side": "plugin",
       "text": "Shared with the app",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:34"
     },
     {
       "side": "plugin",
       "text": "Fleet settings",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:34"
     },
     {
       "side": "plugin",
       "text": "Saved in the database: the app and every PC's plugin use the same.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:35"
     },
     {
       "side": "plugin",
       "text": "Saved in the fleet file: every game on this PC uses the same.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:35"
     },
     {
       "side": "plugin",
-      "text": "with a class. Showing:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "with a class. Showing",
+      "why": "same: built from a template in the app / says the plugin asks it",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:69"
     },
     {
       "side": "plugin",
       "text": "Universalis (universalis.app) collects market board prices from players. With this on, the plugin asks it for the listings and the last week's sales of each item on the character's home world, data center and region. The market price is the cheapest listing, skipping a lone listing far below the others and checked against those sales. It's shown next to the vendor prices: the market value of loot and venture rewards on the Income page, which of your listings someone sells cheaper on the Gil & Market page, and the Sub Calculator's loot. The Parts page's Shopping List shows what its parts and materials cost to buy from the cheapest listings (on the world, data center or region you pick there). Only item numbers and world, data center or region names are sent. Prices are kept for 30 minutes. Items not sold on the market board (such as salvage) keep their vendor price.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app / says the plugin asks it",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:83"
     },
     {
       "side": "plugin",
       "text": "gil for those, from the cheapest listing up. The other",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: the app's gil text comes from a helper",
       "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:128"
     },
     {
       "side": "plugin",
       "text": "Reading what the fleet holds...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the plugin reads what's held before working the list out itself",
       "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:351"
     },
     {
       "side": "plugin",
-      "text": "Updating (asking Universalis)...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:399"
-    },
-    {
-      "side": "plugin",
-      "text": "In-between items, in the order to make them.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:422"
-    },
-    {
-      "side": "plugin",
       "text": "The crafting data couldn't be read from the game's files.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "plugin only: the plugin reads the game's own files",
       "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:56"
-    },
-    {
-      "side": "plugin",
-      "text": "Could not work out the shopping list:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:74"
     },
     {
       "side": "plugin",
@@ -3133,7 +2569,7 @@
     },
     {
       "side": "plugin",
-      "text": "The last backup didn't work:",
+      "text": "The last backup didn't work",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:151"
     },
@@ -3145,7 +2581,7 @@
     },
     {
       "side": "plugin",
-      "text": "Couldn't back up:",
+      "text": "Couldn't back up",
       "why": "backlog: found by the first run (December 2026), not yet decided",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:170"
     },
@@ -3307,57 +2743,27 @@
     },
     {
       "side": "plugin",
-      "text": "MMM d, yyyy, HH:mm",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:106"
-    },
-    {
-      "side": "plugin",
-      "text": "MMM yyyy",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:114"
-    },
-    {
-      "side": "plugin",
-      "text": "Reading what's been recorded...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:325"
-    },
-    {
-      "side": "plugin",
-      "text": "Could not chart this:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "text": "Could not chart this",
+      "why": "plugin only: an ImGui plot error",
       "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:406"
     },
     {
       "side": "plugin",
-      "text": "Could not read this chart:",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:416"
-    },
-    {
-      "side": "plugin",
       "text": "Back to Trends",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's chart view replaces the page",
       "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:612"
     },
     {
       "side": "plugin",
       "text": "Trends, last 30 days",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:654"
     },
     {
       "side": "plugin",
       "text": "Copy this table, or save it as a CSV file for Excel or Google Sheets.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the plugin's Export button hover; the app opens the menu by right-click",
       "where": "XIVFleetCompanion/Windows/Ui.cs:213"
-    },
-    {
-      "side": "plugin",
-      "text": "Export to CSV",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/Ui.cs:227"
     }
   ]
 }

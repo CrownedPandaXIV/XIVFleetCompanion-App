@@ -116,6 +116,8 @@ const trendIsGil = (key) => key === 'gil' || key === 'salvage_value';
 
 const trendSigned = (n) => (n === null || n === undefined ? '—' : `${n > 0 ? '+' : ''}${trendFullNumber(n)}`);
 const trendTone = (n) => (n > 0 ? 'tone-good' : n < 0 ? 'tone-warn' : undefined);
+// "—" (nothing recorded) dimmed, as the plugin's.
+const trendDim = (n) => (n === null || n === undefined ? 'dim' : undefined);
 
 // Under a chart of several lines: each one's value now, its change over the span (and its share of the start), a day on
 // average, and its lowest and highest (as the plugin's).
@@ -131,12 +133,12 @@ function TrendStatsTable({ metricKey, timestamps, series }) {
           return (
             <tr key={i}>
               <td><span className="trend-key" style={{ background: s.color }} /> {s.name}</td>
-              <td>{trendFullNumber(st.current)}</td>
-              <td className={trendTone(st.change)}>{trendSigned(st.change)}</td>
-              <td className={trendTone(st.change)}>{st.percent === null ? '—' : `${st.percent > 0 ? '+' : ''}${st.percent.toFixed(1)}%`}</td>
-              <td>{trendSigned(trendRate(metricKey, st))}</td>
-              <td>{trendFullNumber(st.low)}</td>
-              <td>{trendFullNumber(st.high)}</td>
+              <td className={trendDim(st.current)}>{trendFullNumber(st.current)}</td>
+              <td className={trendDim(st.change) || trendTone(st.change)}>{trendSigned(st.change)}</td>
+              <td className={trendDim(st.percent) || trendTone(st.change)}>{st.percent === null ? '—' : `${st.percent > 0 ? '+' : ''}${st.percent.toFixed(1)}%`}</td>
+              <td className={trendDim(trendRate(metricKey, st))}>{trendSigned(trendRate(metricKey, st))}</td>
+              <td className={trendDim(st.low)}>{trendFullNumber(st.low)}</td>
+              <td className={trendDim(st.high)}>{trendFullNumber(st.high)}</td>
             </tr>
           );
         })}
@@ -545,7 +547,7 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result, resultMatches, scope, selection, meta]);
 
-  if (metaError) return <div className="status">Could not load trend data: {metaError}</div>;
+  if (metaError) return <div className="status">Failed to load: {metaError}</div>;
   if (!meta) return <div className="status">Loading...</div>;
 
   const hasData = chartSeries.some((s) => s.values.some((v) => v !== null));
@@ -630,7 +632,7 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
             return (
               <div className="trend-summary">
                 <div>
-                  <div className="trend-summary-label">Current</div>
+                  <div className="trend-summary-label">Now</div>
                   <div className={`trend-summary-value ${trendIsGil(metric.key) ? 'gil' : ''}`}>{trendFullNumber(now)}</div>
                 </div>
                 <div>
@@ -638,7 +640,7 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
                   <div className="trend-summary-value">
                     {change === null ? '—' : `${change > 0 ? '+' : ''}${trendFullNumber(change)}`}
                     {change !== null && start !== 0 && (
-                      <span className="trend-summary-sub"> ({change > 0 ? '+' : ''}{((change / Math.abs(start)) * 100).toFixed(1)}%)</span>
+                      <span className={`trend-summary-sub ${trendTone(change) || ''}`}> ({change > 0 ? '+' : ''}{((change / Math.abs(start)) * 100).toFixed(1)}%)</span>
                     )}
                   </div>
                 </div>

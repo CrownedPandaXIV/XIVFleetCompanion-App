@@ -57,7 +57,7 @@ const READY_SUB_COLUMN_DEFS = [
 
 const LOW_SUPPLY_COLUMN_DEFS = [
   { key: 'character', label: 'Character', locked: true, cell: (w) => <CharacterName name={w.character_name} world={w.world} />, sort: (w) => w.character_name },
-  { key: 'account', label: 'Account', cell: (w) => w.account_label, sort: (w) => w.account_label },
+  { key: 'account', label: 'Account', cell: (w) => w.account_label || '—', sort: (w) => w.account_label },
   { key: 'repair_kits', label: 'Repair kits', cellStyle: (w) => ({ color: w.low_repair ? 'var(--danger)' : undefined }), cell: (w) => w.repair_kits, sort: (w) => w.repair_kits },
   { key: 'ceruleum', label: 'Ceruleum', cellStyle: (w) => ({ color: w.low_ceruleum ? 'var(--danger)' : undefined }), cell: (w) => w.ceruleum, sort: (w) => w.ceruleum },
 ];
@@ -158,7 +158,8 @@ function RetainersBox({ data, ventures, market, onNavigate }) {
       <div className="retainers-away">{data.away.toLocaleString()} out, {data.soon.toLocaleString()} back within an hour</div>
       {data.idle.length > 0 && <div className="retainers-idle tone-warn">{data.idle.length.toLocaleString()} without a venture</div>}
       <div className="retainers-income">
-        {v && v.ventureTotals ? (
+        {v && v.ventureTotals && v.ventureTotals.rewards === 0 ? <span className="dim">No venture rewards recorded yet (AutoRetainer: "Record statistics")</span>
+          : v && v.ventureTotals ? (
           <>
             <span title={`The last ${v.windowDays} days of venture rewards, at what a vendor pays (Income page).`}>
               Ventures: <span className="gil">{summaryGil(v.ventureTotals.perDay)}</span> a day

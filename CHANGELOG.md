@@ -3,6 +3,25 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.12 - 2026-12-11
+
+### Changed
+- **Matched to the plugin across every page (parity review):** where the two said or showed something differently,
+  both now use the clearer of the two. In the app:
+  - Dates and times everywhere in one short form (as the plugin's).
+  - Subs: "—" and "Max rank" dimmed; the rank shows how far it is to the next. Supplies: only "No characters with subs
+    built yet." when there are none. Salvage: the Total row counts the pieces. Sub Rules: an unsaved row shows Cancel.
+    Shopping List: "Updating (asking Universalis)...".
+  - Income: Loot per Voyage characters with their world; "—" dimmed where nothing is expected.
+  - Summary: says when no venture rewards are recorded yet (AutoRetainer: "Record statistics").
+  - Character Roster: "· N characters · synced by X", Account in the name's hover, Last synced as "N ago".
+  - Retainers and Free Company Directory: counts in the band. PCs: Columns at the top, problems in a hover.
+  - Inventory: one Filter box (item, owner, where), owners with their world.
+  - Trends: "Now", the change coloured, "Failed to load:".
+  - Right-click a table: "Copy table" then "Export to CSV".
+  - Settings: Warnings get Undo changes; Connections in Use says "Checking..."; Fight Club import reads "Reading the
+    file...", shows the file name, a "Problem" column, Gil/Hr with separators, and "Import N routes" then Cancel.
+
 ## 1.13.11 - 2026-12-10
 
 ### Changed

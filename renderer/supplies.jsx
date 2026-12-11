@@ -53,7 +53,7 @@ function supplyColumnDefs(metric, label) {
 const SUPPLY_COLUMN_DEFS = [
   {
     key: 'character', label: 'Character', locked: true, sort: (r) => r.name,
-    td: (r) => <td title={`Account: ${r.account_label || 'none'}${r.last_synced_at ? `\nLast synced ${new Date(r.last_synced_at).toLocaleString()}` : ''}`}><CharacterName name={r.name} world={r.world} /></td>,
+    td: (r) => <td title={`Account: ${r.account_label || 'none'}${r.last_synced_at ? `\nLast synced ${whenText(r.last_synced_at)}` : ''}`}><CharacterName name={r.name} world={r.world} /></td>,
   },
   ...supplyColumnDefs('ceruleum', 'Ceruleum'),
   ...supplyColumnDefs('repair_kits', 'Repair kits'),
@@ -74,16 +74,16 @@ const FC_CREDIT_ACCOUNT_COLUMN_DEFS = [
   { key: 'tanks', label: 'Tanks they buy', cell: (a) => creditNumber(a.tanks), sort: (a) => a.tanks },
   { key: 'held', label: 'Ceruleum held', cell: (a) => creditNumber(a.held), sort: (a) => a.held },
   { key: 'chest', label: 'In FC chests', cell: (a) => creditNumber(a.chest), sort: (a) => a.chest },
-  { key: 'per_day', label: 'Use per day', cell: (a) => supplyPerDayText(a.perDay), sort: (a) => a.perDay },
+  { key: 'per_day', label: 'Use per day', cell: (a) => (a.perDay === null || a.perDay === undefined ? <span className="dim">—</span> : supplyPerDayText(a.perDay)), sort: (a) => a.perDay },
   { key: 'days', label: 'Tanks last', td: (a) => <td className={a.days === null || a.days === undefined ? 'dim' : supplyDaysAlert(a.days) || undefined}>{creditDaysText(a.days)}</td>, sort: (a) => creditDaysSort(a.days) },
 ];
 const FC_CREDIT_FC_COLUMN_DEFS = [
-  { key: 'fc', label: 'Free Company', locked: true, cell: (fc) => <>{fc.fc_name ? <span className="fc-name">{fc.fc_name}</span> : '—'}<WorldAfter world={fc.fc_world} /></>, sort: (fc) => fc.fc_name },
+  { key: 'fc', label: 'Free Company', locked: true, cell: (fc) => <>{fc.fc_name ? <span className="fc-name">{fc.fc_name}</span> : <span className="dim">—</span>}<WorldAfter world={fc.fc_world} /></>, sort: (fc) => fc.fc_name },
   { key: 'account', label: 'Account', cell: (fc) => fc.account_label, sort: (fc) => fc.account_label },
   { key: 'credits', label: 'Credits', cell: (fc) => creditNumber(fc.credits), sort: (fc) => fc.credits },
   { key: 'tanks', label: 'Tanks they buy', cell: (fc) => creditNumber(fc.tanks), sort: (fc) => fc.tanks },
   { key: 'chest', label: 'In FC chest', cell: (fc) => creditNumber(fc.chest), sort: (fc) => fc.chest },
-  { key: 'per_day', label: "Members' use per day", cell: (fc) => supplyPerDayText(fc.perDay), sort: (fc) => fc.perDay },
+  { key: 'per_day', label: "Members' use per day", cell: (fc) => (fc.perDay === null || fc.perDay === undefined ? <span className="dim">—</span> : supplyPerDayText(fc.perDay)), sort: (fc) => fc.perDay },
   { key: 'days', label: 'Tanks last', td: (fc) => <td className={fc.days === null || fc.days === undefined ? 'dim' : supplyDaysAlert(fc.days) || undefined}>{creditDaysText(fc.days)}</td>, sort: (fc) => creditDaysSort(fc.days) },
 ];
 const FC_CREDIT_DUPLICATE_EXTRAS = ['x_account', 'x_chest_ceruleum'];
@@ -230,7 +230,7 @@ function SuppliesView({ refreshKey }) {
             onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} />
           {' '}days
         </label>
-        <label title="What one Magitek repair material (repair kit) costs you, in gil: for the cost of what to buy, Fight Club's gil a day after repairs and the Voyage Planner's repairs">
+        <label title="What one Magitek repair material (repair kit) costs you, in gil: for the cost of what to buy, Fight Club's gil a day after repairs and the Voyage Planner's repairs.">
           Repair kit price{' '}
           <input type="number" min={0} value={kitInput} placeholder="e.g. 2000" style={{ width: '80px' }}
             onChange={(e) => setKitInput(e.target.value)} onFocus={() => { typingKit.current = true; }}
@@ -250,7 +250,8 @@ function SuppliesView({ refreshKey }) {
       </div>
       <UpdatedLine at={loadedAt} />
 
-      <div className="supplies-summary">
+      {rows.length === 0 && <div className="status">No characters with subs built yet.</div>}
+      {rows.length > 0 && <div className="supplies-summary">
         <div className="account-group supply-card">
           <div className="supply-card-label">Fleet use per day</div>
           <div className="supply-card-value">{supplyPerDayText(t.ceruleumPerDay)} ceruleum · {supplyPerDayText(t.repairKitsPerDay)} repair kits</div>
@@ -271,15 +272,14 @@ function SuppliesView({ refreshKey }) {
             {soonest ? `${soonest.r.name}: ${soonest.what} in ${supplyDaysText(soonest.days).toLowerCase()}` : 'Nothing is running out'}
           </div>
         </div>
-      </div>
+      </div>}
 
-      <div className="supplies-note">
+      {rows.length > 0 && <div className="supplies-note">
         Use per day is every drop in the count over the last {data.windowDays} days (restocks are ignored), as of each
         character's last sync. Days left: what the character holds now at that rate (hover for the date).
         {data.withoutSubs ? ` ${data.withoutSubs} character${data.withoutSubs === 1 ? '' : 's'} with no subs built ${data.withoutSubs === 1 ? 'is' : 'are'} left out.` : ''}
-      </div>
+      </div>}
 
-      {rows.length === 0 && <div className="status">No characters with subs built yet.</div>}
       {/* One table per account under its heading, as Subs and the plugin's account bands; one table while sorted. */}
       {rows.length > 0 && !supplySort.sortColumn && groupByAccountEnabled && groupByAccount(rows).map((group) => (
         <div key={group.label} className="account-group">

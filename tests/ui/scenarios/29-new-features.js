@@ -54,7 +54,7 @@ module.exports = async (t) => {
   const lootRow = await ev(`(() => { const tr = [...document.querySelectorAll('.loot-subs tbody tr')].find(r => r.children[1].innerText.trim() === ${JSON.stringify(pick.sub_name)});
     return tr ? [...tr.children].map(td => td.innerText.trim()) : null; })()`);
   // Voyage 1: 3 x 22500 (8,000) + 1 x 22505 (28,500); voyage 2: 2 x 22507 (34,500) = 52,500 + 69,000.
-  check(lootRow && lootRow[0] === pick.name && lootRow[3] === '2' && lootRow[4] === (121500 / 2).toLocaleString(),
+  check(lootRow && lootRow[0].startsWith(pick.name) && lootRow[3] === '2' && lootRow[4] === (121500 / 2).toLocaleString(),
     'a sub\'s voyages, with its character and gil per voyage: ' + JSON.stringify(lootRow));
   check(await ev(`[...document.querySelectorAll('.loot-routes tbody tr')].some(r => r.children[0].innerText.trim() !== '')`), 'the routes taken are listed');
   const lootGroups = await ev(`[...document.querySelectorAll('.income-loot > .account-group > h2')].map(h => h.innerText.trim())`);
@@ -88,14 +88,14 @@ module.exports = async (t) => {
   check(stale.length === 1 && stale[0][1] === '3' && stale[0][3] === '8,000' && stale[0][5] === '10 days' && stale[0][6] === pick.retainer_name,
     'only the listing up for 7+ days is listed, with its vendor price, age and retainer: ' + JSON.stringify(stale));
 
-  // Right-click any table: Copy table and Export this table to CSV.
+  // Right-click any table: Copy table and Export to CSV.
   const rows = await ev(`tableToRows(document.querySelector('.market-accounts'))`);
   check(JSON.stringify(rows[0]) === JSON.stringify(['Account', 'Characters', 'Character gil', 'Retainers', 'Retainer gil', 'Total']) && rows.length > 1,
     'a table is read row by row for the export: ' + JSON.stringify(rows.slice(0, 2)));
   check(await ev(`tableTitle(document.querySelector('.market-stale'))`) === 'Gil & Market - Listings Unsold for a While', 'the export is named after the tab and the table\'s heading');
   await ev(`document.querySelector('.market-accounts td').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 200, clientY: 200 }))`);
   await waitFor(`!!document.querySelector('.table-menu')`, 'the table menu');
-  check(JSON.stringify(await ev(`[...document.querySelectorAll('.table-menu button')].map(b => b.innerText)`)) === JSON.stringify(['Export this table to CSV', 'Copy table']),
+  check(JSON.stringify(await ev(`[...document.querySelectorAll('.table-menu button')].map(b => b.innerText)`)) === JSON.stringify(['Copy table', 'Export to CSV']),
     'right-clicking a table offers Export to CSV and Copy');
   await shot('table-menu');
   await ev(`document.body.click()`);

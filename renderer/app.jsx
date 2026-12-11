@@ -128,7 +128,7 @@ function SidebarSync({ rows, folded }) {
   const elsewhere = rows.reduce((n, r) => n + (Number(r.characters_elsewhere) || 0), 0);
   const line = last ? `Synced ${formatAge(now - last)}${problems.length ? ', partly' : ''}` : 'Not synced yet';
   const tone = problems.length ? 'tone-warn' : last ? 'tone-good' : 'dim';
-  const hover = (last ? `This PC last synced ${new Date(last).toLocaleString()}. ${line}.` : 'No game on this PC has synced to this database yet.')
+  const hover = (last ? `This PC last synced ${whenText(last)}. ${line}.` : 'No game on this PC has synced to this database yet.')
     + (problems.length ? `\n${problems.join('\n')}` : '')
     + (elsewhere > 0 ? `\n${elsewhere} character(s) are synced by another PC or account, where they last logged in.` : '');
   return (
@@ -541,6 +541,12 @@ function PluginDataStatus({ refreshKey }) {
   );
 }
 
+// "Synced by" is usually the same for a whole account: said once, in its band (as the plugin's).
+function rosterSyncedBy(rows) {
+  const by = [...new Set(rows.map(syncedBy))];
+  return by.length === 1 && by[0] !== '—' ? ` · synced by ${by[0]}` : '';
+}
+
 function App() {
   const [rows, setRows] = useState(null);
   const rosterLoadedAt = useLoadedAt(rows);
@@ -852,7 +858,7 @@ function App() {
             {!error && rows !== null && rows.length > 0 && groupByAccountEnabled &&
               groupByAccount(rosterRows).map((group) => (
                 <div key={group.label} className="account-group">
-                  <h2>{group.label} <span className="count">({group.rows.length})</span></h2>
+                  <h2>{group.label} <span className="count">· {group.rows.length} character{group.rows.length === 1 ? '' : 's'}{rosterSyncedBy(group.rows)}</span></h2>
                   <RosterTable
                     rows={group.rows}
                     onReorder={handleReorder}

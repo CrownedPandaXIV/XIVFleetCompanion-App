@@ -10,8 +10,8 @@ const ROSTER_SUB_COLUMNS = ['ceruleum', 'repairKits', 'submarines'];
 const ROSTER_RETAINER_COLUMNS = ['retainers'];
 
 const ROSTER_COLUMN_DEFS = [
-  { key: 'name', label: 'Name', locked: true, cell: (row) => <>{row.name}<WorldAfter world={row.world} /><NotSyncedTag behindMs={row.not_synced_ms} /><TrendDetailLink kind="character" id={row.cid} name={row.name} /></>, sort: (r) => r.name },
-  { key: 'fc', label: 'FC', cell: (row) => (row.fc_name ? <span className="fc-name">{row.fc_name}</span> : <span className="dim">—</span>), sort: (r) => r.fc_name || '' },
+  { key: 'name', label: 'Name', locked: true, cell: (row) => <><span title={`Account: ${row.account_label || 'none'}`}>{row.name}<WorldAfter world={row.world} /></span><NotSyncedTag behindMs={row.not_synced_ms} /><TrendDetailLink kind="character" id={row.cid} name={row.name} /></>, sort: (r) => r.name },
+  { key: 'fc', label: 'FC', cell: (row) => (row.fc_name ? <span className="fc-name" title={row.fc_points === null || row.fc_points === undefined ? undefined : `${Number(row.fc_points).toLocaleString()} FC points`}>{row.fc_name}</span> : <span className="dim">—</span>), sort: (r) => r.fc_name || '' },
   { key: 'fcPoints', label: 'FC points', td: (row) => <td className="num fc-points">{row.fc_points === null || row.fc_points === undefined ? '—' : Number(row.fc_points).toLocaleString()}</td>, sort: (r) => (r.fc_points === null || r.fc_points === undefined ? null : Number(r.fc_points)) },
   { key: 'house', label: 'House', cell: (row) => (row.has_house ? <span className="address">{formatHouse(row)}</span> : <span className="dim">—</span>), sort: (r) => formatHouse(r) },
   { key: 'gil', label: 'Gil', td: (row) => <td className="num"><GilText gil={row.gil} /></td>, sort: (r) => Number(r.gil) },
@@ -28,12 +28,12 @@ const ROSTER_COLUMN_DEFS = [
       return <td><Pips filled={Number(row.submarine_count) || 0} total={total} title={`${row.submarine_count} of ${slots} sub slot${slots === 1 ? '' : 's'} ${Number(row.submarine_count) === 1 ? 'has a sub' : 'have subs'}`} /></td>;
     } },
   // Green while synced; red when the plugin no longer syncs it (behind the rest of its account).
-  { key: 'lastSynced', label: 'Last synced', cell: (row) => <span className={row.not_synced_ms ? 'tone-danger' : 'tone-good'}>{new Date(row.snapshot_at).toLocaleString()}</span>, sort: (r) => new Date(r.snapshot_at).getTime() },
+  { key: 'lastSynced', label: 'Last synced', cell: (row) => (row.snapshot_at ? <span className={row.not_synced_ms ? 'tone-danger' : 'tone-good'} title={whenText(row.snapshot_at)}>{pcAgo(row.snapshot_at)}</span> : <span className="dim">—</span>), sort: (r) => new Date(r.snapshot_at).getTime() },
   // The setup (PC and account label) the character last logged in on: only it syncs the character (plugin 1.0.2).
   { key: 'syncedBy', label: 'Synced by', sort: (r) => syncedBy(r), cell: (row) => syncedBy(row),
     td: (row) => (
       <td className="synced-by" title={row.login_pc
-        ? `Last played ${new Date(row.logged_in_at).toLocaleString()} on the PC or account that syncs it. Only that one syncs the character; others that have it leave it alone.`
+        ? `Last played ${whenText(row.logged_in_at)} on the PC or account that syncs it. Only that one syncs the character; others that have it leave it alone.`
         : 'No login recorded yet: every game that has the character syncs it.'}>{syncedBy(row)}</td>
     ) }
 ];

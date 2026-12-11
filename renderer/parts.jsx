@@ -64,6 +64,9 @@ function PartsDetailTable({ needs, cols, sort, onSortClick }) {
 
 const SLOT_DISPLAY_ORDER = ['Hull', 'Stern', 'Bow', 'Bridge'];
 
+// A count of parts to craft: amber, or dim when none.
+const PartCount = ({ n }) => <span className={n > 0 ? 'tone-warn' : 'dim'}>{n}</span>;
+
 // Fleet-wide totals of what still needs crafting - excludes anything
 // already covered by a spare or a reused old part (spare_location set). Aggregated across
 // the whole fleet, not split by account/character - the point of this
@@ -71,13 +74,13 @@ const SLOT_DISPLAY_ORDER = ['Hull', 'Stern', 'Bow', 'Bridge'];
 const PARTS_SUMMARY_COLUMN_DEFS = [
   { key: 'neededClass', label: 'Class needed', locked: true, cell: (e) => e.needed, sort: (e) => e.needed },
   { key: 'slot', label: 'Slot', cell: (e) => e.slot, sort: (e) => e.slot },
-  { key: 'qty', label: 'Still needed', cell: (e) => e.qty, sort: (e) => e.qty }
+  { key: 'qty', label: 'Still needed', cell: (e) => <PartCount n={e.qty} />, sort: (e) => e.qty }
 ];
 // With Look ahead on: what is needed now and what builds coming up need, side by side.
 const PARTS_SUMMARY_AHEAD_COLUMN_DEFS = [
   ...PARTS_SUMMARY_COLUMN_DEFS.slice(0, 2),
-  { key: 'qty', label: 'Needed now', cell: (e) => e.qty, sort: (e) => e.qty },
-  { key: 'ahead', label: 'Coming up', cell: (e) => e.ahead, sort: (e) => e.ahead }
+  { key: 'qty', label: 'Needed now', cell: (e) => <PartCount n={e.qty} />, sort: (e) => e.qty },
+  { key: 'ahead', label: 'Coming up', cell: (e) => <PartCount n={e.ahead} />, sort: (e) => e.ahead }
 ];
 
 function PartsSummaryTable({ rows, aheadDays }) {
@@ -274,7 +277,6 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
 
   async function handleDelete() {
     setConfirmDelete(false);
-    if (!rule.id) { onDelete(rule); return; } // never saved: just taken off the list
     await onDelete(rule);
   }
 
@@ -336,8 +338,9 @@ function SubRuleRow({ rule, roster, onSave, onDelete, cols }) {
       {cols.visibleDefs.map((d) => <React.Fragment key={d.key}>{cells[d.key]}</React.Fragment>)}
       <td style={{ whiteSpace: 'nowrap' }}>
         <button onClick={handleSave}>Save</button>{' '}
-        {/* As the plugin: Delete asks first, in the row. */}
-        {!confirmDelete && <button onClick={() => setConfirmDelete(true)}>Delete</button>}
+        {/* A row not saved yet: Cancel takes it off the list (as the plugin). A saved one: Delete asks first, in the row. */}
+        {!rule.id && <button onClick={() => onDelete(rule)}>Cancel</button>}
+        {rule.id && !confirmDelete && <button onClick={() => setConfirmDelete(true)}>Delete</button>}
         {confirmDelete && (
           <React.Fragment>
             <button className="danger" onClick={handleDelete}>Delete it</button>{' '}

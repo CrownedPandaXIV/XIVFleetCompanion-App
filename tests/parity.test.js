@@ -45,7 +45,9 @@ test('phrases: cut at interpolations, two words or a loading line, code left out
   assert.deepStrictEqual(phrases('Updated {} (every {} minutes).'), []);
   assert.deepStrictEqual(phrases('{} of {} rows will be imported.'), ['rows will be imported.']);
   assert.deepStrictEqual(phrases('Loading...'), ['Loading...']);
-  assert.deepStrictEqual(phrases('Couldn\'t work out the plan: {}'), ['Couldn\'t work out the plan:']);
+  assert.deepStrictEqual(phrases('ddd, MMM d'), []);
+  assert.deepStrictEqual(phrases('MMM d HH:mm'), []);
+  assert.deepStrictEqual(phrases('Couldn\'t work out the plan: {}'), ['Couldn\'t work out the plan']);
   assert.deepStrictEqual(phrases('income-table loot-subs'), []);
   assert.deepStrictEqual(phrases('Save'), []);
 });

@@ -28,7 +28,7 @@ function HouseCell({ row }) {
           }}
         >
           <div style={{ padding: '2px 6px', whiteSpace: 'nowrap' }}>
-            {new Date(row.eligible_at).toLocaleString()}
+            {whenText(row.eligible_at)}
           </div>
         </div>
       )}
@@ -132,7 +132,7 @@ function FCDirectoryView({ refreshKey }) {
       {shownRows.length > 0 && !fcSort.sortColumn && groupByAccountEnabled &&
         groupByAccount(shownRows).map((group) => (
           <div key={group.label} className="account-group">
-            <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
+            <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label} <span className="count">· {group.rows.length} Free Compan{group.rows.length === 1 ? 'y' : 'ies'}</span></h1>
             {table(group.rows)}
           </div>
         ))}

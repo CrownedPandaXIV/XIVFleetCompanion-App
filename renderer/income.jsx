@@ -42,12 +42,12 @@ const INCOME_COLUMN_DEFS = [
   { key: 'real', label: 'Real net / day', td: (r) => <td className={`income-real num ${r.enough ? (r.perDay > 0 ? 'tone-good' : 'tone-danger') : ''}`}>{r.enough ? incomeGil(r.perDay) : ''}</td>, sort: (r) => incomeIf(r, r.perDay) },
   { key: 'expected', label: 'Expected / day', td: (r) => <IncomeExpectedCell row={r} />, sort: (r) => r.expectedPerDay },
   { key: 'difference', label: 'Difference / day', td: (r) => <td className={r.status}>{r.enough ? incomeSigned(r.differencePerDay) : ''}</td>, sort: (r) => incomeIf(r, r.differencePerDay) },
-  { key: 'share', label: 'Of expected', td: (r) => <td className={r.status}>{r.enough ? incomeShare(r.share) : ''}</td>, sort: (r) => incomeIf(r, r.share) },
+  { key: 'share', label: 'Of expected', td: (r) => <td className={r.enough && (r.share === null || r.share === undefined) ? 'dim' : r.status}>{r.enough ? incomeShare(r.share) : ''}</td>, sort: (r) => incomeIf(r, r.share) },
 ];
 const INCOME_DUPLICATE_EXTRAS = ['x_world'];
 
 const LOOT_SUB_COLUMN_DEFS = [
-  { key: 'character', label: 'Character', locked: true, cell: (s) => s.character_name || '—', sort: (s) => s.character_name },
+  { key: 'character', label: 'Character', locked: true, cell: (s) => <CharacterName name={s.character_name} world={s.world} />, sort: (s) => s.character_name },
   { key: 'sub', label: 'Sub', cell: (s) => s.subName || '—', sort: (s) => s.subName },
   { key: 'route', label: 'Route', cell: (s) => s.route, sort: (s) => s.route },
   { key: 'voyages', label: 'Voyages', cell: (s) => s.voyages, sort: (s) => s.voyages },

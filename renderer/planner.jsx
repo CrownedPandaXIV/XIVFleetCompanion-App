@@ -267,10 +267,19 @@ function fcPickerGroups(fcs) {
     .map(([name, rows]) => ({ name, fcs: rows.sort((x, y) => x.at - y.at || x.f.name.localeCompare(y.f.name)).map((r) => r.f) }));
 }
 
+// Live prices that didn't come, or are from earlier, on Route Finder and Compare Builds: amber lines, as the Voyage
+// Planner's (and the plugin's).
+function SubPricesWarning({ pricing }) {
+  if (!pricing) return null;
+  if (pricing.error) return <div className="tone-warn">Universalis: {pricing.error} Vendor prices are shown.</div>;
+  if (pricing.stale) return <div className="tone-warn">Some prices are from {pricing.stale.since ? new Date(pricing.stale.since).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'earlier'}: {pricing.stale.problem}</div>;
+  return null;
+}
+
 // "Working out…" while a page works out its answer; the answer under it is dimmed until the new one is in.
 function Working({ busy, children }) {
   if (!busy) return null;
-  return <div className="working" role="status"><span className="working-spin" />{children || 'Working out…'}</div>;
+  return <div className="working" role="status"><span className="working-spin" />{children}</div>;
 }
 
 // openSub: { cid, subName, at } from "Open in Voyage Planner" on the Subs or Route Optimization page; loaded once, then
@@ -403,7 +412,7 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
       <div className="controls">
         <label>Start from one of your subs</label>{' '}
         <PlannerSubPicker subs={base.subs} chosen={chosen} onChoose={loadSub} />
-        {chosen && <button className="link-button" onClick={() => setChosen(null)} title="Stop starting from this sub; the build and route stay as they are">Clear sub</button>}
+        {chosen && <button className="link-button" onClick={() => setChosen(null)} title="Stop starting from this sub; the build and route stay as they are.">Clear sub</button>}
         {chosen && <span className="dim planner-picker-note">Change anything below to try other builds; your sub isn't changed.</span>}
       </div>
 
@@ -466,7 +475,7 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
                 </span>
               );
             })}
-            {route.length > 1 && <button onClick={bestOrder} title="Put the sectors in the fastest order this sub's range allows">Best order</button>}
+            {route.length > 1 && <button onClick={bestOrder} title="Put the sectors in the fastest order this sub's range allows.">Best order</button>}
             {route.length > 0 && <button className="link-button" onClick={() => setRoute([])}>Clear route</button>}
           </div>
           {plan && plan.route && plan.route.length > 0 && stats && (
@@ -505,7 +514,7 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
                   <select className="planner-place" value={value} onChange={(e) => setPricePicked({ ...pricePicked, [priceScope]: e.target.value })}>
                     {own && <option value={own}>{priceScope === 'region' ? ((options.find((o) => o.name === own) || {}).label || own) : own} ({whose} {PLANNER_SCOPES[priceScope].toLowerCase()})</option>}
                     {options.filter((o) => o.name !== own).map((o) => <option key={o.name} value={o.name}>{label(o)}{priceScope === 'world' ? ` (${o.dc})` : ''}</option>)}
-                    {!options.length && !own && <option value="">Universalis's list couldn't be read</option>}
+                    {!options.length && !own && <option value="">Universalis's list couldn't be read.</option>}
                   </select>
                 );
               })()}
@@ -561,7 +570,7 @@ function PlannerView({ refreshKey, openSub, onOpenSubUsed, compare }) {
       )}
 
       <div className="planner-foot dim">
-        Loot and breakpoints: XIVStats (updated {base.about.xivstats.updated ? new Date(base.about.xivstats.updated).toLocaleDateString() : '—'})
+        Loot and breakpoints: XIVStats{base.about.xivstats.updated ? ` (updated ${new Date(base.about.xivstats.updated).toLocaleDateString()})` : ''}
         {base.about.pepper ? ", checked against Pepper's FFXIV Ship Guide" : ''}. Range, voyage time and wear as Submarine Tracker works them out.
         Expected loot counts a breakpoint only when both sources agree it's met. Bonus experience as Pepper's guide gives it.
       </div>

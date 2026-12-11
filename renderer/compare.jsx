@@ -29,7 +29,7 @@ const CMP_VOYAGE_ROWS = [
 function CmpAddButton({ compare, build }) {
   if (!compare) return null;
   const inIt = compare.keys.includes(cmpKey(build));
-  if (inIt) return <button type="button" className="finder-open" onClick={compare.open} title="This build is in Compare Builds: open it">In Compare ({compare.count}) ›</button>;
+  if (inIt) return <button type="button" className="finder-open" onClick={compare.open} title="This build is in Compare Builds: open it.">In Compare ({compare.count}) ›</button>;
   const full = compare.count >= CMP_MAX;
   return (
     <button type="button" className="finder-open" disabled={full} onClick={() => compare.add(build)}
@@ -271,7 +271,7 @@ function CompareView({ refreshKey, state, setState, onOpenPlanner }) {
                 </span>
               );
             })}
-            {route.length > 1 && builds.length > 0 && <button onClick={bestOrder} title="Put the sectors in the fastest order the build with the most range can fly">Best order</button>}
+            {route.length > 1 && builds.length > 0 && <button onClick={bestOrder} title="Put the sectors in the fastest order the build with the most range can fly.">Best order</button>}
             {route.length > 0 && <button className="link-button" onClick={() => setRoute([])}>Clear route</button>}
           </div>
         )}
@@ -286,7 +286,7 @@ function CompareView({ refreshKey, state, setState, onOpenPlanner }) {
             <div className="cmp-musts">
               <span className="dim">Must go to:</span>
               {onMap.map((s) => (
-                <button key={s.id} className="cmp-must" onClick={() => toggleMust(s.id)} title={`${s.letter}: ${s.name}, rank ${s.rankReq}`}>
+                <button key={s.id} className="cmp-must" onClick={() => toggleMust(s.id)} title={rfSectorTitle(s)}>
                   <RfLetter sector={s} must={must.includes(s.id)} />
                 </button>
               ))}
@@ -299,7 +299,8 @@ function CompareView({ refreshKey, state, setState, onOpenPlanner }) {
       <section className="finder-band">
         <h2 className="finder-heading">Side by side <span className="count">green: the best of these builds</span></h2>
         <Working busy={busy && builds.length > 0}>Working out the comparison…</Working>
-        {answer && answer.error && <div className="error">{answer.error}</div>}
+        {answer && answer.error && <div className="error">Couldn't work out the comparison: {answer.error}</div>}
+        {answer && <SubPricesWarning pricing={answer.pricing} />}
         {!builds.length && <div className="status">Add a build to start: one of your subs, one typed in, or Add to compare on the Build Finder or Voyage Planner.</div>}
         {builds.length > 0 && (
           <div className={`cmp-wrap${busy ? ' is-busy' : ''}`}>
@@ -346,7 +347,7 @@ function CompareView({ refreshKey, state, setState, onOpenPlanner }) {
                     );
                   })}
                 </tr>
-                {group(<>Voyage{answer && answer.pricing && answer.pricing.source === 'market' ? ` · gil at market prices (${answer.pricing.place})` : ' · gil at vendor prices'}<LivePricesNote market={answer && answer.pricing} /></>)}
+                {group(answer && answer.pricing && answer.pricing.source === 'market' ? `Voyage · gil at market prices (${answer.pricing.place})` : 'Voyage · gil at vendor prices')}
                 {CMP_VOYAGE_ROWS.map(numberRow)}
                 {group('Each stop')}
                 {stopRows}
@@ -355,7 +356,7 @@ function CompareView({ refreshKey, state, setState, onOpenPlanner }) {
                   {builds.map((b, i) => {
                     const c = cols && cols[i];
                     const rt = c && c.route.length ? c.route : route;
-                    return <td key={cmpKey(b)}><button className="finder-open" onClick={() => onOpenPlanner({ rank: b.rank, parts: b.parts, route: rt })}>Open in Voyage Planner</button></td>;
+                    return <td key={cmpKey(b)}><button className="finder-open" onClick={() => onOpenPlanner({ rank: b.rank, parts: b.parts, route: rt })} title="Open this build and its route in Sub Calculator → Voyage Planner.">Open in Voyage Planner</button></td>;
                   })}
                 </tr>
               </tbody>

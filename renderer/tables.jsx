@@ -27,6 +27,9 @@ function GilText({ gil }) {
 }
 
 // A character's world after its name, softer (as the plugin's): "Wa'kana Gojo  Cuchulainn".
+// A date and time as the plugin shows them: short date, hours and minutes, no seconds.
+const whenText = (when) => new Date(when).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+
 function WorldAfter({ world }) {
   // The brackets aren't shown, but a copied or exported table reads "Wa'kana Gojo (Cuchulainn)".
   return world ? <span className="world-after"><span className="copy-only"> (</span>{world}<span className="copy-only">)</span></span> : null;
@@ -150,7 +153,7 @@ function formatExtraValue(value, type, loaded) {
   if (value === undefined) return loaded ? '—' : '…';
   if (value === null) return '—';
   if (type === 'number') return Number(value).toLocaleString();
-  if (type === 'date') return new Date(value).toLocaleString();
+  if (type === 'date') return whenText(value);
   return String(value);
 }
 
@@ -711,7 +714,7 @@ function formatHouseAge(row) {
 // The same, coloured: amber from the warning setting, red from 30 days or with no date.
 function HouseAge({ row }) {
   if (!row.has_house) return '—';
-  const when = row.house_last_visited ? `Last entered ${new Date(row.house_last_visited).toLocaleString()}` : 'FC Tracker has no date for this house yet';
+  const when = row.house_last_visited ? `Last entered ${whenText(row.house_last_visited)}` : 'FC Tracker has no date for this house yet';
   return <span className={`house-age ${row.house_level || ''}`} title={when}>{formatHouseAge(row)}</span>;
 }
 
@@ -752,7 +755,7 @@ function ColumnTable({ cols, sort, rows, rowKey, rowClassName, className, ctx })
   );
 }
 
-// ---- "Export this table to CSV" / "Copy table": right-click any table in the app ----
+// ---- "Copy table" / "Export to CSV": right-click any table in the app ----
 
 // What a cell shows, as text: a box's value, a list's choice, a tick as Yes/No, otherwise its text (for a
 // heading as written, not in the capitals the page shows it in, and without the sort arrow).
@@ -905,8 +908,8 @@ function TableExportMenu() {
       {menu && (
         <div className="table-menu" style={{ left: Math.min(menu.x, window.innerWidth - 220), top: Math.min(menu.y, window.innerHeight - 80) }}
           onClick={(e) => e.stopPropagation()}>
-          <button onClick={exportCsv}>Export this table to CSV</button>
           <button onClick={copy}>Copy table</button>
+          <button onClick={exportCsv}>Export to CSV</button>
         </div>
       )}
       {note && <div className="table-menu-note">{note}</div>}

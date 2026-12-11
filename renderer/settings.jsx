@@ -65,15 +65,15 @@ function FightClubImportModal({ onClose }) {
       <div className="modal">
         <h2>Import Fight Club Data</h2>
 
-        {stage === 'loading' && <div className="status">Reading file... <button onClick={onClose}>Close</button></div>}
+        {stage === 'loading' && <div className="status">Reading the file... <button onClick={onClose}>Close</button></div>}
 
         {stage === 'error' && (
           <div>
             <div className="error">
-              {parseResult.error}
+              {parseResult.fileName ? `${parseResult.fileName}: ` : ''}{parseResult.error}
               {parseResult.actualHeaders && (
                 <div style={{ marginTop: '8px', fontSize: '0.9em' }}>
-                  Columns found in file: {parseResult.actualHeaders.join(', ') || '(none)'}
+                  Columns found in the file: {parseResult.actualHeaders.join(', ') || '(none)'}
                 </div>
               )}
             </div>
@@ -83,16 +83,17 @@ function FightClubImportModal({ onClose }) {
 
         {stage === 'preview' && (
           <div>
+            {parseResult.fileName && <div>From {parseResult.fileName}:</div>}
             {parseResult.missingOptional.length > 0 && (
               <div className="warning">
-                Note: this file has no column for {parseResult.missingOptional.join(', ')}.
-                Those fields will be left blank for every row.
+                This file has no column for {parseResult.missingOptional.join(', ')}.
+                Those are left blank for every row.
               </div>
             )}
 
             <div style={{ margin: '12px 0' }}>
               <label>
-                Patch label (optional):{' '}
+                Patch label (optional){' '}
                 <input
                   type="text"
                   value={patchLabel}
@@ -104,7 +105,7 @@ function FightClubImportModal({ onClose }) {
 
             <div className="status">
               {checkedCount} of {parseResult.rows.length} rows will be imported.
-              This replaces all existing Fight Club data.
+              This replaces all the Fight Club data there is now. Rows with a problem start unticked.
             </div>
 
             <table className="preview-table">
@@ -115,7 +116,7 @@ function FightClubImportModal({ onClose }) {
                   <th>Route</th>
                   <th>Rec Build</th>
                   <th>Gil/Hr</th>
-                  <th>Issues</th>
+                  <th>Problem</th>
                 </tr>
               </thead>
               <tbody>
@@ -129,9 +130,9 @@ function FightClubImportModal({ onClose }) {
                       />
                     </td>
                     <td>{row.rowNumber}</td>
-                    <td>{row.data.route || '(blank)'}</td>
-                    <td>{row.data.rec_build_notes || '—'}</td>
-                    <td>{row.data.gil_hr ?? '—'}</td>
+                    <td>{row.data.route || <span className="dim">(blank)</span>}</td>
+                    <td>{row.data.rec_build_notes || <span className="dim">—</span>}</td>
+                    <td className="num">{row.data.gil_hr == null ? <span className="dim">—</span> : <span className="gil">{Number(row.data.gil_hr).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>}</td>
                     <td>{row.issues.join('; ')}</td>
                   </tr>
                 ))}
@@ -139,10 +140,10 @@ function FightClubImportModal({ onClose }) {
             </table>
 
             <div className="modal-actions">
-              <button onClick={onClose}>Cancel</button>
               <button onClick={handleConfirm} disabled={checkedCount === 0}>
-                Import {checkedCount} Route{checkedCount === 1 ? '' : 's'}
+                Import {checkedCount} route{checkedCount === 1 ? '' : 's'}
               </button>
+              <button onClick={onClose}>Cancel</button>
             </div>
           </div>
         )}
@@ -153,7 +154,7 @@ function FightClubImportModal({ onClose }) {
           <div>
             {commitResult.success ? (
               <div className="status">
-                Success — imported {commitResult.imported} routes.
+                Imported {commitResult.imported} route{commitResult.imported === 1 ? '' : 's'}.
               </div>
             ) : (
               <div className="error">Import failed: {commitResult.error}</div>
@@ -248,7 +249,7 @@ function GameDataSection() {
   const blocked = check ? check.tables.filter((t) => t.status === 'blocked') : [];
   const unchanged = check ? check.tables.filter((t) => t.status === 'unchanged') : [];
   const problem = { color: 'var(--danger)' };
-  const formatWhen = (iso) => new Date(iso).toLocaleString();
+  const formatWhen = (iso) => whenText(iso);
   const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   const totalRows = (b) => b.tables.reduce((n, t) => n + t.rows, 0);
 
@@ -443,7 +444,7 @@ function FleetFileBackupsSection() {
           <thead><tr><th>Backup</th><th>Made</th><th>Size</th></tr></thead>
           <tbody>
             {list.backups.map((b) => (
-              <tr key={b.name}><td>{b.name}</td><td>{new Date(b.at).toLocaleString()}</td><td>{(b.bytes / (1024 * 1024)).toFixed(1)} MB</td></tr>
+              <tr key={b.name}><td>{b.name}</td><td>{whenText(b.at)}</td><td>{(b.bytes / (1024 * 1024)).toFixed(1)} MB</td></tr>
             ))}
           </tbody>
         </table>
@@ -476,7 +477,7 @@ function FileGameDataSection() {
       <div className="status" style={{ marginBottom: 8 }}>
         Item names, recipes, worlds and the rest of the game's own lists, filled in by themselves the first time. After a game patch, this updates them.
         {last
-          ? ` Last updated ${new Date(last.appliedAt).toLocaleString()}.`
+          ? ` Last updated ${whenText(last.appliedAt)}.`
           : ' Not loaded yet.'}
       </div>
       <button onClick={update} disabled={busy}>{busy ? 'Updating...' : 'Update now'}</button>
@@ -734,7 +735,7 @@ function SubDataSection() {
     window.api.checkSubDataNow().then(setAnswer, (err) => setAnswer(failed(err))).finally(() => setBusy(false));
   };
   const s = answer && answer.success ? answer.status : null;
-  const when = (t) => new Date(t).toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const when = whenText;
   return (
     <section className="settings-section sub-data-section">
       <h3>Sub Calculator Data</h3>
@@ -776,7 +777,7 @@ function ConnectionsSection() {
         Each PC's app and plugin takes some of the database's connection slots. When they run out, the plugins can't sync.
         Other: anything else connected, such as pgAdmin.
       </div>
-      {!answer && <div className="status">Loading...</div>}
+      {!answer && <div className="status">Checking...</div>}
       {answer && !answer.success && <div className="setup-test-status setup-problem">Couldn't read the connections: {answer.error}</div>}
       {c && (
         <>
@@ -1162,6 +1163,7 @@ function SettingsModal({ onClose, initialTab = null, appMode = 'fleet' }) {
               <div className="alerts-help">Used by the Summary and the Character Roster's red numbers and not-synced marks. 0 turns a low-supply warning off; the house warning is 1 to 44 days (the game demolishes at 45); not synced is 10 to 1440 minutes.</div>
               <div className="settings-row">
                 <button onClick={saveWarnings}>Save</button>
+                {JSON.stringify(warnings) !== JSON.stringify(warningsSaved) && <button className="warnings-undo" onClick={() => setWarnings(warningsSaved)}>Undo changes</button>}
                 {notSaved(JSON.stringify(warnings) !== JSON.stringify(warningsSaved))}
                 {warningsStatus && <span className="save-status">{warningsStatus}</span>}
               </div>

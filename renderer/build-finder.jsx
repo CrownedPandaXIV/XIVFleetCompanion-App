@@ -353,7 +353,7 @@ function BuildFinderView({ refreshKey, onOpenPlanner, compare }) {
             {FINDER_SORTS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
           </select>
         </label>
-        <label className="finder-check" title="Leave out builds that reach the goals only by the lower of XIVStats' and Pepper's figures">
+        <label className="finder-check" title="Leave out builds that reach the goals only by the lower of XIVStats' and Pepper's figures.">
           <input type="checkbox" checked={sureOnly} onChange={(e) => setSureOnly(e.target.checked)} /> Only builds sure to reach it
         </label>
         <span className="finder-field">Parts you own
@@ -362,7 +362,7 @@ function BuildFinderView({ refreshKey, onOpenPlanner, compare }) {
         </span>
       </div>
 
-      {found && found.error && <div className="error">Couldn't find builds: {found.error}</div>}
+      {found && found.error && <div className="error">Couldn't work out the builds: {found.error}</div>}
       {busy && !(found && found.need) && <Working busy={busy}>Working out the builds…</Working>}
       {found && found.need && (
         <section className="finder-band">
