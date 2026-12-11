@@ -2,13 +2,14 @@
 
 All of these run on GitHub for every pull request, so you only need this page to run them yourself.
 
-There are three kinds:
+There are four kinds:
 
 | Kind | Where | What it checks |
 | --- | --- | --- |
 | Unit tests | `tests/*.test.js` | The calculations, quickly, with no database. Run `npm test`. |
 | Database tests | `tests/db/` | The real queries, updates and backups against a real PostgreSQL. |
 | Click-through tests | `tests/ui/` | The real app, started against a test database and clicked through by a script. |
+| Parity check | `tests/parity/` | The app's text against the plugin's: the same labels, hovers and notes in both. See its README. |
 
 ## Before the database and click-through tests
 
