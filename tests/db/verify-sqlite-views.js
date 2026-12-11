@@ -57,6 +57,7 @@ const VIEWS = [
   ['fleet_voyage_returns_view', 'all'],
   ['fleet_shopping_held_view', ['item_id', 'who', 'place']],
   ['fleet_shopping_progress_view', 'all'],
+  ['fleet_shopping_choices_view', ['choice']],
 ];
 
 let n = 0;

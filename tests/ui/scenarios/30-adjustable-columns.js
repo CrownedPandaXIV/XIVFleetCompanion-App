@@ -12,9 +12,9 @@ module.exports = async (t) => {
 
   // Tables on the page whose headers cannot be resized (popups and Settings are not tabs).
   const fixed = () => ev(`[...document.querySelectorAll('table')]
-    .filter(t => !t.closest('.modal') && t.querySelector('thead th') && !t.querySelector('thead div[title="Drag to resize"]'))
+    .filter(t => !t.closest('.modal') && t.querySelector('thead th') && !t.querySelector('thead div[title^="Drag to resize"]'))
     .map(t => t.className || [...t.querySelectorAll('thead th')].map(th => th.textContent.trim()).join('|'))`);
-  const tableCount = () => ev(`[...document.querySelectorAll('table')].filter(t => !t.closest('.modal') && t.querySelector('thead div[title="Drag to resize"]')).length`);
+  const tableCount = () => ev(`[...document.querySelectorAll('table')].filter(t => !t.closest('.modal') && t.querySelector('thead div[title^="Drag to resize"]')).length`);
   const pickers = () => ev(`document.querySelectorAll('.column-chooser-wrap').length`);
 
   const visit = async (label, ready, extra = async () => {}) => {

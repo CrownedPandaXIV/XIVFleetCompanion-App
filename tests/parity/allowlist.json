@@ -1124,8 +1124,14 @@
     {
       "side": "app",
       "text": "Drag to resize",
-      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
-      "where": "renderer/tables.jsx:426"
+      "why": "medium: the app's column resize handle (a table that can't fit its columns); ImGui's column borders resize on drag themselves, with no hover",
+      "where": "renderer/tables.jsx:492"
+    },
+    {
+      "side": "app",
+      "text": "Drag to resize; double-click to fit the column to its contents",
+      "why": "medium: the app's column resize handle; ImGui's column borders resize on drag and fit on double-click themselves, with no hover",
+      "where": "renderer/tables.jsx:492"
     },
     {
       "side": "app",

@@ -197,8 +197,8 @@ function CharacterInventoryTab({ refreshKey }) {
         <tr>
           {isAggregate
             ? <>
-                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} />
-                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} />
+                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
+                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
               </>
             : <ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={sort.handleSortClick} />}
         </tr>
@@ -401,8 +401,8 @@ function FcInventoryTab({ refreshKey }) {
         <tr>
           {isAggregate
             ? <>
-                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} />
-                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} />
+                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
+                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
               </>
             : <ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={sort.handleSortClick} />}
         </tr>

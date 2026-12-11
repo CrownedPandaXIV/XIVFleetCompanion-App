@@ -196,6 +196,8 @@ contextBridge.exposeInMainWorld('api', {
   getMarket: () => invoke('get-market'),
   saveMarketSettings: (settings) => invoke('save-market-settings', settings),
   saveShoppingProgress: (input) => invoke('save-shopping-progress', input),
+  getShoppingChoices: () => invoke('get-shopping-choices'),
+  saveShoppingChoices: (input) => invoke('save-shopping-choices', input),
   saveCsv: (input) => invoke('save-csv', input),
   getSetupDetails: () => invoke('setup:get-details'),
   getProblemInfo: () => invoke('help:problem-info'),

@@ -264,36 +264,58 @@ function ShoppingMarketNote({ market, totals }) {
     const bits = [none && `${none} not listed`, few && `${few} with too few for sale`].filter(Boolean);
     return bits.length ? ` (${bits.join(', ')})` : '';
   };
+  // The two totals each on a line of their own, as the plugin's.
   return (
-    <div className="shopping-note">
-      Market board prices from {market.label}: the cheapest listing of each, leaving out your own retainers'. Totals go up
-      the listings from the cheapest, as buying them would.
-      {totals && <> Buying the parts not made yet: <strong className="gil">{shoppingGil(totals.parts)}</strong>{missing(totals.partsUnlisted, totals.partsTooFew)}.
-        Buying every material still short: <strong className="gil">{shoppingGil(totals.materials)}</strong>{missing(totals.materialsUnlisted, totals.materialsTooFew)}.</>}
-      {market.stale && <span> Universalis did not answer ({market.stale.problem}), so some prices are from {new Date(market.stale.since).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.</span>}
-    </div>
+    <>
+      <div className="shopping-note">
+        Market board prices from {market.label}: the cheapest listing of each, leaving out your own retainers'. Totals go up
+        the listings from the cheapest, as buying them would.
+      </div>
+      {totals && <div className="shopping-total-line">Buying the parts not made yet: <span className="gil">{shoppingGil(totals.parts)}</span>{missing(totals.partsUnlisted, totals.partsTooFew)}</div>}
+      {totals && <div className="shopping-total-line">Buying every material still short: <span className="gil">{shoppingGil(totals.materials)}</span>{missing(totals.materialsUnlisted, totals.materialsTooFew)}</div>}
+      {market.stale && <div className="shopping-note">Universalis did not answer ({market.stale.problem}), so some prices are from {new Date(market.stale.since).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.</div>}
+    </>
   );
 }
 
 function ShoppingListView({ refreshKey, aheadDays = 0 }) {
   const partSort = useColumnSort();
-  const [priceScope, setPriceScope] = useState(() => {
-    try { return localStorage.getItem('shoppingPriceScope') || null; } catch { return null; }
+  // Buy from vendors, Show items already held in full and Prices from: shared by every PC and the plugin (in the
+  // database); before anyone chose, this PC's own earlier choice.
+  const [choices, setChoices] = useState(() => {
+    const local = { buyFromVendors: false, showHeld: false, priceScope: null };
+    try {
+      local.buyFromVendors = localStorage.getItem('shoppingBuyFromVendors') === 'true';
+      local.priceScope = localStorage.getItem('shoppingPriceScope') || null;
+    } catch { /* not remembered */ }
+    return local;
   });
+  const [choicesLoaded, setChoicesLoaded] = useState(false);
+  useEffect(() => {
+    let current = true;
+    window.api.getShoppingChoices().then((r) => {
+      if (!current) return;
+      if (r && r.success && r.choices) setChoices(r.choices);
+      setChoicesLoaded(true);
+    }).catch(() => current && setChoicesLoaded(true));
+    return () => { current = false; };
+  }, [refreshKey]);
+  const { buyFromVendors, showHeld, priceScope } = choices;
+  function choose(change) {
+    const next = { ...choices, ...change };
+    setChoices(next);
+    runEdit('Shopping List choices', () => window.api.saveShoppingChoices(next));
+  }
   const [list, setList] = useState(null);
   const priced = !!(list && list.market && list.market.scope && !list.market.error);
   const partCols = useTableColumns({ tableKey: 'shoppingParts', ownDefs: priced ? SHOPPING_PART_MARKET_DEFS : SHOPPING_PART_DEFS, rows: null, idOf: () => null });
   const [error, setError] = useState(null);
-  const [showHeld, setShowHeld] = useState(false);
   const [copied, setCopied] = useState(false);
   // While a new list is worked out, the last one stays on screen (so the page keeps its scroll position).
   const [updating, setUpdating] = useState(false);
-  const [buyFromVendors, setBuyFromVendors] = useState(() => {
-    try { return localStorage.getItem('shoppingBuyFromVendors') === 'true'; } catch { return false; }
-  });
 
   useEffect(() => {
-    try { localStorage.setItem('shoppingBuyFromVendors', String(buyFromVendors)); } catch { /* only a convenience */ }
+    if (!choicesLoaded) return undefined;
     setUpdating(true);
     let current = true;
     window.api.getShoppingList({ buyFromVendors, aheadDays, priceScope }).then((result) => {
@@ -302,11 +324,10 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
       if (result.success) { setList(result); setError(null); } else setError(result.error);
     });
     return () => { current = false; };
-  }, [refreshKey, buyFromVendors, aheadDays, priceScope]);
+  }, [refreshKey, buyFromVendors, aheadDays, priceScope, choicesLoaded]);
 
   function choosePriceScope(value) {
-    setPriceScope(value);
-    try { localStorage.setItem('shoppingPriceScope', value); } catch { /* only a convenience */ }
+    choose({ priceScope: value });
   }
 
   if (error && list === null) return <div className="error">Failed to load the shopping list: {error}</div>;
@@ -333,11 +354,11 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
       <div className="controls">
         <label title={list.vendorsLoaded ? '' : 'Needs the vendor list from the game data: check for game data updates in Settings → Data and apply them.'}>
           <input type="checkbox" checked={buyFromVendors && list.vendorsLoaded} disabled={!list.vendorsLoaded}
-            onChange={(e) => setBuyFromVendors(e.target.checked)} />
+            onChange={(e) => choose({ buyFromVendors: e.target.checked })} />
           {' '}Buy from vendors where they sell it
         </label>
         <label style={{ marginLeft: '16px' }}>
-          <input type="checkbox" checked={showHeld} onChange={(e) => setShowHeld(e.target.checked)} />
+          <input type="checkbox" checked={showHeld} onChange={(e) => choose({ showHeld: e.target.checked })} />
           {' '}Show items already held in full
         </label>
         {list.market && list.market.enabled && list.market.choices && list.market.choices.length > 0 && (

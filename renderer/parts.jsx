@@ -164,46 +164,51 @@ function slotsToSubFilter(all, slots) {
     .join(',');
 }
 
-// Searchable character picker for a rule's cid_override. Free-text
-// filter against the already-loaded roster (name + world), shows a
-// dropdown of matches, selecting sets the cid. A Clear button drops
-// back to blank (general rule, no override).
+// A rule's cid_override as a drop-down, as the plugin's: the box shows "All characters" or the chosen
+// character; opening it gives a search box over the roster, "All characters" (no override) and every match.
 function CharacterOverrideInput({ roster, cid, onChange }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const boxRef = useRef(null);
   const current = roster.find((r) => r.cid === cid);
+  const shown = cid ? (current ? `${current.name} (${current.world})` : cid) : 'All characters';
+  const matches = roster.filter((r) => matchesWords(`${r.name} (${r.world})`, query));
 
-  const matches =
-    query.trim().length === 0
-      ? []
-      : roster
-          .filter((r) => matchesWords(`${r.name} (${r.world})`, query))
-          .slice(0, 8);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [open]);
 
-  if (cid) {
-    return (
-      <span>
-        {current ? `${current.name} (${current.world})` : cid}{' '}
-        <button onClick={() => onChange(null)} style={{ fontSize: '0.8em' }}>Clear</button>
-      </span>
-    );
-  }
+  const pick = (next) => {
+    onChange(next);
+    setQuery('');
+    setOpen(false);
+  };
+  const option = (key, label, chosen, next) => (
+    <div
+      key={key}
+      className="character-option"
+      onMouseDown={(e) => { e.preventDefault(); pick(next); }}
+      style={{ padding: '4px 8px', cursor: 'pointer', background: chosen ? 'var(--hover)' : undefined }}
+    >
+      {label}
+    </div>
+  );
 
   return (
-    <div style={{ position: 'relative' }}>
-      <input
-        type="text"
-        value={query}
-        placeholder="All characters"
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
-        style={{ width: '140px' }}
-      />
-      {open && matches.length > 0 && (
+    <div ref={boxRef} className="character-override" style={{ position: 'relative', display: 'inline-block' }}>
+      <select
+        value="shown"
+        onMouseDown={(e) => { e.preventDefault(); setOpen(!open); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); } }}
+        onChange={() => {}}
+        style={{ width: '200px' }}
+      >
+        <option value="shown">{shown}</option>
+      </select>
+      {open && (
         <div
           style={{
             position: 'absolute',
@@ -212,24 +217,22 @@ function CharacterOverrideInput({ roster, cid, onChange }) {
             zIndex: 10,
             background: 'var(--panel)',
             border: '1px solid var(--border-strong)',
-            maxHeight: '160px',
+            maxHeight: '220px',
             overflowY: 'auto',
-            minWidth: '180px'
+            minWidth: '200px'
           }}
         >
-          {matches.map((r) => (
-            <div
-              key={r.cid}
-              onMouseDown={() => {
-                onChange(r.cid);
-                setQuery('');
-                setOpen(false);
-              }}
-              style={{ padding: '4px 8px', cursor: 'pointer' }}
-            >
-              {r.name} ({r.world})
-            </div>
-          ))}
+          <input
+            type="text"
+            autoFocus
+            value={query}
+            placeholder="Search characters"
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}
+            style={{ width: 'calc(100% - 8px)', margin: '4px', boxSizing: 'border-box' }}
+          />
+          {option('all', 'All characters', !cid, null)}
+          {matches.map((r) => option(r.cid, `${r.name} (${r.world})`, r.cid === cid, r.cid))}
         </div>
       )}
     </div>

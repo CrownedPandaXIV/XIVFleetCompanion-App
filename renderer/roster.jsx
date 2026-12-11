@@ -146,6 +146,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
               columnKey={def.key}
               widths={cols.widths}
               startResize={cols.startResize}
+              fit={cols.fit}
               sortable
               sortColumn={sortColumn}
               sortDirection={sortDirection}

@@ -74,6 +74,43 @@ function Pips({ filled, total, title }) {
 // per-table id so different tables' column sets never collide.
 // columnKeys/defaultWidths only used to seed a table's FIRST run;
 // after that, whatever's saved wins.
+// Columns nobody has sized yet are fitted to their contents when the table first shows rows (as the plugin's): only a
+// width you drag or double-click is saved. Widths saved before 1.13.15 were dropped once, so every table starts fitted.
+const WIDTHS_FITTED_KEY = 'colWidthsFitted:1';
+try {
+  if (!localStorage.getItem(WIDTHS_FITTED_KEY)) {
+    Object.keys(localStorage).filter((k) => k.startsWith('colWidths:')).forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem(WIDTHS_FITTED_KEY, '1');
+  }
+} catch { /* not remembered */ }
+
+// How wide a column must be to show every cell (heading included) on one line, in px.
+function fitColumnWidth(th) {
+  const table = th.closest('table');
+  if (!table) return null;
+  const index = th.cellIndex;
+  table.classList.add('measuring');
+  // Measured at 1px wide, so a block inside a cell doesn't hold the column at its present width.
+  const before = th.style.width;
+  th.style.width = '1px';
+  let widest = 0;
+  try {
+    for (const row of table.rows) {
+      const cell = row.cells[index];
+      if (!cell || cell.colSpan > 1 || row.cells.length !== table.rows[0].cells.length) continue;
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      const style = getComputedStyle(cell);
+      const width = range.getBoundingClientRect().width + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      widest = Math.max(widest, width);
+    }
+  } finally {
+    th.style.width = before;
+    table.classList.remove('measuring');
+  }
+  return widest > 0 ? Math.min(800, Math.ceil(widest) + 8) : null;
+}
+
 function useColumnWidths(tableKey, columnKeys, defaultWidth = 150) {
   const storageKey = `colWidths:${tableKey}`;
   const [widths, setWidths] = useState(() => {
@@ -86,26 +123,28 @@ function useColumnWidths(tableKey, columnKeys, defaultWidth = 150) {
     // Every saved width is kept, the added columns' (from the Columns menu) as well as the table's own.
     const result = {};
     for (const [k, w] of Object.entries(saved)) if (Number(w) > 0) result[k] = Number(w);
-    columnKeys.forEach((k) => {
-      result[k] = result[k] || defaultWidth;
-    });
     return result;
   });
   const widthsRef = useRef(widths);
   widthsRef.current = widths;
+  // The widths you set (saved); the others are fitted.
+  const setByYou = useRef(new Set(Object.keys(widths)));
 
-  // Shown at once; saved (save: false while dragging) only when the change is done, so a drag writes once.
+  // Shown at once; saved (save: false while dragging or fitting) only when you're done, so a drag writes once.
   function persist(newWidths, save = true) {
     widthsRef.current = newWidths;
     setWidths(newWidths);
     if (save) {
-      try { localStorage.setItem(storageKey, JSON.stringify(newWidths)); } catch { /* not remembered */ }
+      const mine = {};
+      for (const k of setByYou.current) if (newWidths[k] > 0) mine[k] = newWidths[k];
+      try { localStorage.setItem(storageKey, JSON.stringify(mine)); } catch { /* not remembered */ }
     }
   }
 
   // From a mouse drag, or from the keyboard on the resize handle (Left / Right arrows: 10 px at a time).
   function startResize(columnKey, e) {
     const startWidth = widthsRef.current[columnKey] || defaultWidth;
+    setByYou.current.add(columnKey);
     if (e.type === 'keydown') {
       const step = { ArrowLeft: -10, ArrowRight: 10 }[e.key];
       if (!step) return;
@@ -130,7 +169,17 @@ function useColumnWidths(tableKey, columnKeys, defaultWidth = 150) {
     document.addEventListener('mouseup', onUp);
   }
 
-  return { widths, startResize };
+  // Double-click on the handle: just wide enough for every cell on one line (saved). byYou false: a column nobody
+  // has sized, fitted when it first shows rows (not saved).
+  function fit(columnKey, th, byYou) {
+    if (!byYou && setByYou.current.has(columnKey)) return;
+    const width = fitColumnWidth(th);
+    if (!width) return;
+    if (byYou) setByYou.current.add(columnKey);
+    persist({ ...widthsRef.current, [columnKey]: width }, byYou);
+  }
+
+  return { widths, startResize, fit, defaultWidth };
 }
 
 // ---- Table columns: each table's own columns plus the master list -----------------------------------------
@@ -295,11 +344,11 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
     });
   }
 
-  const { widths, startResize } = useColumnWidths(tableKey, ownKeys);
+  const { widths, startResize, fit } = useColumnWidths(tableKey, ownKeys);
   return {
     rows: rowsWithExtras,
     defs, visibleDefs, available, accessors,
-    widths, startResize,
+    widths, startResize, fit,
     add, remove, move, moveBy, reset,
     isCustom: saved !== null,
     canAddMore: !!subject,
@@ -379,13 +428,25 @@ function ColumnPicker({ cols }) {
 // One resizable <th>. A thin drag handle sits on the right edge -
 // mousedown there (not on the header text itself) starts the resize,
 // so clicking/selecting header text still works normally.
-function ResizableHeader({ label, columnKey, widths, startResize, sortable, sortColumn, sortDirection, onSortClick, onMoveColumn }) {
+function ResizableHeader({ label, columnKey, widths, startResize, fit, sortable, sortColumn, sortDirection, onSortClick, onMoveColumn }) {
   const [hovering, setHovering] = useState(false);
   const [dropTarget, setDropTarget] = useState(false);
+  const thRef = useRef(null);
+  // A column nobody has sized is fitted to its contents once the table has rows (and again when it gets more).
+  const fittedAt = useRef(0);
+  React.useLayoutEffect(() => {
+    const table = fit && thRef.current ? thRef.current.closest('table') : null;
+    const rows = table ? table.rows.length : 0;
+    if (rows > 1 && rows !== fittedAt.current) {
+      fittedAt.current = rows;
+      fit(columnKey, thRef.current, false);
+    }
+  });
   const isSorted = sortable && sortColumn === columnKey;
   const COLUMN_DRAG = 'text/x-fleet-column';
   return (
     <th
+      ref={thRef}
       className="resizable"
       style={{ width: `${widths[columnKey] || 150}px`, position: 'relative', boxShadow: dropTarget ? 'inset 3px 0 0 var(--accent)' : undefined }}
       onDragOver={onMoveColumn ? (e) => {
@@ -419,7 +480,8 @@ function ResizableHeader({ label, columnKey, widths, startResize, sortable, sort
         {isSorted && (sortDirection === 'asc' ? ' \u25B2' : ' \u25BC')}
       </span>
       <div
-        onMouseDown={(e) => startResize(columnKey, e)}
+        onMouseDown={(e) => { if (e.detail < 2) startResize(columnKey, e); }}
+        onDoubleClick={fit ? (e) => { e.preventDefault(); fit(columnKey, thRef.current, true); } : undefined}
         onKeyDown={(e) => startResize(columnKey, e)}
         role="separator"
         aria-orientation="vertical"
@@ -427,7 +489,7 @@ function ResizableHeader({ label, columnKey, widths, startResize, sortable, sort
         tabIndex={0}
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
-        title="Drag to resize"
+        title={fit ? 'Drag to resize; double-click to fit the column to its contents' : 'Drag to resize'}
         style={{
           position: 'absolute',
           right: 0,
@@ -723,15 +785,38 @@ function HouseAge({ row }) {
 // column's cell() for columns that need the table's handlers (for example a checkbox).
 function ColumnHeadCells({ cols, sortColumn = null, sortDirection = 'asc', onSortClick }) {
   return cols.visibleDefs.map((def) => (
-    <ResizableHeader key={def.key} label={def.label} columnKey={def.key} widths={cols.widths} startResize={cols.startResize}
+    <ResizableHeader key={def.key} label={def.label} columnKey={def.key} widths={cols.widths} startResize={cols.startResize} fit={cols.fit}
       sortable={def.sortable !== false} sortColumn={sortColumn} sortDirection={sortDirection} onSortClick={onSortClick} onMoveColumn={cols.move} />
   ));
 }
+// A number, alone or with its unit ("1,538", "35.4", "36 days", "500 gil", "12%", "new" for a sub's rank): set to the
+// right, as the plugin's tables do, so the figures line up down the column.
+const NUMBER_LIKE = /^(?:[-+]?[\d,]+(?:\.\d+)?\s*(?:gil|days?|%)?|new)$/;
+function plainText(node) {
+  if (node === null || node === undefined || node === false) return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(plainText).join('');
+  if (React.isValidElement(node)) {
+    if (['input', 'select', 'button', 'textarea', 'a'].includes(node.type)) return null;
+    const inner = plainText(node.props.children);
+    return inner;
+  }
+  return null;
+}
+function isNumberCell(content) {
+  if (typeof content === 'number') return true;
+  const text = plainText(content);
+  return typeof text === 'string' && text.trim() !== '' && /\d|^new$/.test(text.trim()) && NUMBER_LIKE.test(text.trim());
+}
 function ColumnBodyCells({ cols, row, ctx }) {
   // A column whose cell needs its own <td> (for example one with a hover tooltip) gives `td(row, ctx)` instead of `cell`.
-  return cols.visibleDefs.map((def) => (def.td
-    ? <React.Fragment key={def.key}>{def.td(row, ctx)}</React.Fragment>
-    : <td key={def.key} style={def.cellStyle ? def.cellStyle(row) : undefined}>{def.cell(row, ctx)}</td>));
+  return cols.visibleDefs.map((def) => {
+    if (def.td) return <React.Fragment key={def.key}>{def.td(row, ctx)}</React.Fragment>;
+    const content = def.cell(row, ctx);
+    const own = def.cellStyle ? def.cellStyle(row) : undefined;
+    const style = isNumberCell(content) && !(own && own.textAlign) ? { textAlign: 'right', fontVariantNumeric: 'tabular-nums', ...own } : own;
+    return <td key={def.key} style={style}>{content}</td>;
+  });
 }
 
 // A whole table from useTableColumns: the Columns menu's choice and order, resizable headers you can drag to

@@ -3,6 +3,20 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.15 - 2026-12-11
+
+### Changed
+- **Columns fit their contents:** columns start as wide as their contents on one line, and double-clicking the line
+  at a column's edge fits it again; widths you drag are still remembered (saved widths are reset this once).
+  Numbers are right-aligned, as the plugin's.
+- **Shopping List choices are shared:** Buy from vendors, Show held items and the price scope are kept in the
+  database, so the plugin and every PC show the same list. The two totals are on lines of their own.
+- **Sub Rules:** Character override is a drop-down with a search box, as the plugin's.
+
+### Fixed
+- **The "Synced" and "Plugin data" lines didn't update:** they only checked again on Refresh or when Settings
+  closed, so the time kept climbing while the plugin was syncing. They now check every 30 seconds.
+
 ## 1.13.14 - 2026-12-11
 
 ### Added

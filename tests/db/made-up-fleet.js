@@ -217,6 +217,8 @@ function fleet(seed, now) {
       gil_hr: Math.floor(random() * 10000), unmod_min_rank: pick(['90: SSUC', '', null]), min_rank_build: pick(['80: S+S+U+C+', null]) });
   }
   if (chance(0.7)) t.tier3_settings.push({ setting_key: 'shopping_progress', setting_value: pick(['{}', '{"24348":{"made":1,"outOf":2}}', 'not json']), updated_at: ago(1) });
+  if (chance(0.7)) t.tier3_settings.push({ setting_key: 'shopping_buy_from_vendors', setting_value: pick(['true', 'false']), updated_at: ago(1) });
+  if (chance(0.7)) t.tier3_settings.push({ setting_key: 'shopping_price_scope', setting_value: pick(['vendor', 'world:Maduin', 'dc:Dynamis']), updated_at: ago(1) });
   t.tier3_settings.push({ setting_key: 'universalis_enabled', setting_value: pick(['true', 'false', 'yes']), updated_at: ago(1) });
   t.tier3_settings.push({ setting_key: 'play_style', setting_value: pick(['auto', 'subs', 'retainers', 'both', 'Subs', 'none']), updated_at: ago(1) });
   for (const [pc, label] of [['DESKTOP-1', 'A'], ['DESKTOP-1', 'B'], ['LAPTOP', ''], ['DESKTOP-2', 'A'], ['OLD', 'C']]) {

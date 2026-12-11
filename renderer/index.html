@@ -50,6 +50,10 @@
     /* A table you can resize keeps each column at the width it is given, rather than stretching them all to fill
        the page: so the last column can be dragged too, the room left over sits after it, and a wider table scrolls. */
     table:has(> thead th.resizable) { width: max-content; }
+    /* As the plugin's: a cell's text stays on one line (cut off with "..." when the column is narrower); double-click
+       the line on a heading's right to fit the column. tables.jsx measures a column with .measuring. */
+    table:has(> thead th.resizable) > * > tr > td, table:has(> thead th.resizable) > thead th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    table.measuring > * > tr > td, table.measuring > thead th { white-space: nowrap !important; overflow: visible !important; }
     /* Cells coloured by meaning or by what they are (tables.jsx: GilText, Pips, toneClass). */
     .tone-good { color: var(--good); }
     .tone-warn { color: var(--warn); }
@@ -807,6 +811,7 @@
     .shopping-section { margin: 14px 0 22px; }
     .shopping-section h3 { margin: 0 0 6px; padding: 0 24px; font-size: 15px; color: var(--text); }
     .shopping-note { color: var(--dim); font-size: 12px; margin: 2px 0 6px; padding: 0 24px; }
+    .shopping-total-line { font-size: 13px; margin: 2px 0; padding: 0 24px; }
     .shopping-list > .error, .shopping-section > .status { padding-left: 24px; padding-right: 24px; }
     .shopping-section td .shopping-note { padding: 0; }
     .shopping-section tr.shopping-done td { color: var(--dim); }
