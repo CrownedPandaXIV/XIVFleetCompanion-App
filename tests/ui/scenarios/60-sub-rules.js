@@ -39,13 +39,13 @@ module.exports = async (t) => {
   await press(at57, 'Keep');
   check((await buttons(at57)).includes('Delete') && (await ranks()).length === saved + 2, 'Keep leaves the rule');
 
-  // Tidy up: the saved one deleted, the unsaved one taken off.
+  // Tidy up: the saved one deleted, the unsaved one taken off with Cancel.
   await press(at57, 'Delete');
   await press(at57, 'Delete it');
   await waitFor(`${rows}.length === ${saved + 1}`, 'the rule deleted', 15000);
   const last = saved;
-  await press(last, 'Delete');
-  await press(last, 'Delete it');
+  check((await buttons(last)).includes('Cancel') && !(await buttons(last)).includes('Delete'), 'the row not saved yet shows Cancel, as the plugin\'s');
+  await press(last, 'Cancel');
   await sleep(300);
   check((await ranks()).length === saved && !(await ranks()).includes('57'), 'deleted, and the unsaved row taken off');
 };

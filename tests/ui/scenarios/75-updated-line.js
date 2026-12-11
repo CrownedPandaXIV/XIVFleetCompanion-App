@@ -1,4 +1,6 @@
-// "Updated 12s ago (every 5 minutes)." under each page's controls, as the plugin's, on the pages the plugin shows it.
+// "Updated 12s ago (every 5 minutes)." under each page's controls, as the plugin's, on the pages the plugin shows it, on
+// the plugin's schedule: Subs every 30 seconds; characters, Free Companies, retainers and PCs every minute; the rest
+// every 5 minutes. The Summary says only "Updated 12s ago" (the schedule is in its hover).
 module.exports = async (t) => {
   const { ev, waitFor, check, nav, shot } = t;
   const pages = ['Summary', 'Trends', 'Subs', 'Route Optimization', 'Parts', 'Supplies', 'Salvage', 'Character Roster',
@@ -7,7 +9,9 @@ module.exports = async (t) => {
     await nav(page);
     const found = await waitFor(`!!document.querySelector('.main-pane .updated-line')`, `the Updated line on ${page}`, 20000).then(() => true, () => false);
     const text = found ? await ev(`document.querySelector('.main-pane .updated-line').innerText`) : '';
-    check(/^Updated \d+s ago \(every 5 minutes\)\.$/.test(text), `${page} shows when it was updated and how often: ${JSON.stringify(text)}`);
+    const every = page === 'Summary' ? '' : page === 'Subs' ? ' (every 30 seconds).'
+      : ['Character Roster', 'Retainers', 'Free Companies', 'PCs'].includes(page) ? ' (every minute).' : ' (every 5 minutes).';
+    check(new RegExp(`^Updated \\d+s ago${every.replace(/[().]/g, '\\$&')}$`).test(text), `${page} shows when it was updated and how often: ${JSON.stringify(text)}`);
     if (page === 'Subs') await shot('subs');
   }
   await nav('Inventory');
