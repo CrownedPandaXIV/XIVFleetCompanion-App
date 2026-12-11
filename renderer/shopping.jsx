@@ -359,7 +359,7 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
         <h3>Sub parts to craft <ColumnPicker cols={partCols} /></h3>
         <EditLine />
         <div className="shopping-note">
-          Tick parts off as you craft them; every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest,
+          Tick parts off as you craft them (here or in the game); every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest,
           it leaves the list by itself. The materials below are for every part on the list, made or not.
         </div>
         <ColumnTable cols={partCols} sort={partSort} rows={list.parts} rowKey={(p) => p.itemId} ctx={{ onSave: saveMade, marketKind: list.market && list.market.kind }}

@@ -71,11 +71,11 @@ function removalPlan(facts) {
   if (facts.packaged) removes.push('The app itself');
   if (facts.postgresHere && !removePostgres) {
     keeps.push(installedPort && !here
-      ? 'PostgreSQL itself (none of the app\'s databases is in it now; Settings → Database → Leftovers from moving the database can remove it)'
-      : 'PostgreSQL itself (the app didn\'t install it, so other things may use it)');
+      ? 'PostgreSQL itself (none of the fleet\'s databases is in it now; Settings → Database → Leftovers from moving the database can remove it)'
+      : 'PostgreSQL itself (it wasn\'t installed for XIV Fleet Companion, so other things may use it)');
   }
   if (c && !facts.dbOnThisPc) keeps.push(`The database on ${c.host} (it's on another PC)`);
-  if (facts.tailscaleHere && !canRemoveTailscale) keeps.push('Tailscale (the app didn\'t install it)');
+  if (facts.tailscaleHere && !canRemoveTailscale) keeps.push('Tailscale (it wasn\'t installed for XIV Fleet Companion)');
   if (facts.fleetFileHere) keeps.push('The plugin\'s fleet file (fleet.db) and its backups, in the same folder as the app\'s settings');
   keeps.push('Your backup files');
   keeps.push('The plugin (remove it in the game\'s plugin list)');

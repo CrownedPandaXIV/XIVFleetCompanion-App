@@ -541,6 +541,16 @@ function PartsView({ refreshKey }) {
           From each sub's Sub Rules, or Fight Club's best build from rank 85 for a sub with Fight Club builds ticked (both set below and on the
           Subs page, or in the plugin). Spares in bags, retainers and the FC chest are used first, then the parts other subs give up when upgraded.
         </div>
+        {/* Look ahead and Filter on one line above the tabs, then the tabs, and Detail's own controls inside it (as the plugin's). */}
+        <div className="controls">
+          <label style={{ whiteSpace: 'nowrap' }} title={LOOK_AHEAD_HELP}>
+            Look ahead{' '}
+            <select value={aheadDays} onChange={(e) => chooseAhead(Number(e.target.value))}>
+              {LOOK_AHEAD_CHOICES.map((c) => <option key={c.days} value={c.days}>{c.label}</option>)}
+            </select>
+          </label>
+          <FilterBox page="parts" value={partsFilter} onChange={setPartsFilter} />
+        </div>
         <div className="controls">
           <button onClick={() => setSubView('summary')} className={`sub-tab${subView === 'summary' ? ' active' : ''}`} aria-pressed={subView === 'summary'}>
             Summary
@@ -554,14 +564,11 @@ function PartsView({ refreshKey }) {
           <button onClick={() => setSubView('rules')} className={`sub-tab${subView === 'rules' ? ' active' : ''}`} aria-pressed={subView === 'rules'}>
             Sub Rules
           </button>
-          <label style={{ marginLeft: '16px', whiteSpace: 'nowrap' }} title={LOOK_AHEAD_HELP}>
-            Look ahead{' '}
-            <select value={aheadDays} onChange={(e) => chooseAhead(Number(e.target.value))}>
-              {LOOK_AHEAD_CHOICES.map((c) => <option key={c.days} value={c.days}>{c.label}</option>)}
-            </select>
-          </label>
-          {subView === 'detail' && !partsDetailSort.sortColumn && (
-            <label style={{ marginLeft: '16px' }}>
+        </div>
+        {subView === 'detail' && (
+        <div className="controls">
+          {!partsDetailSort.sortColumn && (
+            <label>
               <input
                 type="checkbox"
                 checked={groupByAccountEnabled}
@@ -570,14 +577,14 @@ function PartsView({ refreshKey }) {
               {' '}Group by account
             </label>
           )}
-          {subView === 'detail' && partsDetailSort.sortColumn && (
-            <button style={{ marginLeft: '16px' }} title={RESET_SORT_HOVER} onClick={() => partsDetailSort.resetSort(setGroupByAccountEnabled)}>
+          {partsDetailSort.sortColumn && (
+            <button title={RESET_SORT_HOVER} onClick={() => partsDetailSort.resetSort(setGroupByAccountEnabled)}>
               Reset Sorting
             </button>
           )}
-          {subView === 'detail' && <span style={{ marginLeft: '16px' }}><ColumnPicker cols={partsDetailCols} /></span>}
-          <FilterBox page="parts" value={partsFilter} onChange={setPartsFilter} />
+          <span style={{ marginLeft: '16px' }}><ColumnPicker cols={partsDetailCols} /></span>
         </div>
+        )}
 
         {subView === 'rules' && <SubRulesPanel refreshKey={refreshKey} onChanged={() => setRulesChanged((n) => n + 1)} />}
 

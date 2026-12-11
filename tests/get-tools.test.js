@@ -95,7 +95,7 @@ test('the download matches the version the database runs', () => {
     const { file } = chooseDownload(major * 10000 + 1, installers);
     assert.ok(file.url.includes(`postgresql-${major}.`) && /^[0-9A-F]{64}$/.test(file.sha256) && file.sizeMb > 300, `${major}: ${file.url}`);
   }
-  assert.deepStrictEqual(chooseDownload(130012, installers), { message: 'The database runs PostgreSQL 13. The app can get the backup tools for PostgreSQL 14 to 18 only.' });
+  assert.deepStrictEqual(chooseDownload(130012, installers), { message: 'The database runs PostgreSQL 13. The backup tools can be downloaded for PostgreSQL 14 to 18 only.' });
 });
 
 test('the unpacking script quotes paths for PowerShell', () => {

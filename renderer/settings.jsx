@@ -1137,7 +1137,7 @@ function SettingsModal({ onClose, initialTab = null, appMode = 'fleet' }) {
           {pgLoaded && (
             <div>
               <div className="settings-row">
-                <label>Host <input type="text" value={pgHost} onChange={(e) => setPgHost(e.target.value)} /></label>
+                <label>Address <input type="text" value={pgHost} onChange={(e) => setPgHost(e.target.value)} /></label>
                 <label>Port <input type="text" value={pgPort} onChange={(e) => setPgPort(e.target.value)} style={{ width: '70px' }} /></label>
               </div>
               <div className="settings-row">

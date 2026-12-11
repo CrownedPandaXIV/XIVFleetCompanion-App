@@ -983,7 +983,7 @@ function TrendDetailPanel({ kind, id, name, onClose, refreshKey }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginBottom: '12px' }}>
           <div>
             <h2 style={{ margin: 0 }}>{name}</h2>
-            <div className="trend-note" style={{ padding: 0 }}>{kind === 'character' ? 'Character' : 'Free Company'} trends</div>
+            <div className="trend-note" style={{ padding: 0 }}>{kind === 'character' ? 'Character trends' : 'Free Company trends'}</div>
           </div>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
             <div className="trend-segmented">

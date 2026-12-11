@@ -95,7 +95,7 @@ function RemoveButton({ what, title, onRemove, children, label = null }) {
 // wide the columns are). onRemove(row) resolves to true when the character was removed.
 function RemoveCharacterButton({ row, onRemove }) {
   return (
-    <RemoveButton what={`${row.name} (${row.world})`} title={`Remove ${row.name} from the app`} onRemove={() => onRemove(row)}>
+    <RemoveButton what={`${row.name} (${row.world})`} title={`Remove ${row.name} from the app and the game`} onRemove={() => onRemove(row)}>
       <p>
         This removes the character and what is stored for it: subs, retainers (and their market listings),
         inventory and Free Company details. Its chart history and venture rewards are kept but don't show.
@@ -158,7 +158,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
       <tbody ref={tbodyRef}>
         {rows.map((row) => (
           <tr key={row.cid} data-cid={row.cid}>
-            <td className="row-tools"><span className="drag-handle" title={dragOff ? 'Clear the filter to drag characters into a new order' : 'Drag to reorder'}>⠿</span><RemoveCharacterButton row={row} onRemove={onRemove} /></td>
+            <td className="row-tools"><span className="drag-handle" title={sortColumn ? 'Reset Sorting to drag characters into a new order' : dragOff ? 'Clear the filter to drag characters into a new order' : 'Drag to reorder'}>⠿</span><RemoveCharacterButton row={row} onRemove={onRemove} /></td>
             {cols.visibleDefs.map((def) => (
               def.td
                 ? <React.Fragment key={def.key}>{def.td(row)}</React.Fragment>

@@ -48,7 +48,7 @@ const HOUSE_WARNING_DUPLICATE_EXTRAS = ['x_account'];
 const READY_SUB_COLUMN_DEFS = [
   { key: 'character', label: 'Character', locked: true, cell: (r) => <CharacterName name={r.character_name} world={r.world} />, sort: (r) => r.character_name },
   { key: 'sub', label: 'Sub', cell: (r) => r.sub_name, sort: (r) => r.sub_name },
-  { key: 'rank', label: 'Rank', cell: (r) => (r.isNew ? <span className="dim" title="A sub not built yet: its first build">new</span> : r.rank), sort: (r) => Number(r.rank) },
+  { key: 'rank', label: 'Rank', cell: (r) => (r.isNew ? <span className="dim" title="A sub not built yet: its first build">new</span> : r.rank), sort: (r) => Number(r.rank), cellStyle: () => ({ textAlign: 'right' }) },
   // One part to a line, the class then the slot ("Shark Hull (to craft)"); a long one wraps.
   { key: 'parts', label: 'New parts', cell: (r) => r.parts.map((p, i) => (
     <div key={i} className="summary-part">{`${p.part} ${p.slot}`} <span className={p.spare ? 'dim' : 'tone-warn'}>({p.spare ? `spare in ${p.spare}` : 'to craft'})</span></div>
@@ -294,7 +294,13 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, fastKey, onOpenSetti
       // false: the database needs an update for it; { error }: it couldn't be loaded (said as it is).
       // A failed refresh keeps a figure already shown.
       const keepShown = (prev, r) => (prev && !prev.error ? prev : { error: r.error });
-      window.api.getLoot().then((r) => live && setVentures((prev) => (r.success ? (r.missing ? false : r) : keepShown(prev, r))));
+      // Vendor prices at once, then the market's when Universalis answers (as the plugin's).
+      let marketShown = false;
+      const showLoot = (r) => live && setVentures((prev) => (r.success ? (r.missing ? false : r) : keepShown(prev, r)));
+      window.api.getLoot({ vendorOnly: true }).then((r) => {
+        if (!marketShown) showLoot(r);
+        if (r.success && r.liveOn) window.api.getLoot().then((m) => { marketShown = true; showLoot(m); });
+      });
       window.api.getMarket().then((r) => live && setMarket((prev) => (r.success ? r : keepShown(prev, r))));
     }
     return () => { live = false; };

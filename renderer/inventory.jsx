@@ -39,7 +39,7 @@ function MultiCharacterPicker({ roster, selectedCids, onChange }) {
             }}
           >
             {r.name} ({r.world}){' '}
-            <button onClick={() => removeCid(r.cid)} style={{ fontSize: '0.8em', padding: '0 4px' }}>x</button>
+            <button onClick={() => removeCid(r.cid)} style={{ fontSize: '0.8em', padding: '0 4px' }}>×</button>
           </span>
         ))}
       </div>
@@ -287,7 +287,7 @@ function MultiFcPicker({ fcList, selectedFcIds, onChange }) {
             }}
           >
             {fc.fc_name} ({fc.member_names.join(', ')} — {fc.world}){' '}
-            <button onClick={() => removeFcId(fc.fc_id)} style={{ fontSize: '0.8em', padding: '0 4px' }}>x</button>
+            <button onClick={() => removeFcId(fc.fc_id)} style={{ fontSize: '0.8em', padding: '0 4px' }}>×</button>
           </span>
         ))}
       </div>

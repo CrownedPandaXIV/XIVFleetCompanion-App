@@ -372,8 +372,8 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
       <EditLine />
       {/* Each on its own line under the controls, as the plugin's: how close the Next rank dates came, and how many subs
           follow Fight Club's builds (the Fight Club builds column). */}
-      <div><ForecastAccuracy refreshKey={refreshKey} /></div>
-      <div className="dim subs-fc-count" title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits.">
+      <div className="page-note"><ForecastAccuracy refreshKey={refreshKey} /></div>
+      <div className="dim page-note subs-fc-count" title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits.">
         Fight Club builds: {rows.filter((r) => r.craft_enabled).length.toLocaleString()} of {rows.length.toLocaleString()} subs
       </div>
 

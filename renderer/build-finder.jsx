@@ -310,7 +310,7 @@ function BuildFinderView({ refreshKey, onOpenPlanner, compare }) {
           </label>
           <button onClick={add} disabled={goals.length >= 5 || !onMap.length}>Add</button>
         </div>
-        {goals.length === 0 && <div className="dim">Add up to 5 sectors, then say what you want from each.</div>}
+        {goals.length === 0 && <div className="dim finder-note">Add up to 5 sectors, then say what you want from each.</div>}
         {goals.map((g, i) => {
           const s = sectorOf.get(g.sectorId) || { letter: '?', name: `Sector ${g.sectorId}`, items: [] };
           const itemOf = new Map((s.items || []).map((it) => [it.itemId, it]));

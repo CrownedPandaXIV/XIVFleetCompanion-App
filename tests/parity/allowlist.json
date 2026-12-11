@@ -109,12 +109,6 @@
     },
     {
       "side": "app",
-      "text": "What's new",
-      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
-      "where": "renderer/app.jsx:298"
-    },
-    {
-      "side": "app",
       "text": "It is also installed the next time you close the app.",
       "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:298"
@@ -319,12 +313,6 @@
     },
     {
       "side": "app",
-      "text": "Each character's latest data from the plugin. Drag rows to reorder.",
-      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
-      "where": "renderer/app.jsx:753"
-    },
-    {
-      "side": "app",
       "text": "Choose a page on the left.",
       "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
       "where": "renderer/app.jsx:918"
@@ -457,12 +445,6 @@
     },
     {
       "side": "app",
-      "text": "Search FCs by name, member, or world...",
-      "why": "medium: the app picks with chips and a search box; the plugin with a ticked list",
-      "where": "renderer/inventory.jsx:298"
-    },
-    {
-      "side": "app",
       "text": "Couldn't load these chests",
       "why": "same: built from a template in the plugin",
       "where": "renderer/inventory.jsx:430"
@@ -472,12 +454,6 @@
       "text": "Nothing held. The chest may be empty, or Allagan Tools hasn't seen it yet: it only knows a Free Company chest once it has been opened in the game.",
       "why": "same: built from a template in the plugin",
       "where": "renderer/inventory.jsx:451"
-    },
-    {
-      "side": "app",
-      "text": "Search characters to add...",
-      "why": "medium: the app picks with chips and a search box; the plugin with a ticked list",
-      "where": "renderer/inventory.jsx:50"
     },
     {
       "side": "app",
@@ -529,12 +505,6 @@
     },
     {
       "side": "app",
-      "text": "is still on. A PC that's no longer used can be removed with the × beside its name.",
-      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
-      "where": "renderer/pcs.jsx:153"
-    },
-    {
-      "side": "app",
       "text": "Its PC runs a plugin older than 0.10.0.",
       "why": "same: built from a template in the plugin",
       "where": "renderer/pcs.jsx:191"
@@ -571,18 +541,6 @@
     },
     {
       "side": "app",
-      "text": "Clear the filter to drag characters into a new order",
-      "why": "medium: the app reorders by dragging; the plugin with Up/Down buttons",
-      "where": "renderer/roster.jsx:161"
-    },
-    {
-      "side": "app",
-      "text": "Drag to reorder",
-      "why": "medium: the app reorders by dragging; the plugin with Up/Down buttons",
-      "where": "renderer/roster.jsx:161"
-    },
-    {
-      "side": "app",
       "text": "Below the low-ceruleum warning (Settings → General → Warnings)",
       "why": "medium: the app's Settings page path; the plugin's settings window differs",
       "where": "renderer/roster.jsx:19"
@@ -595,20 +553,8 @@
     },
     {
       "side": "app",
-      "text": "Removing...",
-      "why": "medium: the app confirms in the row; the plugin in a popup",
-      "where": "renderer/roster.jsx:84"
-    },
-    {
-      "side": "app",
-      "text": "Yes, remove",
-      "why": "medium: the app confirms in the row; the plugin in a popup",
-      "where": "renderer/roster.jsx:84"
-    },
-    {
-      "side": "app",
-      "text": "from the app",
-      "why": "medium: says where the removal is done",
+      "text": "from the app and the game",
+      "why": "medium: the plugin builds the same hover from pieces (\"Remove X from the \" + \"app and the game\", or \"fleet\" on a fleet file).",
       "where": "renderer/roster.jsx:98"
     },
     {
@@ -637,12 +583,6 @@
     },
     {
       "side": "app",
-      "text": "Connection successful.",
-      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
-      "where": "renderer/settings.jsx:1008"
-    },
-    {
-      "side": "app",
       "text": "Close Settings and open it again once the database is back.",
       "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1061"
@@ -652,24 +592,6 @@
       "text": "Couldn't load these settings",
       "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1061"
-    },
-    {
-      "side": "app",
-      "text": "(already set - leave blank to keep)",
-      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
-      "where": "renderer/settings.jsx:1200"
-    },
-    {
-      "side": "app",
-      "text": "(not set)",
-      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
-      "where": "renderer/settings.jsx:1200"
-    },
-    {
-      "side": "app",
-      "text": "Setting up another PC, the plugin or Tailscale? See",
-      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
-      "where": "renderer/settings.jsx:1210"
     },
     {
       "side": "app",
@@ -919,12 +841,6 @@
     },
     {
       "side": "app",
-      "text": "Backups of the fleet file",
-      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
-      "where": "renderer/settings.jsx:430"
-    },
-    {
-      "side": "app",
       "text": "The plugin backs the file up once a day and keeps the newest",
       "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:431"
@@ -967,12 +883,6 @@
     },
     {
       "side": "app",
-      "text": "This is version",
-      "why": "medium: the app's own updates; Dalamud updates the plugin",
-      "where": "renderer/settings.jsx:506"
-    },
-    {
-      "side": "app",
       "text": "Check for updates",
       "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:507"
@@ -1000,18 +910,6 @@
       "text": "Try new versions on this PC before everyone else gets them. Test versions may still have problems.",
       "why": "medium: the app's own updates; Dalamud updates the plugin",
       "where": "renderer/settings.jsx:522"
-    },
-    {
-      "side": "app",
-      "text": "Hide what's new",
-      "why": "medium: the app's own updates; Dalamud updates the plugin",
-      "where": "renderer/settings.jsx:527"
-    },
-    {
-      "side": "app",
-      "text": "What changed in this version and the few before it.",
-      "why": "medium: the app's own updates; Dalamud updates the plugin",
-      "where": "renderer/settings.jsx:528"
     },
     {
       "side": "app",
@@ -1069,18 +967,6 @@
     },
     {
       "side": "app",
-      "text": "Setup Help → The plugin",
-      "why": "medium: the app's Setup Help tab",
-      "where": "renderer/settings.jsx:680"
-    },
-    {
-      "side": "app",
-      "text": "How to install them",
-      "why": "medium: the app's Setup Help tab",
-      "where": "renderer/settings.jsx:680"
-    },
-    {
-      "side": "app",
       "text": "Universalis (universalis.app) collects market board prices from players. With this on, the app asks it for the listings and the last week's sales of each item on the character's home world, data center and region. The market price is the cheapest listing, skipping a lone listing far below the others and checked against those sales. It's shown next to the vendor prices: the market value of loot and venture rewards on the Income page, which of your listings someone sells cheaper on the Gil & Market page, and the Sub Calculator's loot. The Parts page's Shopping List shows what its parts and materials cost to buy from the cheapest listings (on the world, data center or region you pick there). Only item numbers and world, data center or region names are sent. Prices are kept for 30 minutes. Items not sold on the market board (such as salvage) keep their vendor price.",
       "why": "medium: says the app asks it; the plugin says the plugin",
       "where": "renderer/settings.jsx:710"
@@ -1105,33 +991,15 @@
     },
     {
       "side": "app",
-      "text": "Speed Check",
-      "why": "medium: the app's Speed Check (app setup)",
-      "where": "renderer/settings.jsx:871"
-    },
-    {
-      "side": "app",
       "text": "If tabs are slow to load, this finds out why: how long reaching the database takes, how the app finds your characters, what else the database is busy with, and how long each tab takes. It only reads, and takes up to a minute.",
       "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:872"
     },
     {
       "side": "app",
-      "text": "Run speed check",
-      "why": "medium: the app's Speed Check (app setup)",
-      "where": "renderer/settings.jsx:876"
-    },
-    {
-      "side": "app",
       "text": "Couldn't copy: try again",
       "why": "medium: the app's Speed Check (app setup)",
       "where": "renderer/settings.jsx:877"
-    },
-    {
-      "side": "app",
-      "text": "The speed check couldn't run",
-      "why": "medium: the app's Speed Check (app setup)",
-      "where": "renderer/settings.jsx:880"
     },
     {
       "side": "app",
@@ -1177,8 +1045,8 @@
     },
     {
       "side": "app",
-      "text": "Tick parts off as you craft them; every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest, it leaves the list by itself. The materials below are for every part on the list, made or not.",
-      "why": "medium: says who sees the ticks each side's way (\"here or in the app\", \"every game on this PC\")",
+      "text": "Tick parts off as you craft them (here or in the game); every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest, it leaves the list by itself. The materials below are for every part on the list, made or not.",
+      "why": "medium: each says where else the list can be ticked (the app: \"here or in the game\"; the plugin: \"here or in the app\").",
       "where": "renderer/shopping.jsx:361"
     },
     {
@@ -1312,12 +1180,6 @@
       "text": "Show chart",
       "why": "medium: the app opens a chart in the page; the plugin in its own view",
       "where": "renderer/trends.jsx:940"
-    },
-    {
-      "side": "app",
-      "text": "Trends for",
-      "why": "medium: the app's chart title; the plugin's chart view has Back to Trends",
-      "where": "renderer/trends.jsx:980"
     },
     {
       "side": "plugin",
@@ -1459,12 +1321,6 @@
     },
     {
       "side": "plugin",
-      "text": "by CrownedPandaXIV.",
-      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:395"
-    },
-    {
-      "side": "plugin",
       "text": "not running (optional)",
       "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:418"
@@ -1549,9 +1405,9 @@
     },
     {
       "side": "plugin",
-      "text": "Database: not set up yet (open the settings)",
-      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:500"
+      "text": "Database: not set up yet (Settings → Database)",
+      "why": "plugin only: the Status page.",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:501"
     },
     {
       "side": "plugin",
@@ -1585,18 +1441,6 @@
     },
     {
       "side": "plugin",
-      "text": "Database tools",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:129"
-    },
-    {
-      "side": "plugin",
-      "text": "Your fleet is in one file on this PC (Just this PC), so there's nothing to set up here. These tools are for a database shared between PCs: to switch to one, use Move your fleet (above).",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:135"
-    },
-    {
-      "side": "plugin",
       "text": "This PC: PostgreSQL",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
@@ -1615,12 +1459,6 @@
     },
     {
       "side": "plugin",
-      "text": "Playing on one PC? You don't need a database: Move your fleet (above) moves it into one file on this PC.",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:163"
-    },
-    {
-      "side": "plugin",
       "text": "Every PC is on one home network (no Tailscale needed)",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:169"
@@ -1636,6 +1474,12 @@
       "text": "Choose PostgreSQL's master password",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:173"
+    },
+    {
+      "side": "plugin",
+      "text": "Playing on one PC? You don't need a database: Move your fleet (Settings → Database) moves it into one file on this PC.",
+      "why": "plugin only: the fleet file is chosen and moved in the game (the app says the same from its side).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:174"
     },
     {
       "side": "plugin",
@@ -1663,12 +1507,6 @@
     },
     {
       "side": "plugin",
-      "text": "This PC has no Tailscale or home network address. Set up Tailscale first (Set up this PC).",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:271"
-    },
-    {
-      "side": "plugin",
       "text": "Moved. This PC now uses the database here. Your other PCs switch to",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
@@ -1681,21 +1519,15 @@
     },
     {
       "side": "plugin",
-      "text": "unused. Once every PC has switched, you can remove it there: Database tools → Leftovers from moving the database.",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
-    },
-    {
-      "side": "plugin",
       "text": "This takes a few minutes, longer for a big database. Keep the game open. The plugins pause while the copy is made and catch up afterwards.",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:321"
     },
     {
       "side": "plugin",
-      "text": "The plugin's address for Dalamud's Custom Plugin Repositories: https://raw.githubusercontent.com/CrownedPandaXIV/XIVFleetCompanion-Releases/main/repo.json",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:376"
+      "text": "This PC has no Tailscale or home network address. Set up Tailscale first (Setup Help → Set up this PC).",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:324"
     },
     {
       "side": "plugin",
@@ -1741,12 +1573,6 @@
     },
     {
       "side": "plugin",
-      "text": "Copy the details",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:395"
-    },
-    {
-      "side": "plugin",
       "text": "The plugin stays, and keeps using the database on your other PC.",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:428"
@@ -1765,12 +1591,6 @@
     },
     {
       "side": "plugin",
-      "text": "The database is on this PC, but this PC has no address other PCs can use yet. Install Tailscale (Set up this PC), or connect this PC to your home network, then come back here.",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:462"
-    },
-    {
-      "side": "plugin",
       "text": "No database connection.",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:471"
@@ -1780,18 +1600,6 @@
       "text": "Windows could not remove the scheduled task",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:480"
-    },
-    {
-      "side": "plugin",
-      "text": "Password: the same one you use on this PC (never shown here)",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:482"
-    },
-    {
-      "side": "plugin",
-      "text": "Not connecting? On the other PC, type these into the database settings and click Test Database Connection (it tries them before saving): it says what's wrong.",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:486"
     },
     {
       "side": "plugin",
@@ -1807,15 +1615,51 @@
     },
     {
       "side": "plugin",
-      "text": "Include what you did, what you expected, and what happened instead, and the details below (they never have passwords in them). For something about the plugin or the game, also /xivfleet check's Copy results.",
-      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:496"
-    },
-    {
-      "side": "plugin",
       "text": "For when you're done with XIV Fleet Companion on this PC. Removing the plugin in the game's plugin list removes only the plugin, and keeps your database, PostgreSQL and Tailscale; this removes the rest too.",
       "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:521"
+    },
+    {
+      "side": "plugin",
+      "text": "Your fleet is in one file on this PC (Just this PC), so there's no database for other PCs to connect to. To share it, use Move your fleet (Settings → Database).",
+      "why": "plugin only: the fleet file is chosen and moved in the game (the app says the same from its side).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:564"
+    },
+    {
+      "side": "plugin",
+      "text": "This PC isn't connected to a database yet. Enter its details in the Database tab first; this page then shows what to type on your other PCs.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:569"
+    },
+    {
+      "side": "plugin",
+      "text": "Not connecting? On the other PC, type these into Settings → Database and click Test Database Connection (it tries them before saving): it says what's wrong.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:618"
+    },
+    {
+      "side": "plugin",
+      "text": "This plugin's details (they never have passwords in them)",
+      "why": "medium: what to include from this side (the plugin's details and Dalamud's log; the app's version and its log folder).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:643"
+    },
+    {
+      "side": "plugin",
+      "text": "The app's version, if you use it: in the app, Settings → Setup Help → Found a problem?.",
+      "why": "medium: what to include from this side (the plugin's details and Dalamud's log; the app's version and its log folder).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:648"
+    },
+    {
+      "side": "plugin",
+      "text": "For something about the plugin or the game: type /xivfleet check in the game, click Copy results and paste them in.",
+      "why": "medium: what to include from this side (the plugin's details and Dalamud's log; the app's version and its log folder).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:649"
+    },
+    {
+      "side": "plugin",
+      "text": "The plugin's log: type /xllog in the game. It says what the plugin did and any errors.",
+      "why": "medium: what to include from this side (the plugin's details and Dalamud's log; the app's version and its log folder).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:650"
     },
     {
       "side": "plugin",
@@ -1825,63 +1669,9 @@
     },
     {
       "side": "plugin",
-      "text": "Move characters up or down, then save. The order is the Character Roster's everywhere",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:280"
-    },
-    {
-      "side": "plugin",
-      "text": "in the game and the app.",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:280"
-    },
-    {
-      "side": "plugin",
-      "text": "Save order",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:283"
-    },
-    {
-      "side": "plugin",
-      "text": "To top",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:321"
-    },
-    {
-      "side": "plugin",
-      "text": "Remove this PC from the list (a PC no longer used, or renamed) This removes the PC's row and its last \"Check what I can see\" result. Characters and their data stay. If the plugin still runs there, the PC comes back at its next sync.",
-      "why": "medium: the plugin's remove popups; the app confirms in the row",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:435"
-    },
-    {
-      "side": "plugin",
-      "text": "This removes the character and what is stored for it: subs, retainers (and their market listings), inventory and Free Company details. Its chart history and venture rewards are kept but don't show. If the plugin still syncs it, it comes back at the next sync (with its chart history), so untick it in the plugin's Characters list first.",
-      "why": "medium: the plugin's popup text; the app confirms in the row",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:460"
-    },
-    {
-      "side": "plugin",
-      "text": "Can't be undone. If a game still syncs this character, it comes back at the next sync.",
-      "why": "medium: the plugin's remove popups; the app confirms in the row",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:473"
-    },
-    {
-      "side": "plugin",
       "text": "every game on this PC sees it.",
       "why": "medium: says who sees the ticks each side's way (\"here or in the app\", \"every game on this PC\")",
       "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:512"
-    },
-    {
-      "side": "plugin",
-      "text": "Choose characters",
-      "why": "medium: the plugin picks from a ticked list; the app with chips",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:131"
-    },
-    {
-      "side": "plugin",
-      "text": "Choose Free Companies",
-      "why": "medium: the plugin picks from a ticked list; the app with chips",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:175"
     },
     {
       "side": "plugin",
@@ -1894,24 +1684,6 @@
       "text": "The Levelling Plan needs the game's sub data, which couldn't be read.",
       "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
       "where": "XIVFleetCompanion/Windows/MainWindow.Levelling.cs:82"
-    },
-    {
-      "side": "plugin",
-      "text": "Change order",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:174"
-    },
-    {
-      "side": "plugin",
-      "text": "Move characters up or down in the Character Roster order (used everywhere",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:175"
-    },
-    {
-      "side": "plugin",
-      "text": "in the game and the app).",
-      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:175"
     },
     {
       "side": "plugin",
@@ -1942,18 +1714,6 @@
       "text": "Each game on this PC that syncs, per account label, as of its last sync.",
       "why": "plugin only: the Just this PC mode",
       "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:425"
-    },
-    {
-      "side": "plugin",
-      "text": "\"Check what I can see\" (/xivfleet check) on a PC also shows its result here. A PC no longer used can be removed with the Remove button beside it.",
-      "why": "medium: the app says 'The plugin's'; the plugin also covers 'Just this PC'",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:426"
-    },
-    {
-      "side": "plugin",
-      "text": "is still on. A PC that's no longer used can be removed with the Remove button beside it.",
-      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:490"
     },
     {
       "side": "plugin",
@@ -2077,30 +1837,6 @@
     },
     {
       "side": "plugin",
-      "text": "Shared with the app",
-      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:34"
-    },
-    {
-      "side": "plugin",
-      "text": "Fleet settings",
-      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:34"
-    },
-    {
-      "side": "plugin",
-      "text": "Saved in the database: the app and every PC's plugin use the same.",
-      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:35"
-    },
-    {
-      "side": "plugin",
-      "text": "Saved in the fleet file: every game on this PC uses the same.",
-      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:35"
-    },
-    {
-      "side": "plugin",
       "text": "with a class. Showing",
       "why": "same: built from a template in the app / says the plugin asks it",
       "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:69"
@@ -2113,15 +1849,153 @@
     },
     {
       "side": "plugin",
-      "text": "gil for those, from the cheapest listing up. The other",
-      "why": "same: the app's gil text comes from a helper",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:128"
+      "text": "Dalamud keeps the plugin up to date by itself.",
+      "why": "medium: Dalamud updates the plugin, and its changelog is built into it (the app updates itself and reads its own).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:111"
     },
     {
       "side": "plugin",
-      "text": "Reading what the fleet holds...",
-      "why": "plugin only: the plugin reads what's held before working the list out itself",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:351"
+      "text": "The changelog couldn't be read.",
+      "why": "medium: Dalamud updates the plugin, and its changelog is built into it (the app updates itself and reads its own).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:123"
+    },
+    {
+      "side": "plugin",
+      "text": "This PC keeps its fleet in the plugin's file, not a shared database. Every game on this PC reads and edits the same file, and the app on this PC does too, so nothing needs setting up here.",
+      "why": "plugin only: the fleet file is chosen and moved in the game (the app says the same from its side).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:192"
+    },
+    {
+      "side": "plugin",
+      "text": "Choose where your fleet is kept first (the Summary page asks).",
+      "why": "plugin only: the plugin is where the fleet is first set up (the app has its setup wizard).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:218"
+    },
+    {
+      "side": "plugin",
+      "text": "In the game, type /xlsettings and open the Experimental tab.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:329"
+    },
+    {
+      "side": "plugin",
+      "text": "Under Custom Plugin Repositories, paste each address into the empty box and click +",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:330"
+    },
+    {
+      "side": "plugin",
+      "text": "Tick Enabled next to each, then click Save and Close.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:341"
+    },
+    {
+      "side": "plugin",
+      "text": "Type /xlplugins, search for XIV Fleet Companion and click Install. Install the plugins it works with the same way",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:343"
+    },
+    {
+      "side": "plugin",
+      "text": "Type /xivfleet and open its Settings → Database.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:366"
+    },
+    {
+      "side": "plugin",
+      "text": "Enter the address, port, database name, username and password: the same as on this PC (see Connect another PC). The password is kept in Windows Credential Manager.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:367"
+    },
+    {
+      "side": "plugin",
+      "text": "Under Characters (Settings → General), choose who to sync: everyone AutoRetainer knows (the default), or only the ones you tick.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:368"
+    },
+    {
+      "side": "plugin",
+      "text": "Type /xivfleet check: it lists, character by character, what the plugin can see and what to open in the game to fill any gaps.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:370"
+    },
+    {
+      "side": "plugin",
+      "text": "The PCs page (here or in the app) shows every PC running the plugin, its version and when it last synced.",
+      "why": "medium: each names the other place (the app: \"here or in the game\"; the plugin: \"here or in the app\").",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:371"
+    },
+    {
+      "side": "plugin",
+      "text": "Go to tailscale.com, click Get started and sign up (a Google, Microsoft or GitHub login works).",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:391"
+    },
+    {
+      "side": "plugin",
+      "text": "Download Tailscale for Windows from tailscale.com/download and install it on the database PC and on every PC that runs the app or the game.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:393"
+    },
+    {
+      "side": "plugin",
+      "text": "On each one, click the Tailscale icon by the clock and Log in with the same account. PCs on different accounts can't see each other.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:394"
+    },
+    {
+      "side": "plugin",
+      "text": "On the database PC, open Setup Help → Connect another PC (in the app or here): the Tailscale address is shown there (it looks like 100.x.x.x).",
+      "why": "medium: each names the other place (the app: \"here or in the game\"; the plugin: \"here or in the app\").",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:396"
+    },
+    {
+      "side": "plugin",
+      "text": "Enter the database's details in Settings → Database first: the test uses them.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:412"
+    },
+    {
+      "side": "plugin",
+      "text": "On the database PC, Setup Help → Connect another PC → Let other PCs connect does all of this for you. To do it by hand instead (once, on the database PC)",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:436"
+    },
+    {
+      "side": "plugin",
+      "text": "Let PostgreSQL listen for other PCs. Open postgresql.conf in PostgreSQL's data folder (usually C:\\Program Files\\PostgreSQL\\<version>\\data) in Notepad, run as administrator. Find the listen_addresses line and change it to",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:437"
+    },
+    {
+      "side": "plugin",
+      "text": "Let your PCs in. In pg_hba.conf in the same folder, add this line at the end (it lets in any of your Tailscale PCs, with the password)",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:440"
+    },
+    {
+      "side": "plugin",
+      "text": "Restart PostgreSQL: open Services from the Start menu, right-click the one named postgresql-x64-… and click Restart.",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:447"
+    },
+    {
+      "side": "plugin",
+      "text": "Open the firewall. Right-click the Start button, open Terminal (Admin) and paste",
+      "why": "medium: the app shows commands, buttons and places in bold or code, which splits its sentence into pieces; the plugin draws it as one line of text (the words are the same).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:448"
+    },
+    {
+      "side": "plugin",
+      "text": "This PC isn't connected to the database yet: enter its details in",
+      "why": "plugin only: the plugin is where the fleet is first set up (the app has its setup wizard).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.SettingsTabs.cs:82"
+    },
+    {
+      "side": "plugin",
+      "text": "gil for those, from the cheapest listing up. The other",
+      "why": "same: the app's gil text comes from a helper",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:128"
     },
     {
       "side": "plugin",
@@ -2305,9 +2179,9 @@
     },
     {
       "side": "plugin",
-      "text": "For playing on more than one PC. One PC keeps the database: Settings → Database tools → Set up this PC installs and sets it up. The other PCs enter its details in Settings.",
-      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:72"
+      "text": "For playing on more than one PC. One PC keeps the database: Settings → Setup Help → Set up this PC installs and sets it up. The other PCs enter its details in Settings → Database.",
+      "why": "plugin only: the plugin is where the fleet is first set up (the app has its setup wizard).",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:73"
     },
     {
       "side": "plugin",
@@ -2320,12 +2194,6 @@
       "text": "Could not chart this",
       "why": "plugin only: an ImGui plot error",
       "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:406"
-    },
-    {
-      "side": "plugin",
-      "text": "Back to Trends",
-      "why": "medium: the plugin's chart view replaces the page",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:612"
     },
     {
       "side": "plugin",

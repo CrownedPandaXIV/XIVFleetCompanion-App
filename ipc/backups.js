@@ -108,7 +108,7 @@ ipcMain.handle('backups:get-tools', (event) => exclusive('getting the backup too
   if (process.platform !== 'win32') return { success: false, error: 'Only on Windows.' };
   const send = (text) => { if (!event.sender.isDestroyed()) event.sender.send('backups:tools-progress', text); };
   // The tools that match the database's PostgreSQL version.
-  send('Asking the database its version...');
+  send('Asking the database which PostgreSQL version it runs...');
   let versionNum;
   try {
     const config = loadPostgresConfig();

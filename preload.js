@@ -192,7 +192,7 @@ contextBridge.exposeInMainWorld('api', {
   getPcs: () => invoke('get-pcs'),
   getThisPcSync: () => invoke('get-this-pc-sync'),
   removePc: (pcName, accountLabel) => invoke('remove-pc', pcName, accountLabel),
-  getLoot: () => invoke('get-loot'),
+  getLoot: (opts) => invoke('get-loot', opts),
   getMarket: () => invoke('get-market'),
   saveMarketSettings: (settings) => invoke('save-market-settings', settings),
   saveShoppingProgress: (input) => invoke('save-shopping-progress', input),

@@ -313,8 +313,13 @@ function NewDatabaseSection({ onCreated, connected }) {
   const [status, setStatus] = useState('');
   const [working, setWorking] = useState(false);
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  // A password to use (as the plugin's): put in both boxes.
+  const suggest = async () => {
+    const pw = await window.api.suggestPassword();
+    if (typeof pw === 'string') setForm((f) => ({ ...f, password: pw, repeat: pw }));
+  };
   const create = async () => {
-    if (form.password !== form.repeat) { setStatus("The two passwords for the app don't match."); return; }
+    if (form.password !== form.repeat) { setStatus("The two passwords don't match."); return; }
     setWorking(true);
     setStatus('Creating...');
     const r = await window.api.createDatabase(form);
@@ -356,6 +361,7 @@ function NewDatabaseSection({ onCreated, connected }) {
       <div className="settings-row">
         <label>Its password <input type="password" className="newdb-password" value={form.password} onChange={set('password')} /></label>
         <label>Again <input type="password" className="newdb-repeat" value={form.repeat} onChange={set('repeat')} /></label>
+        <button className="newdb-suggest" onClick={suggest}>Suggest one</button>
       </div>
       <div className="alerts-help">Its password is what you'll type on your other PCs, in the app and in the plugin, so pick one you can find again (at least 8 characters).</div>
       <div className="settings-row">
@@ -661,20 +667,20 @@ function SetupPlugin({ details, onConnect }) {
       </p>
       <h4>3. Connect it to the database</h4>
       <ol>
-        <li>Type <code>/xivfleet</code> and open its settings.</li>
+        <li>Type <code>/xivfleet</code> and open its <strong>Settings → Database</strong>.</li>
         {onConnect ? (
-          <li>Enter the address, port, database name, username and password: the same as in this app (<button className="link-button" onClick={onConnect}>see Connect another PC</button>). The password is kept in Windows Credential Manager.</li>
+          <li>Enter the address, port, database name, username and password: the same as on this PC (<button className="link-button" onClick={onConnect}>see Connect another PC</button>). The password is kept in Windows Credential Manager.</li>
         ) : (
           // A PC that only plays has no connection of its own to copy: the details are on the database PC.
           <li>Enter the address, port, database name, username and password shown on the database PC, in its app under
             Settings → Setup Help → Connect another PC. The password is kept in Windows Credential Manager.</li>
         )}
-        <li>Under <strong>Characters</strong>, choose who to sync: everyone AutoRetainer knows (the default), or only the ones you tick.</li>
+        <li>Under <strong>Characters</strong> (Settings → General), choose who to sync: everyone AutoRetainer knows (the default), or only the ones you tick.</li>
       </ol>
       <h4>4. Check it</h4>
       <ol>
         <li>Type <code>/xivfleet check</code>: it lists, character by character, what the plugin can see and what to open in the game to fill any gaps.</li>
-        <li>In this app, the <strong>PCs</strong> tab shows every PC running the plugin, its version and when it last synced.</li>
+        <li>The <strong>PCs</strong> page (here or in the game) shows every PC running the plugin, its version and when it last synced.</li>
       </ol>
     </div>
   );
@@ -711,7 +717,7 @@ function SetupTailscale({ details }) {
       </ol>
       <h4>3. Find the database PC's address</h4>
       <ol>
-        <li>On the database PC, open this app's <strong>Setup Help → Connect another PC</strong>: the Tailscale address is shown there (it looks like <code>100.x.x.x</code>).</li>
+        <li>On the database PC, open <strong>Setup Help → Connect another PC</strong> (here or in the game): the Tailscale address is shown there (it looks like <code>100.x.x.x</code>).</li>
         <li>Or click the Tailscale icon by the clock on the database PC: its address is at the top of the menu.</li>
         <li>Use that as the address in the app and the plugin on your other PCs.</li>
       </ol>

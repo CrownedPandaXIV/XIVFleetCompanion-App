@@ -3,6 +3,31 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.14 - 2026-12-11
+
+### Added
+- **Export button** beside Columns on every table: the same Copy table and Export to CSV as right-clicking it.
+- **Suggest one** in New database on this PC, as the plugin's.
+
+### Changed
+- **Matched to the plugin (third parity review):**
+  - Summary and Income show venture and loot income at vendor prices at once, and add the market's when Universalis
+    answers (they waited for it before, up to a minute). The Ready for New Parts table's Rank is right-aligned.
+  - Parts: Look ahead and Filter on one line above the tabs; Detail's Group by account and Columns inside Detail.
+  - Route Finder: Your maps shows each sector's full name; the letters that can be explored next in amber.
+  - Character Roster: the drag grip says "Reset Sorting to drag..." while sorted; × says "Remove ... from the app
+    and the game".
+  - Settings: the connection's first box is "Address"; "The two passwords don't match."; Setup Help's plugin and
+    Tailscale steps point to Settings → Database and Settings → General. Shopping List: "(here or in the game)".
+  - Messages: "Asking the database which PostgreSQL version it runs...", "The backup tools can be downloaded for
+    PostgreSQL X to Y only.", and Remove everything's "it wasn't installed for XIV Fleet Companion".
+
+### Fixed
+- Notes on Subs and Trends lined up with the rest of the page; Route Finder and Build Finder notes in the note size;
+  the Retainers and Free Companies account headings the same size as on other pages; the Income price-adjusted note
+  in amber; a gap between Group by account and Columns on Income; Gil & Market's Filter box no longer indented; the
+  Route Finder legend no longer hovers "A: undefined"; Inventory's chips use ×.
+
 ## 1.13.13 - 2026-12-11
 
 ### Changed

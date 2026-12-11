@@ -334,6 +334,7 @@ function ColumnPicker({ cols }) {
   return (
     <span ref={boxRef} className="column-chooser-wrap">
       <button onClick={() => setOpen(!open)}>Columns</button>
+      <TableExportButton />
       {cols.extrasFailed && !open && <span style={{ color: 'var(--danger)', marginLeft: 8 }}>Some added columns could not load</span>}
       {open && (
         <div className="column-chooser">
@@ -755,7 +756,7 @@ function ColumnTable({ cols, sort, rows, rowKey, rowClassName, className, ctx })
   );
 }
 
-// ---- "Copy table" / "Export to CSV": right-click any table in the app ----
+// ---- "Copy table" / "Export to CSV": right-click any table in the app, or its Export button ----
 
 // What a cell shows, as text: a box's value, a list's choice, a tick as Yes/No, otherwise its text (for a
 // heading as written, not in the capitals the page shows it in, and without the sort arrow).
@@ -865,6 +866,30 @@ function tableTitle(table) {
   return [...new Set(parts)].join(' - ') || 'Table';
 }
 
+// The first table after a control (its next siblings, then its parents' next siblings): the table its controls belong to.
+function tableAfter(el) {
+  for (let node = el; node && node !== document.body; node = node.parentElement) {
+    for (let s = node.nextElementSibling; s; s = s.nextElementSibling) {
+      if (s.tagName === 'TABLE') return s;
+      const inside = s.querySelector && s.querySelector('table');
+      if (inside) return inside;
+    }
+  }
+  return null;
+}
+
+// Export beside Columns, as the plugin's: the same menu as right-clicking the table (Copy table, Export to CSV).
+function TableExportButton() {
+  const open = (e) => {
+    const table = tableAfter(e.currentTarget.closest('.controls') || e.currentTarget);
+    if (!table) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    // After this click has finished (a click anywhere closes the menu).
+    setTimeout(() => document.dispatchEvent(new CustomEvent('table-export-menu', { detail: { x: r.left, y: r.bottom + 2, table } })), 0);
+  };
+  return <button className="table-export-button" style={{ marginLeft: 6 }} onClick={open}>Export</button>;
+}
+
 function TableExportMenu() {
   const [menu, setMenu] = useState(null);
   const [note, setNote] = useState(null);
@@ -878,10 +903,13 @@ function TableExportMenu() {
       setMenu({ x: e.clientX, y: e.clientY, table });
     }
     function close() { setMenu(null); }
+    function onButton(e) { setMenu(e.detail); }
+    document.addEventListener('table-export-menu', onButton);
     document.addEventListener('contextmenu', onContextMenu);
     document.addEventListener('click', close);
     window.addEventListener('blur', close);
     return () => {
+      document.removeEventListener('table-export-menu', onButton);
       document.removeEventListener('contextmenu', onContextMenu);
       document.removeEventListener('click', close);
       window.removeEventListener('blur', close);

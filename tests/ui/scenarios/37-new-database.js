@@ -42,7 +42,7 @@ module.exports = async (t) => {
   await setInput('.newdb-user', 'ui_newdb_app');
   await setInput('.newdb-password', 'ui test password');
   await setInput('.newdb-repeat', 'ui test passwort');
-  check((await create('the mismatch')) === "The two passwords for the app don't match.", 'mismatched passwords are caught first');
+  check((await create('the mismatch')) === "The two passwords don't match.", 'mismatched passwords are caught first');
   await setInput('.newdb-repeat', 'ui test password');
   await setInput('.newdb-database', 'UI NewDB');
   check(/database name can only use/.test(await create('the bad name')), 'a bad name is refused');
