@@ -22,7 +22,7 @@ module.exports = async (t) => {
   await ev(`document.querySelector('.gear-button').click()`);
   await waitFor(`!!document.querySelector('.settings-tab')`, 'Settings');
   await ev(`[...document.querySelectorAll('.settings-tab')].find((b) => b.innerText === 'Backups').click()`);
-  await waitFor(`!!${section} && ${section}.innerText.includes('No backup made by the app')`, 'the Backups section', 20000);
+  await waitFor(`!!${section} && ${section}.innerText.includes('No backup made on this PC')`, 'the Backups section', 20000);
   check(!(await ev(`!!${section}.querySelector('.backups-no-tools')`)), 'PostgreSQL\'s tools are found');
   check(await ev(`${section}.innerText.includes('Daily backups are scheduled on Windows only')`), 'scheduling is Windows only (this is Linux)');
 

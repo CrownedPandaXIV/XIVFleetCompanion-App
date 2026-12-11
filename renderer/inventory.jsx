@@ -621,7 +621,7 @@ function WhereIsItTab({ refreshKey }) {
   );
 }
 
-// refreshKey: every tab follows Refresh, Auto-Refresh and a reconnect, keeping its choices.
+// refreshKey: every tab follows Refresh, its timed refresh and a reconnect, keeping its choices.
 function InventoryView({ refreshKey }) {
   const [subView, setSubView] = useState('where'); // where | character | fc | fleet
 

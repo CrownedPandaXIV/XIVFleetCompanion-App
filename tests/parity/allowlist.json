@@ -331,261 +331,75 @@
     },
     {
       "side": "app",
-      "text": "For when the database moves to a newer PostgreSQL: gets the tools for the version it runs now.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:102"
-    },
-    {
-      "side": "app",
-      "text": "For a PC without PostgreSQL. Downloads PostgreSQL from its maker in the version the database runs (about",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:103"
-    },
-    {
-      "side": "app",
-      "text": "MB, once), keeps the 11 MB backups and restores need, and deletes the rest. Nothing is installed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:103"
-    },
-    {
-      "side": "app",
       "text": "This PC still has the old backup task from the PowerShell scripts",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:110"
     },
     {
       "side": "app",
       "text": "Use its settings here",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:111"
     },
     {
       "side": "app",
       "text": "Then Save: the app makes the backups from then on and the old task is removed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:112"
     },
     {
       "side": "app",
       "text": "The daily backup starts another copy of the app: Save to use this one.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:121"
     },
     {
       "side": "app",
       "text": "Not scheduled on this PC.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:122"
     },
     {
       "side": "app",
       "text": "Daily backups are scheduled on Windows only.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:123"
     },
     {
       "side": "app",
       "text": "If the PC is off at that time, the backup runs when it is next on (while you are signed in).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:125"
     },
     {
       "side": "app",
-      "text": "Where should backups go?",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:129"
-    },
-    {
-      "side": "app",
-      "text": "Where should the second copy go?",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:134"
-    },
-    {
-      "side": "app",
-      "text": "A second copy somewhere other than this PC protects against losing the PC itself: another PC's shared folder, a USB drive, or a folder synced to OneDrive or Google Drive. If it cannot be reached, the backup itself is still made.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:137"
-    },
-    {
-      "side": "app",
-      "text": "Keep the newest",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:142"
-    },
-    {
-      "side": "app",
-      "text": "backups in each folder",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:142"
-    },
-    {
-      "side": "app",
-      "text": "PostgreSQL's tools folder",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:145"
-    },
-    {
-      "side": "app",
-      "text": "Leave it blank unless they are not found: it is the \"bin\" folder of PostgreSQL's install, with pg_dump.exe in it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:149"
-    },
-    {
-      "side": "app",
-      "text": "(from Get the backup tools)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:149"
-    },
-    {
-      "side": "app",
-      "text": "Save first.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:156"
-    },
-    {
-      "side": "app",
-      "text": "Backups in",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:160"
-    },
-    {
-      "side": "app",
-      "text": "the backup folder",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:160"
-    },
-    {
-      "side": "app",
-      "text": "A backup from anywhere else, such as a USB drive or another PC's backup folder.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:164"
-    },
-    {
-      "side": "app",
-      "text": "Choose and save a backup folder first: the database as it is now is backed up there before restoring.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:165"
-    },
-    {
-      "side": "app",
-      "text": "None yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:168"
-    },
-    {
-      "side": "app",
-      "text": "Testing the backup (loading it into a temporary database)...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:178"
-    },
-    {
-      "side": "app",
-      "text": "Restore...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:179"
-    },
-    {
-      "side": "app",
       "text": "Could not load the backup settings.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:18"
     },
     {
       "side": "app",
-      "text": "Second copies in",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:186"
-    },
-    {
-      "side": "app",
-      "text": "that folder can't be reached right now (is the PC it's on switched off?).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:187"
-    },
-    {
-      "side": "app",
-      "text": "Test loads a backup into a temporary database and compares it with the live one; nothing is changed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:188"
-    },
-    {
-      "side": "app",
       "text": "Backup log",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:192"
     },
     {
       "side": "app",
-      "text": "Restore the backup from",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:200"
-    },
-    {
-      "side": "app",
-      "text": "The whole database goes back to how it was then: everything recorded since (by every PC) is replaced.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:201"
-    },
-    {
-      "side": "app",
-      "text": "First, the database as it is now is backed up, so this can be undone by restoring that backup. If anything goes wrong while restoring, nothing is changed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:202"
-    },
-    {
-      "side": "app",
-      "text": "Restoring (backing up first)...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:209"
-    },
-    {
-      "side": "app",
       "text": "Something went wrong.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:42"
     },
     {
       "side": "app",
-      "text": "Backs up every day at",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:59"
-    },
-    {
-      "side": "app",
       "text": "That file could not be used.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:65"
     },
     {
       "side": "app",
       "text": "Starting...",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
       "where": "renderer/backups.jsx:71"
-    },
-    {
-      "side": "app",
-      "text": "A copy of the whole database, made every day on this PC with PostgreSQL's own tools. Turn this on in the app on the PC that has the database, or on any PC once it has the backup tools. Everything here is for this PC only.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:81"
-    },
-    {
-      "side": "app",
-      "text": "The last backup failed",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:92"
-    },
-    {
-      "side": "app",
-      "text": "No backup made by the app on this PC yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:93"
-    },
-    {
-      "side": "app",
-      "text": "Get the backup tools again",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/backups.jsx:99"
     },
     {
       "side": "app",
@@ -824,61 +638,37 @@
     {
       "side": "app",
       "text": "Connection successful.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1008"
     },
     {
       "side": "app",
       "text": "Close Settings and open it again once the database is back.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1061"
     },
     {
       "side": "app",
       "text": "Couldn't load these settings",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1061"
     },
     {
       "side": "app",
-      "text": "Auto-Refresh",
-      "why": "app only: Auto-Refresh (asked whether the plugin should get it)",
-      "where": "renderer/settings.jsx:1107"
-    },
-    {
-      "side": "app",
-      "text": "Refresh every",
-      "why": "app only: Auto-Refresh (asked whether the plugin should get it)",
-      "where": "renderer/settings.jsx:1112"
-    },
-    {
-      "side": "app",
       "text": "(already set - leave blank to keep)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1200"
     },
     {
       "side": "app",
       "text": "(not set)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1200"
     },
     {
       "side": "app",
-      "text": "Test Connection",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:1205"
-    },
-    {
-      "side": "app",
       "text": "Setting up another PC, the plugin or Tailscale? See",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:1210"
-    },
-    {
-      "side": "app",
-      "text": "Setup Help",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
       "where": "renderer/settings.jsx:1210"
     },
     {
@@ -896,12 +686,6 @@
     {
       "side": "app",
       "text": "Backup made.",
-      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
-      "where": "renderer/settings.jsx:219"
-    },
-    {
-      "side": "app",
-      "text": "Backup failed",
       "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
       "where": "renderer/settings.jsx:219"
     },
@@ -1081,9 +865,9 @@
     },
     {
       "side": "app",
-      "text": "No backups yet.",
-      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
-      "where": "renderer/settings.jsx:350"
+      "text": "No backups yet (one is made the first time the game reads or syncs each day).",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:351"
     },
     {
       "side": "app",
@@ -1100,55 +884,49 @@
     {
       "side": "app",
       "text": "This PC keeps its fleet in the plugin's file, not a shared database (as chosen in the game). The app reads and edits the same file as the game, so nothing needs setting up here.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:392"
     },
     {
       "side": "app",
       "text": "Set up by",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:397"
     },
     {
       "side": "app",
       "text": "Last checked by the plugin",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:401"
     },
     {
       "side": "app",
       "text": "The plugin found damage on",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:402"
     },
     {
       "side": "app",
       "text": "To share the fleet between PCs, move it into a shared database from the game (Settings > Move your fleet). The app follows by itself once a connection to that database is saved here.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:405"
     },
     {
       "side": "app",
       "text": "Could not list them",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:419"
     },
     {
       "side": "app",
-      "text": "Backed up as",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "renderer/settings.jsx:425"
-    },
-    {
-      "side": "app",
       "text": "Backups of the fleet file",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:430"
     },
     {
       "side": "app",
       "text": "The plugin backs the file up once a day and keeps the newest",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
       "where": "renderer/settings.jsx:431"
     },
     {
@@ -1543,93 +1321,21 @@
     },
     {
       "side": "plugin",
-      "text": "Folder for the backups",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:102"
-    },
-    {
-      "side": "plugin",
-      "text": "Folder for a second copy (another PC or drive)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:108"
-    },
-    {
-      "side": "plugin",
-      "text": "Backups kept in each folder",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:111"
-    },
-    {
-      "side": "plugin",
       "text": "The app's scheduled task makes the daily backup on this PC (the game leaves it to the app).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",
       "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:120"
     },
     {
       "side": "plugin",
       "text": "Made by a running game on this PC when it's due (or as soon as a game starts after that time). With the app on this PC, its scheduled task can make it instead, with no game running.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",
       "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:121"
     },
     {
       "side": "plugin",
-      "text": "PostgreSQL's bin folder (only if not found)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:124"
-    },
-    {
-      "side": "plugin",
-      "text": "Save backup settings",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:128"
-    },
-    {
-      "side": "plugin",
       "text": "Choose a backup (.dump)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",
       "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:159"
-    },
-    {
-      "side": "plugin",
-      "text": "No backups in that folder yet.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:172"
-    },
-    {
-      "side": "plugin",
-      "text": "Puts the backup into a temporary copy and checks it against your database, to be sure it can be restored. Your database is only read.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:193"
-    },
-    {
-      "side": "plugin",
-      "text": "The whole database goes back to how it was then, for every PC and the app. The database as it is now is backed up first, so this can be undone the same way.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:217"
-    },
-    {
-      "side": "plugin",
-      "text": "Backups of the shared database",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:65"
-    },
-    {
-      "side": "plugin",
-      "text": "Copies of the whole database, made with PostgreSQL's own tools, the same backups the app makes (on a PC with both, they share them).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:75"
-    },
-    {
-      "side": "plugin",
-      "text": "Backup tools",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:80"
-    },
-    {
-      "side": "plugin",
-      "text": "Downloads the tools that back up the shared database, from PostgreSQL's maker, and checks the download. Nothing is installed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:92"
     },
     {
       "side": "plugin",
@@ -1666,12 +1372,6 @@
       "text": "Retainers without a venture",
       "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.cs:1016"
-    },
-    {
-      "side": "plugin",
-      "text": "Subs and what needs attention every 30 seconds; characters, Free Companies and retainers every minute; the rest every 5 minutes.",
-      "why": "plugin only: the plugin's pages refresh on fixed times (asked: Auto-Refresh)",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1021"
     },
     {
       "side": "plugin",
@@ -1885,345 +1585,237 @@
     },
     {
       "side": "plugin",
-      "text": "Test Database Connection",
-      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
-      "where": "XIVFleetCompanion/Windows/MainWindow.cs:513"
-    },
-    {
-      "side": "plugin",
       "text": "Database tools",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:129"
     },
     {
       "side": "plugin",
       "text": "Your fleet is in one file on this PC (Just this PC), so there's nothing to set up here. These tools are for a database shared between PCs: to switch to one, use Move your fleet (above).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:135"
     },
     {
       "side": "plugin",
       "text": "This PC: PostgreSQL",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
     },
     {
       "side": "plugin",
       "text": "not installed",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
     },
     {
       "side": "plugin",
       "text": "installed, not signed in",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
     },
     {
       "side": "plugin",
       "text": "Playing on one PC? You don't need a database: Move your fleet (above) moves it into one file on this PC.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:163"
     },
     {
       "side": "plugin",
       "text": "Every PC is on one home network (no Tailscale needed)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:169"
     },
     {
       "side": "plugin",
       "text": "PostgreSQL's master password (chosen when it was installed)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:173"
     },
     {
       "side": "plugin",
       "text": "Choose PostgreSQL's master password",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:173"
     },
     {
       "side": "plugin",
-      "text": "Its login",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:175"
-    },
-    {
-      "side": "plugin",
       "text": "nothing to install here",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:181"
     },
     {
       "side": "plugin",
       "text": "Sign in to Tailscale below on every PC, with the same account.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:189"
     },
     {
       "side": "plugin",
       "text": "Finish signing in in your browser.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:199"
     },
     {
       "side": "plugin",
-      "text": "Makes a database and its own login in this PC's PostgreSQL, using its administrator login (the master password is only used for this and never saved), then uses it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:209"
+      "text": "\". This PC now uses it, and the plugin sets up its tables at the next sync.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:235"
     },
     {
       "side": "plugin",
-      "text": "Make it and use it",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:217"
+      "text": "This PC has no Tailscale or home network address. Set up Tailscale first (Set up this PC).",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:271"
     },
     {
       "side": "plugin",
-      "text": "\" is made, and this PC uses it. The plugin sets up its tables at the next sync.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:227"
+      "text": "Moved. This PC now uses the database here. Your other PCs switch to",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
     },
     {
       "side": "plugin",
-      "text": "Copies the database from",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:239"
+      "text": "since this PC has the data now. The old database stays on",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
     },
     {
       "side": "plugin",
-      "text": "Address other PCs use to reach this one",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:245"
+      "text": "unused. Once every PC has switched, you can remove it there: Database tools → Leftovers from moving the database.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
     },
     {
       "side": "plugin",
-      "text": "This PC's PostgreSQL master password",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:251"
-    },
-    {
-      "side": "plugin",
-      "text": "Port here",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:252"
-    },
-    {
-      "side": "plugin",
-      "text": "Check first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:253"
-    },
-    {
-      "side": "plugin",
-      "text": "Everything is ready to move.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:257"
-    },
-    {
-      "side": "plugin",
-      "text": "Move it to this PC",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:260"
-    },
-    {
-      "side": "plugin",
-      "text": "Moved. Every PC and app switches to",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:276"
-    },
-    {
-      "side": "plugin",
-      "text": "at its next sync or refresh.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:276"
-    },
-    {
-      "side": "plugin",
-      "text": "Sets this PC's PostgreSQL to let in your Tailscale PCs and this PC's home network",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:292"
-    },
-    {
-      "side": "plugin",
-      "text": "), with the password, and opens Windows Firewall for its port to those only. Copies of PostgreSQL's settings are kept first.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:292"
-    },
-    {
-      "side": "plugin",
-      "text": "Let other PCs connect (Windows asks for permission)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:294"
-    },
-    {
-      "side": "plugin",
-      "text": "What a move leaves in this PC's PostgreSQL: the copy that was here under the same name, or the copy left when the database moved away. The database in use is never one.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:312"
-    },
-    {
-      "side": "plugin",
-      "text": "Find them",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:317"
-    },
-    {
-      "side": "plugin",
-      "text": "No leftovers here.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:327"
-    },
-    {
-      "side": "plugin",
-      "text": "the copy that was here before a move",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:332"
-    },
-    {
-      "side": "plugin",
-      "text": "\" is removed.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:346"
-    },
-    {
-      "side": "plugin",
-      "text": "Remove PostgreSQL too (Windows asks for permission)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:352"
-    },
-    {
-      "side": "plugin",
-      "text": "What another PC needs",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:369"
-    },
-    {
-      "side": "plugin",
-      "text": "(home network)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:374"
-    },
-    {
-      "side": "plugin",
-      "text": "(same as this PC)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:374"
-    },
-    {
-      "side": "plugin",
-      "text": "In the plugin's (or the app's) database settings on the other PC: address",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:375"
-    },
-    {
-      "side": "plugin",
-      "text": "and the same password.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:375"
-    },
-    {
-      "side": "plugin",
-      "text": "(none found: is Tailscale signed in?)",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:375"
+      "text": "This takes a few minutes, longer for a big database. Keep the game open. The plugins pause while the copy is made and catch up afterwards.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:321"
     },
     {
       "side": "plugin",
       "text": "The plugin's address for Dalamud's Custom Plugin Repositories: https://raw.githubusercontent.com/CrownedPandaXIV/XIVFleetCompanion-Releases/main/repo.json",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:376"
     },
     {
       "side": "plugin",
-      "text": "Report it on GitHub, with the details below (they hold no password).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:383"
-    },
-    {
-      "side": "plugin",
       "text": "Fleet data",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:387"
     },
     {
       "side": "plugin",
       "text": "none saved",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:388"
+    },
+    {
+      "side": "plugin",
+      "text": "Only leftovers are in PostgreSQL on this PC, and it was installed for XIV Fleet Companion, so PostgreSQL itself can go too. The plugin stays.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:388"
     },
     {
       "side": "plugin",
       "text": "PostgreSQL here",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:389"
     },
     {
       "side": "plugin",
       "text": "Tailscale here",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:389"
     },
     {
       "side": "plugin",
       "text": "Sync problem",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:392"
     },
     {
       "side": "plugin",
       "text": "Sync warning",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:392"
     },
     {
       "side": "plugin",
       "text": "Copy the details",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:395"
     },
     {
       "side": "plugin",
-      "text": "Your other PCs use this database: they lose it too.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:444"
+      "text": "The plugin stays, and keeps using the database on your other PC.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:428"
     },
     {
       "side": "plugin",
-      "text": "Make a final backup first, into",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:447"
+      "text": "PostgreSQL is removed from this PC. The plugin stays, and keeps using the database on your other PC.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:437"
     },
     {
       "side": "plugin",
-      "text": "Remove Tailscale too",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:454"
+      "text": "On each other PC, type these into the app (Settings → Database) and into the plugin (/xivfleet, then its settings). Every PC uses the same details.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:459"
+    },
+    {
+      "side": "plugin",
+      "text": "The database is on this PC, but this PC has no address other PCs can use yet. Install Tailscale (Set up this PC), or connect this PC to your home network, then come back here.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:462"
     },
     {
       "side": "plugin",
       "text": "No database connection.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:471"
     },
     {
       "side": "plugin",
       "text": "Windows could not remove the scheduled task",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:480"
     },
     {
       "side": "plugin",
+      "text": "Password: the same one you use on this PC (never shown here)",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:482"
+    },
+    {
+      "side": "plugin",
+      "text": "Not connecting? On the other PC, type these into the database settings and click Test Database Connection (it tries them before saving): it says what's wrong.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:486"
+    },
+    {
+      "side": "plugin",
       "text": "Everything is removed. Remove the plugin in the game's plugin list if you're done with it.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:488"
     },
     {
       "side": "plugin",
       "text": "Check this PC again",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
       "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:495"
+    },
+    {
+      "side": "plugin",
+      "text": "Include what you did, what you expected, and what happened instead, and the details below (they never have passwords in them). For something about the plugin or the game, also /xivfleet check's Copy results.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:496"
+    },
+    {
+      "side": "plugin",
+      "text": "For when you're done with XIV Fleet Companion on this PC. Removing the plugin in the game's plugin list removes only the plugin, and keeps your database, PostgreSQL and Tailscale; this removes the rest too.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:521"
     },
     {
       "side": "plugin",
@@ -2540,205 +2132,187 @@
     {
       "side": "plugin",
       "text": "Fleet data: Just this PC",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:121"
     },
     {
       "side": "plugin",
       "text": "Not checked for damage yet (once a week, the first time the game reads the file).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:128"
     },
     {
       "side": "plugin",
       "text": "Checks the fleet file isn't damaged (this also runs once a week by itself). Games carry on meanwhile.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:134"
     },
     {
       "side": "plugin",
       "text": "Backups: none yet (one is made the first time the game reads or syncs each day).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:146"
     },
     {
       "side": "plugin",
       "text": "the newest from",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:147"
     },
     {
       "side": "plugin",
       "text": "The last backup didn't work",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:151"
     },
     {
       "side": "plugin",
-      "text": "Backed up to",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:165"
-    },
-    {
-      "side": "plugin",
-      "text": "Couldn't back up",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:170"
-    },
-    {
-      "side": "plugin",
-      "text": "Copies the fleet file into the Backups folder beside it now. Safe while games are syncing.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:180"
-    },
-    {
-      "side": "plugin",
       "text": "Puts the fleet back as it was in that backup. Games can keep running: they see it straight away. Your fleet as it is now is backed up first, so a restore can be undone the same way.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:190"
     },
     {
       "side": "plugin",
       "text": "Click again to restore",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:197"
     },
     {
       "side": "plugin",
       "text": "Your fleet is in a file on this PC. Moving it to a shared database lets your other PCs and the XIV Fleet Companion app use it too.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:234"
     },
     {
       "side": "plugin",
       "text": "Your fleet is in a shared database. Moving it to this PC keeps it in one file here instead, with nothing else to install: for when this is the only PC you play on.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:243"
     },
     {
       "side": "plugin",
       "text": "Every table is copied and checked before anything switches. The shared database is left as it is. Afterwards you see your fleet in the game, and in the XIV Fleet Companion app on this PC (1.10 or later).",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:246"
     },
     {
       "side": "plugin",
       "text": "set in Settings, here or in the app",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:25"
     },
     {
       "side": "plugin",
       "text": "set in Settings",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:25"
     },
     {
       "side": "plugin",
       "text": "synced to the shared database in the last day. After the move",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:254"
     },
     {
       "side": "plugin",
       "text": "they keep",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:254"
     },
     {
       "side": "plugin",
       "text": "syncing there, not to this PC: only move if you've stopped playing there.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:255"
     },
     {
       "side": "plugin",
       "text": "Try the move first",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:262"
     },
     {
       "side": "plugin",
       "text": "Copies your whole fleet and checks every row, exactly as a move does, then undoes it all. Nothing switches and nothing is lost. It tells you whether the move would work and how long it takes.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:265"
     },
     {
       "side": "plugin",
       "text": "Move my fleet to the shared database",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:269"
     },
     {
       "side": "plugin",
       "text": "Move my fleet to this PC",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:269"
     },
     {
       "side": "plugin",
       "text": "Click again to move",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:272"
     },
     {
       "side": "plugin",
       "text": "Syncing waits while it copies. If anything goes wrong, nothing changes.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:284"
     },
     {
       "side": "plugin",
       "text": "Where should your fleet data live?",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:38"
     },
     {
       "side": "plugin",
       "text": "The plugin keeps your characters, subs, retainers and their history somewhere it can read them back. Choose one; you can move your fleet to the other later (Settings → Move your fleet). Every game on this PC uses the same.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:40"
     },
     {
       "side": "plugin",
       "text": "Just this PC",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:51"
     },
     {
       "side": "plugin",
       "text": "Every game on this PC keeps your fleet in one file. Nothing else to install or set up.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:53"
     },
     {
       "side": "plugin",
       "text": "You see your fleet here, in the game, and in the XIV Fleet Companion app on this PC (1.10 or later). Backed up once a day; the last 7 are kept.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:56"
     },
     {
       "side": "plugin",
       "text": "Shared between PCs",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:67"
     },
     {
       "side": "plugin",
       "text": "Your fleet lives in a database that several PCs and the XIV Fleet Companion app can all use.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:69"
     },
     {
       "side": "plugin",
       "text": "For playing on more than one PC. One PC keeps the database: Settings → Database tools → Set up this PC installs and sets it up. The other PCs enter its details in Settings.",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:72"
     },
     {
       "side": "plugin",
       "text": "Use a shared database",
-      "why": "backlog: found by the first run (December 2026), not yet decided",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
       "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:75"
     },
     {

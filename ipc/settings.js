@@ -1,10 +1,9 @@
-// Settings: app version, Postgres connection (and whether it can be reached), auto-refresh, repair kit
+// Settings: app version, Postgres connection (and whether it can be reached), repair kit
 // cost, low-level and house warnings.
 const { app, ipcMain } = require('electron');
 const { portProblem } = require('../setup/create-database');
 const { createPgClient, loadPostgresConfig, savePostgresConfig, withClient, connectionStatus, inTransaction } = require('../db');
 const { DEMOLITION_DAYS, warnDaysSetting } = require('../characters/house-warning');
-const { autoRefreshSetting, autoRefreshProblem } = require('../auto-refresh');
 const { BEHIND_MINUTES_KEY, BEHIND_MINUTES_DEFAULT, BEHIND_MINUTES_LIMITS, behindMinutesSetting } = require('../characters/not-synced');
 
 // The app's version (from package.json), shown in Settings.
@@ -94,40 +93,10 @@ ipcMain.handle('settings:test-postgres-connection', async (event, { host, port, 
   }
 });
 
-// Auto-refresh interval, read from tier3_settings. Defaults to 5 minutes
-// if nothing's been saved yet (the table exists but starts empty).
-ipcMain.handle('settings:get-auto-refresh-interval', async () => {
-  return withClient(async (client) => {
-    const result = await client.query(
-      `SELECT setting_value FROM tier3_settings WHERE setting_key = 'auto_refresh_minutes'`
-    );
-    const minutes = autoRefreshSetting(result.rows.length > 0 ? result.rows[0].setting_value : null);
-    return { success: true, minutes };
-  }, (err) => {
-    return { success: false, error: err.message, minutes: 5 };
-  });
-});
-
-ipcMain.handle('settings:save-auto-refresh-interval', async (event, minutes) => {
-  const problem = autoRefreshProblem(minutes);
-  if (problem) return { success: false, error: problem };
-  return withClient(async (client) => {
-    await client.query(
-      `INSERT INTO tier3_settings (setting_key, setting_value, updated_at)
-       VALUES ('auto_refresh_minutes', $1, now())
-       ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = now()`,
-      [String(minutes)]
-    );
-    return { success: true };
-  }, (err) => {
-    return { success: false, error: err.message };
-  });
-});
-
 // Repair Kit Cost - a standalone economics constant (not tied to any
 // particular rank rule), read from fleet_economics_settings. Returns
 // null if nothing's been saved yet, rather than a misleading default -
-// unlike auto-refresh, there's no sane guess for this value.
+// there's no sane guess for this value.
 ipcMain.handle('settings:get-repair-kit-cost', async () => {
   return withClient(async (client) => {
     const result = await client.query(

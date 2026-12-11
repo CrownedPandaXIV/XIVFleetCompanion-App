@@ -784,8 +784,8 @@ function tableToRows(table) {
   return rows;
 }
 
-// How often every page reloads (Settings → Auto-Refresh, in minutes), for the "Updated … ago" line.
-const RefreshEveryContext = React.createContext(5);
+// How often the page shown reloads, in seconds (fixed times, as the plugin's), for the "Updated … ago" line.
+const RefreshEveryContext = React.createContext(300);
 
 // When a page's data last arrived: the time each new value (a successful load) came in.
 function useLoadedAt(value) {
@@ -794,13 +794,20 @@ function useLoadedAt(value) {
   return at;
 }
 
-// "Updated 12s ago (every 5 minutes)." under a page's controls, as the plugin's.
-function UpdatedLine({ at }) {
-  const every = React.useContext(RefreshEveryContext);
+// "Every minute", "every 5 minutes" or "every 30 seconds", as the plugin's.
+function everyText(seconds) {
+  return seconds === 60 ? 'minute' : seconds > 60 ? `${Math.round(seconds / 60)} minutes` : `${seconds} seconds`;
+}
+
+// "Updated 12s ago (every 5 minutes)." under a page's controls, as the plugin's. every={null}: no "(every ...)" (the
+// Summary, which reads on several timings: "Updated 12s ago", with title on hover).
+function UpdatedLine({ at, every: given, title }) {
+  const context = React.useContext(RefreshEveryContext);
+  const every = given === undefined ? context : given;
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   if (!at) return null;
-  return <div className="dim updated-line">Updated {formatAge(now - at)} (every {every === 1 ? 'minute' : `${every} minutes`}).</div>;
+  return <div className="dim updated-line" title={title}>Updated {formatAge(now - at)}{every === null ? '' : ` (every ${everyText(every)}).`}</div>;
 }
 
 // The last change saved, as the plugin's edit line: "Saving..." while one is being saved, then "Saved: the Income

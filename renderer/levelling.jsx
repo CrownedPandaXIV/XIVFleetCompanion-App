@@ -221,7 +221,7 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
   // A sub's own target, while it's still above its rank (else the default).
   const targetOf = (s) => (targets[keyOf(s)] > s.rank ? targets[keyOf(s)] : defaultTarget(s, s.rank));
 
-  // A refresh (Auto-Refresh, the Refresh button) reloads the subs: the chosen sub's rank, experience and parts follow
+  // A refresh (the timed refresh, the Refresh button) reloads the subs: the chosen sub's rank, experience and parts follow
   // its new ones, unless they were changed here (Change parts or rank).
   useEffect(() => {
     if (!base || !chosen) return;

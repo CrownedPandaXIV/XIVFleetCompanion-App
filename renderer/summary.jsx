@@ -207,7 +207,10 @@ function SuppliesBox({ warnings, soonest, thresholds, uses, onOpenSettings, onNa
 // uses: what the player runs (play-style.js): sections for subs or for retainers only when they are run.
 // In the plugin's order: Needs Attention, the boxes (Subs, Retainers, Supplies), Subs Ready for New Parts, then the
 // tables of FC houses, low supplies and idle retainers (each only when something is in it), then the trends.
-function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses = { subs: true, retainers: true } }) {
+// The Summary reads on several timings, so its line says when without "(every ...)" and these on hover, as the plugin's.
+const SUMMARY_SCHEDULE = 'Subs and what needs attention every 30 seconds; characters, Free Companies and retainers every minute; the rest every 5 minutes.';
+
+function SummaryView({ onNavigate, onOpenTrend, refreshKey, fastKey, onOpenSettings, uses = { subs: true, retainers: true } }) {
   const [warnings, setWarnings] = useState(null);
   const loadedAt = useLoadedAt(warnings);
   const [notSynced, setNotSynced] = useState([]);
@@ -269,11 +272,6 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
       }
       setError('houses', result);
     });
-    window.api.getNeedsAttention().then((result) => {
-      if (!live) return;
-      if (result.success) setAttention(result);
-      setError('attention', result);
-    });
     window.api.getSalvage().then((result) => {
       if (!live || !result.success) return;
       setSalvageTotal(result.rows.reduce((sum, r) => sum + Number(r.calculated_gil), 0));
@@ -287,10 +285,6 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
       }
       setError('parts', result);
     });
-    window.api.getSubmarines().then((result) => {
-      if (!live) return;
-      if (result.success) { setSubs(result.rows); setSubsError(null); } else setSubsError(result.error);
-    }).catch((e) => live && setSubsError(e.message));
     if (uses.retainers) {
       window.api.getRetainerSummary().then((result) => {
         if (!live) return;
@@ -305,6 +299,22 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
     }
     return () => { live = false; };
   }, [refreshKey, uses.retainers]);
+
+  // Subs and what needs attention every 30 seconds, as the plugin's (the rest above every 5 minutes).
+  useEffect(() => {
+    let live = true;
+    const setError = (key, result) => live && setErrors((e) => ({ ...e, [key]: result.success ? null : result.error }));
+    window.api.getNeedsAttention().then((result) => {
+      if (!live) return;
+      if (result.success) setAttention(result);
+      setError('attention', result);
+    });
+    window.api.getSubmarines().then((result) => {
+      if (!live) return;
+      if (result.success) { setSubs(result.rows); setSubsError(null); } else setSubsError(result.error);
+    }).catch((e) => live && setSubsError(e.message));
+    return () => { live = false; };
+  }, [fastKey === undefined ? refreshKey : fastKey]);
 
   // One clock for the subs back and out, as the Subs page's.
   const subTimes = subs ? subs.map((x) => Number(x.return_time) || 0) : [];
@@ -322,7 +332,7 @@ function SummaryView({ onNavigate, onOpenTrend, refreshKey, onOpenSettings, uses
   return (
     <div className="summary">
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
-      <UpdatedLine at={loadedAt} />
+      <UpdatedLine at={loadedAt} every={null} title={SUMMARY_SCHEDULE} />
       <SharedSyncWarning characters={sharedSync} />
 
       <h2 style={{ padding: '8px 24px 0' }}>Needs Attention</h2>

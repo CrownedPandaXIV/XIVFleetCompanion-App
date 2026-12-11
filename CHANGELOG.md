@@ -3,6 +3,17 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.13 - 2026-12-11
+
+### Changed
+- **Pages refresh on the plugin's schedule:** subs and what needs attention every 30 seconds; characters, Free
+  Companies and retainers every minute; everything else every 5 minutes. The Auto-Refresh setting is gone (it was
+  app-only). The "Updated" line says how often the page refreshes.
+- **Backups, Setup Help and the fleet file backups matched to the plugin:** "Backups of the shared database", "No
+  backup made on this PC yet.", an Undo changes button, Restore before Cancel, and the same notes in both. The
+  database settings button is "Test Database Connection". Fleet file: "No backups yet (one is made the first time
+  the game reads or syncs each day)."
+
 ## 1.13.12 - 2026-12-11
 
 ### Changed

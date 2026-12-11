@@ -348,7 +348,7 @@ function GameDataSection() {
           </div>
           <button onClick={makeBackup} disabled={busy}>Back up now</button>
           {backupMessage && <div className="status">{backupMessage}</div>}
-          {backups && backups.length === 0 && <div className="status">No backups yet.</div>}
+          {backups && backups.length === 0 && <div className="status">No backups yet (one is made the first time the game reads or syncs each day).</div>}
           {backups && backups.length > 0 && (
             <ul>
               {backups.map((b) => (
@@ -434,11 +434,11 @@ function FleetFileBackupsSection() {
         Status page (Restore a backup).
       </div>
       <div className="settings-row">
-        <button onClick={backUp} disabled={busy}>Back up now</button>
+        <button onClick={backUp} disabled={busy} title="Copies the fleet file into the Backups folder beside it now. Safe while games are syncing.">Back up now</button>
         <button onClick={() => window.api.openFleetFileBackups()}>Open the folder</button>
         {status && <span className="save-status">{status}</span>}
       </div>
-      {list && list.backups.length === 0 && <div className="status">No backups yet.</div>}
+      {list && list.backups.length === 0 && <div className="status">No backups yet (one is made the first time the game reads or syncs each day).</div>}
       {list && list.backups.length > 0 && (
         <table className="data-table">
           <thead><tr><th>Backup</th><th>Made</th><th>Size</th></tr></thead>
@@ -939,29 +939,6 @@ function SettingsModal({ onClose, initialTab = null, appMode = 'fleet' }) {
   }, []);
   const onFile = !!where && where.location === 'file';
 
-  // --- Auto-Refresh section ---
-  const [refreshMinutes, setRefreshMinutes] = useState('');
-  const [refreshLoaded, setRefreshLoaded] = useState(false);
-  const [refreshStatus, setRefreshStatus] = useState('');
-  // What's saved (to mark an edit not saved yet), and why it couldn't be read (then nothing is shown to save over it).
-  const [refreshSaved, setRefreshSaved] = useState('');
-  const [refreshError, setRefreshError] = useState(null);
-
-  useEffect(() => {
-    window.api.getAutoRefreshInterval().then((result) => {
-      if (result.success === false) setRefreshError(result.error);
-      else { setRefreshMinutes(String(result.minutes)); setRefreshSaved(String(result.minutes)); }
-      setRefreshLoaded(true);
-    });
-  }, []);
-
-  async function saveRefreshInterval() {
-    setRefreshStatus('Saving...');
-    const result = await window.api.saveAutoRefreshInterval(Number(refreshMinutes));
-    if (result.success) setRefreshSaved(refreshMinutes);
-    setRefreshStatus(result.success ? 'Saved.' : `Failed: ${result.error}`);
-  }
-
   // --- Database Connection section ---
   const [pgHost, setPgHost] = useState('');
   const [pgPort, setPgPort] = useState('');
@@ -1104,31 +1081,6 @@ function SettingsModal({ onClose, initialTab = null, appMode = 'fleet' }) {
 
         <LivePricesSection />
 
-        <section className="settings-section">
-          <h3>Auto-Refresh</h3>
-          {!refreshLoaded && <div className="status">Loading...</div>}
-          {refreshError && loadProblem(refreshError)}
-          {refreshLoaded && !refreshError && (
-            <div className="settings-row">
-              <label>
-                Refresh every{' '}
-                <input
-                  type="number"
-                  min="1"
-                  max="1440"
-                  step="1"
-                  value={refreshMinutes}
-                  onChange={(e) => setRefreshMinutes(e.target.value)}
-                  style={{ width: '60px' }}
-                />{' '}
-                minute(s)
-              </label>
-              <button onClick={saveRefreshInterval}>Save</button>
-              {notSaved(refreshMinutes !== refreshSaved)}
-              {refreshStatus && <span className="save-status">{refreshStatus}</span>}
-            </div>
-          )}
-        </section>
 
         <section className="settings-section settings-warnings">
           <h3>Warnings</h3>
@@ -1204,7 +1156,7 @@ function SettingsModal({ onClose, initialTab = null, appMode = 'fleet' }) {
                 </label>
               </div>
               <div className="settings-row">
-                <button onClick={testPgConnection}>Test Connection</button>
+                <button onClick={testPgConnection}>Test Database Connection</button>
                 <button onClick={savePgConfig}>Save</button>
                 {pgTestStatus && <span className="save-status">{pgTestStatus}</span>}
                 {pgSaveStatus && <span className="save-status">{pgSaveStatus}</span>}
