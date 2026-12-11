@@ -1,4 +1,4 @@
-// CSV for "Export this table to CSV" (right-click any table): rows of cell text -> CSV that Excel and
+// CSV for "Export to CSV" (right-click any table): rows of cell text -> CSV that Excel and
 // Google Sheets open as is. No Electron here, so it can be tested on its own (tests/csv.test.js).
 
 // One cell: quoted when it holds a comma, quote or line break; a cell that starts like a formula

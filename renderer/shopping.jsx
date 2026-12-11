@@ -43,7 +43,7 @@ function shoppingItemDefs(kind) {
   return [
     { key: 'item', label: 'Item', locked: true, cell: (r) => r.name, sort: (r) => r.name },
     { key: 'need', label: 'Need', cell: (r) => r.need, sort: (r) => r.need },
-    { key: 'have', label: 'Have', cell: (r) => r.have, sort: (r) => r.have },
+    { key: 'have', label: 'Have', cell: (r) => (r.have > 0 ? r.have : <span className="dim">{r.have}</span>), sort: (r) => r.have },
     {
       key: 'missing', label: kind === 'craft' ? 'Make' : 'Short',
       cell: (r) => <><ShoppingCount n={missing(r)} />{kind === 'craft' && r.yield > 1 && r.crafts > 0 && <span className="shopping-note"> ({r.crafts} crafts of {r.yield})</span>}</>,
@@ -141,7 +141,7 @@ function ShoppingTable({ title, note, rows, kind, showHeld, className, tableKey,
 const SHOPPING_BUY_DEFS = [
   { key: 'item', label: 'Item', locked: true, cell: (r) => r.name, sort: (r) => r.name },
   { key: 'need', label: 'Need', cell: (r) => r.need, sort: (r) => r.need },
-  { key: 'have', label: 'Have', cell: (r) => r.have, sort: (r) => r.have },
+  { key: 'have', label: 'Have', cell: (r) => (r.have > 0 ? r.have : <span className="dim">{r.have}</span>), sort: (r) => r.have },
   { key: 'buy', label: 'Buy', cell: (r) => <ShoppingCount n={r.short} />, sort: (r) => r.short },
   { key: 'price', label: 'Price', cell: (r) => <ShoppingGil gil={r.vendorPrice} />, sort: (r) => r.vendorPrice },
   { key: 'cost', label: 'Cost', cell: (r) => <ShoppingGil gil={r.cost} />, sort: (r) => r.cost },
@@ -344,7 +344,7 @@ function ShoppingListView({ refreshKey, aheadDays = 0 }) {
           <ShoppingPriceScope market={list.market} onChange={choosePriceScope} />
         )}
         <button style={{ marginLeft: '16px' }} onClick={copy}>{copied === 'failed' ? "Couldn't copy: try again" : copied ? 'Copied' : 'Copy as Text'}</button>
-        {updating && <span className="shopping-note shopping-updating" style={{ marginLeft: '16px' }}>Updating...</span>}
+        {updating && <span className="shopping-note shopping-updating" style={{ marginLeft: '16px' }}>{list.market && list.market.enabled ? 'Updating (asking Universalis)...' : 'Updating...'}</span>}
       </div>
       {error && <div className="error">Could not update the shopping list: {error}. Showing the last one.</div>}
       {list.market && list.market.enabled && <ShoppingMarketNote market={list.market} totals={list.marketTotals} />}

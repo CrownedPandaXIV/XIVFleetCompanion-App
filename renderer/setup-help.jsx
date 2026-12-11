@@ -157,7 +157,7 @@ function RemoveEverything() {
           <p>This removes:</p>
           <ul className="remove-list">{plan.removes.map((r) => <li key={r}>{r}</li>)}</ul>
           {plan.canRemoveTailscale && (
-            <label className="remove-tailscale"><input type="checkbox" checked={form.removeTailscale} onChange={(e) => set('removeTailscale', e.target.checked)} /> Also remove Tailscale (the app installed it; leave it if you use it for anything else)</label>
+            <label className="remove-tailscale"><input type="checkbox" checked={form.removeTailscale} onChange={(e) => set('removeTailscale', e.target.checked)} /> Also remove Tailscale (it was installed for this; leave it if you use it for anything else)</label>
           )}
           <p>It leaves:</p>
           <ul className="keep-list">{plan.keeps.map((k) => <li key={k}>{k}</li>)}</ul>
@@ -250,7 +250,7 @@ function SetupConnect({ details }) {
       </table>
       <div className="settings-row"><SetupCopy text={setupDetailsText(details, address)} label="Copy these details" /></div>
       <p className="alerts-help">
-        Not connecting? On the other PC, type these into <strong>Settings → Database</strong> and click <strong>Test Connection</strong>
+        Not connecting? On the other PC, type these into <strong>Settings → Database</strong> and click <strong>Test Database Connection</strong>
         (it tries them before saving): it says what's wrong.
       </p>
       {details.databaseHere && details.choices.length > 0 && <SetupOpenConnections details={details} />}
@@ -321,7 +321,7 @@ function NewDatabaseSection({ onCreated, connected }) {
     setWorking(false);
     if (r.success) {
       setForm((f) => ({ ...f, adminPassword: '', password: '', repeat: '' }));
-      setStatus(`Created "${form.database}". The app is now connected to it, and the first time it uses it, it sets up its tables and fills in the game data by itself (a minute or two).`);
+      setStatus(`Created "${form.database}". This PC now uses it, and the app sets up its tables and fills in the game data by itself the first time (a minute or two).`);
       onCreated();
     } else {
       setStatus(r.error);
@@ -340,24 +340,24 @@ function NewDatabaseSection({ onCreated, connected }) {
     <section className="settings-section new-database">
       <h3>New database on this PC</h3>
       <div className="alerts-help">
-        For the PC that has PostgreSQL installed and no fleet database yet. The app makes the database and its own
-        login, then connects to it instead of anything entered above. You need the password for PostgreSQL's
-        "postgres" login, chosen when PostgreSQL was installed; it's only used for this and isn't saved.
+        For the PC that has PostgreSQL installed and no fleet database yet. This makes the database and its own login,
+        then connects to it instead of anything entered in the database settings. You need PostgreSQL's master password
+        (for its "postgres" login), chosen when PostgreSQL was installed; it's only used for this and isn't saved.
       </div>
       <div className="settings-row">
         <label>PostgreSQL login <input type="text" className="newdb-admin-user" value={form.adminUser} onChange={set('adminUser')} style={{ width: '110px' }} /></label>
-        <label>Its password <input type="password" className="newdb-admin-password" value={form.adminPassword} onChange={set('adminPassword')} /></label>
+        <label>PostgreSQL's master password <input type="password" className="newdb-admin-password" value={form.adminPassword} onChange={set('adminPassword')} /></label>
         <label>Port <input type="text" className="newdb-port" value={form.port} onChange={set('port')} style={{ width: '70px' }} /></label>
       </div>
       <div className="settings-row">
-        <label>New database <input type="text" className="newdb-database" value={form.database} onChange={set('database')} style={{ width: '120px' }} /></label>
-        <label>App username <input type="text" className="newdb-user" value={form.user} onChange={set('user')} style={{ width: '120px' }} /></label>
+        <label>Database name <input type="text" className="newdb-database" value={form.database} onChange={set('database')} style={{ width: '120px' }} /></label>
+        <label>Its login <input type="text" className="newdb-user" value={form.user} onChange={set('user')} style={{ width: '120px' }} /></label>
       </div>
       <div className="settings-row">
-        <label>App password <input type="password" className="newdb-password" value={form.password} onChange={set('password')} /></label>
+        <label>Its password <input type="password" className="newdb-password" value={form.password} onChange={set('password')} /></label>
         <label>Again <input type="password" className="newdb-repeat" value={form.repeat} onChange={set('repeat')} /></label>
       </div>
-      <div className="alerts-help">The app password is what you'll type on your other PCs and in the plugin, so pick one you can find again (at least 8 characters).</div>
+      <div className="alerts-help">Its password is what you'll type on your other PCs, in the app and in the plugin, so pick one you can find again (at least 8 characters).</div>
       <div className="settings-row">
         <button onClick={create} disabled={working}>Create database</button>
       </div>
@@ -462,7 +462,7 @@ function MoveDatabaseSection({ onMoved }) {
           {fresh ? (
             <>
               <div className="alerts-help">
-                PostgreSQL isn't on this PC yet, so the app downloads {info.postgresName} (about 350 MB) and installs it. Choose a
+                PostgreSQL isn't on this PC yet, so {info.postgresName} (about 350 MB) is downloaded and installed. Choose a
                 master password for it. Keep it somewhere safe: it's only needed for jobs like this one, and isn't saved.
               </div>
               <div className="settings-row">
@@ -566,7 +566,7 @@ function LeftoversSection() {
       <div className="alerts-help">
         Moving the database leaves a copy behind: the one on the PC it moved away from, and on the PC it moved to, a
         database that was already there under the same name (kept as "..._before_move_..."). Neither is used. Type
-        PostgreSQL's master password on this PC to look for them. The database the app uses is never listed.
+        PostgreSQL's master password on this PC to look for them. The database in use is never listed.
       </div>
       <div className="settings-row">
         <label>Master password <input type="password" className="leftovers-password" value={form.adminPassword} onChange={set('adminPassword')} /></label>
@@ -582,7 +582,7 @@ function LeftoversSection() {
               {l.kind === 'kept' ? 'the copy that was here when the database moved here' : `left here when the database moved to ${l.movedTo}`}{' '}
               <RemoveButton what={`"${l.name}"`} label="Remove" title="Remove this unused copy" onRemove={() => remove(l.name)}>
                 <p>This deletes the unused copy "{l.name}" from this PC's PostgreSQL. It can't be undone.</p>
-                <p>The database the app uses isn't touched.</p>
+                <p>The database in use isn't touched.</p>
                 {l.kind === 'moved-away' && (
                   <p className="leftovers-pcs">A PC that was off during the move finds the new address through this copy. Remove it only once every PC
                     {l.pcs && l.pcs.length ? ` that used it (${l.pcs.join(', ')})` : ''} has synced since the move: the PCs page shows when each last did.</p>
@@ -594,7 +594,7 @@ function LeftoversSection() {
       )}
       {found && found.canRemovePostgres && (
         <div className="leftovers-postgres">
-          <p>Only leftovers are in PostgreSQL on this PC, and the app installed it, so PostgreSQL itself can go too. The app stays.</p>
+          <p>Only leftovers are in PostgreSQL on this PC, and it was installed for XIV Fleet Companion, so PostgreSQL itself can go too. The app stays.</p>
           <RemoveButton what="PostgreSQL from this PC" label="Remove PostgreSQL from this PC" title="Uninstall PostgreSQL and its databases" onRemove={removePostgres}>
             <p>This uninstalls PostgreSQL from this PC, with the leftover copies in it. Windows asks for permission.</p>
             <p>The app stays, and keeps using the database on your other PC.</p>

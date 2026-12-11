@@ -1,0 +1,2343 @@
+{
+  "about": "Differences between the app and the plugin the parity check accepts. appFiles/pluginFiles: whole pages only one side has, because of the medium. phrases: one phrase each, with why. Kinds of why: 'medium: ...' (the medium forces it), 'plugin only: ...' or 'app only: ...' (a feature one side has by design), 'backlog: ...' (a known difference not yet decided or fixed: see tests/parity/README.md).",
+  "appFiles": [
+    {
+      "file": "renderer/setup-help.jsx",
+      "why": "medium: the app's Setup Help (installing the plugins, the database); the plugin is set up in its own Settings"
+    },
+    {
+      "file": "renderer/setup-wizard.jsx",
+      "why": "medium: the app's first-run setup"
+    },
+    {
+      "file": "renderer/helper.jsx",
+      "why": "app only: the Database Helper mode (only the database tools)"
+    }
+  ],
+  "pluginFiles": [
+    {
+      "file": "XIVFleetCompanion/Windows/SettingsTab.cs",
+      "why": "medium: the plugin's own setup (database connection, which characters sync, info bar, FC Tracker path)"
+    },
+    {
+      "file": "XIVFleetCompanion/Windows/CheckWindow.cs",
+      "why": "plugin only: Check what I can see runs in the game"
+    },
+    {
+      "file": "XIVFleetCompanion/Windows/SpeedTestWindow.cs",
+      "why": "plugin only: /xivfleet speedtest, timing the plugin's own reads"
+    }
+  ],
+  "phrases": [
+    {
+      "side": "app",
+      "text": "This PC last synced",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:131"
+    },
+    {
+      "side": "app",
+      "text": "No game on this PC has synced to this database yet.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:131"
+    },
+    {
+      "side": "app",
+      "text": "Fleet file",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:241"
+    },
+    {
+      "side": "app",
+      "text": "This PC keeps its fleet in the plugin's file (Settings > Database).",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:241"
+    },
+    {
+      "side": "app",
+      "text": "The database is answering.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:244"
+    },
+    {
+      "side": "app",
+      "text": "Database offline",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:249"
+    },
+    {
+      "side": "app",
+      "text": "The database cannot be reached.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:249"
+    },
+    {
+      "side": "app",
+      "text": "Showing what was loaded at",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:259"
+    },
+    {
+      "side": "app",
+      "text": "Nothing could be loaded yet.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:260"
+    },
+    {
+      "side": "app",
+      "text": "Trying again every",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:265"
+    },
+    {
+      "side": "app",
+      "text": "Updating to version",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:284"
+    },
+    {
+      "side": "app",
+      "text": "is ready.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:296"
+    },
+    {
+      "side": "app",
+      "text": "Restart to update",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:297"
+    },
+    {
+      "side": "app",
+      "text": "What's new",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:298"
+    },
+    {
+      "side": "app",
+      "text": "It is also installed the next time you close the app.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:298"
+    },
+    {
+      "side": "app",
+      "text": "Updated to version",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:348"
+    },
+    {
+      "side": "app",
+      "text": "What's new in the",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:349"
+    },
+    {
+      "side": "app",
+      "text": "versions since you last opened the app",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:349"
+    },
+    {
+      "side": "app",
+      "text": "Got it",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:350"
+    },
+    {
+      "side": "app",
+      "text": "The game data couldn't be checked",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:377"
+    },
+    {
+      "side": "app",
+      "text": "The game data couldn't be downloaded",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:382"
+    },
+    {
+      "side": "app",
+      "text": "The game data is already up to date.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:383"
+    },
+    {
+      "side": "app",
+      "text": "The game data couldn't be updated",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:387"
+    },
+    {
+      "side": "app",
+      "text": "Game data updated",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:390"
+    },
+    {
+      "side": "app",
+      "text": "The old game data was backed up first; Settings > Data > Game Data can put it back.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:391"
+    },
+    {
+      "side": "app",
+      "text": "This takes a minute or two.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:405"
+    },
+    {
+      "side": "app",
+      "text": "Downloading the new game data to see what changed...",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:405"
+    },
+    {
+      "side": "app",
+      "text": "Updating the game data...",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:405"
+    },
+    {
+      "side": "app",
+      "text": "New game data is available (it changed on",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:411"
+    },
+    {
+      "side": "app",
+      "text": "usually after a game patch).",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:412"
+    },
+    {
+      "side": "app",
+      "text": "Update now",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:413"
+    },
+    {
+      "side": "app",
+      "text": "but this PC can't reach it yet.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:432"
+    },
+    {
+      "side": "app",
+      "text": "What's shown here is from before the move. The app tries again every minute.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:432"
+    },
+    {
+      "side": "app",
+      "text": "The database could not be updated.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:440"
+    },
+    {
+      "side": "app",
+      "text": "Everything that does not need the update keeps working; the app tries again in a few minutes.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:440"
+    },
+    {
+      "side": "app",
+      "text": "Filling in the game data (item names, worlds, recipes). This takes a minute or two; everything appears once it's done.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:448"
+    },
+    {
+      "side": "app",
+      "text": "A new database was set up.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:448"
+    },
+    {
+      "side": "app",
+      "text": "The database moved to another PC",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:456"
+    },
+    {
+      "side": "app",
+      "text": "), and this PC switched to it by itself.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:457"
+    },
+    {
+      "side": "app",
+      "text": "The game data is filled in.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:465"
+    },
+    {
+      "side": "app",
+      "text": "Most of the game data is filled in, but some of it could not be downloaded. Try again in Settings > Data > Game Data > Update.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:466"
+    },
+    {
+      "side": "app",
+      "text": "The game data could not be filled in",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:467"
+    },
+    {
+      "side": "app",
+      "text": "A newer version of the app has already updated this database. Update this copy so everything shows correctly.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:482"
+    },
+    {
+      "side": "app",
+      "text": "Plugin data: could not check",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:522"
+    },
+    {
+      "side": "app",
+      "text": "Plugin data: none yet",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:525"
+    },
+    {
+      "side": "app",
+      "text": "The plugin only writes while the game is running.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:533"
+    },
+    {
+      "side": "app",
+      "text": "Newest data the plugin wrote, per account",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:533"
+    },
+    {
+      "side": "app",
+      "text": "Plugin data",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:536"
+    },
+    {
+      "side": "app",
+      "text": "Each character's latest data from the plugin. Drag rows to reorder.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:753"
+    },
+    {
+      "side": "app",
+      "text": "Choose a page on the left.",
+      "why": "medium: the app window's header and banners (app updates, connection, game data, plugin data); the plugin shows these in its Status window",
+      "where": "renderer/app.jsx:918"
+    },
+    {
+      "side": "app",
+      "text": "This PC still has the old backup task from the PowerShell scripts",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:110"
+    },
+    {
+      "side": "app",
+      "text": "Use its settings here",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:111"
+    },
+    {
+      "side": "app",
+      "text": "Then Save: the app makes the backups from then on and the old task is removed.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:112"
+    },
+    {
+      "side": "app",
+      "text": "The daily backup starts another copy of the app: Save to use this one.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:121"
+    },
+    {
+      "side": "app",
+      "text": "Not scheduled on this PC.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:122"
+    },
+    {
+      "side": "app",
+      "text": "Daily backups are scheduled on Windows only.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:123"
+    },
+    {
+      "side": "app",
+      "text": "If the PC is off at that time, the backup runs when it is next on (while you are signed in).",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:125"
+    },
+    {
+      "side": "app",
+      "text": "Could not load the backup settings.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:18"
+    },
+    {
+      "side": "app",
+      "text": "Backup log",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:192"
+    },
+    {
+      "side": "app",
+      "text": "Something went wrong.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:42"
+    },
+    {
+      "side": "app",
+      "text": "That file could not be used.",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:65"
+    },
+    {
+      "side": "app",
+      "text": "Starting...",
+      "why": "app-only: the Windows scheduled task, legacy PowerShell task, backup log and app error messages",
+      "where": "renderer/backups.jsx:71"
+    },
+    {
+      "side": "app",
+      "text": "The Build Finder needs the game data's sub tables. Update them in Settings → Data → Game Data.",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
+      "where": "renderer/build-finder.jsx:253"
+    },
+    {
+      "side": "app",
+      "text": "Compare Builds needs the game data's sub tables. Update them in Settings → Data → Game Data.",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
+      "where": "renderer/compare.jsx:139"
+    },
+    {
+      "side": "app",
+      "text": "some live prices are from",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/income.jsx:101"
+    },
+    {
+      "side": "app",
+      "text": "the cheapest listing, skipping a lone listing far below the others and checked against the last week's sales. Items not sold on the market board count at what a vendor pays.",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/income.jsx:131"
+    },
+    {
+      "side": "app",
+      "text": "Loot per voyage failed to load",
+      "why": "app only: the app reads loot per voyage separately",
+      "where": "renderer/income.jsx:186"
+    },
+    {
+      "side": "app",
+      "text": "Loot per voyage and venture income: the database doesn't have these tables yet. The app adds them when it connects; if it couldn't, the banner at the top says why. Submarine Tracker records each voyage's loot; AutoRetainer records venture rewards.",
+      "why": "app only: the app adds tables when it connects; the plugin is the one that makes them",
+      "where": "renderer/income.jsx:190"
+    },
+    {
+      "side": "app",
+      "text": "days, at its vendor price (selling or moving it is not counted). Repairs: repair kits used",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/income.jsx:386"
+    },
+    {
+      "side": "app",
+      "text": "live prices didn't arrive this time, vendor prices shown",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/income.jsx:98"
+    },
+    {
+      "side": "app",
+      "text": "Couldn't load these bags",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/inventory.jsx:227"
+    },
+    {
+      "side": "app",
+      "text": "Search FCs by name, member, or world...",
+      "why": "medium: the app picks with chips and a search box; the plugin with a ticked list",
+      "where": "renderer/inventory.jsx:298"
+    },
+    {
+      "side": "app",
+      "text": "Couldn't load these chests",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/inventory.jsx:430"
+    },
+    {
+      "side": "app",
+      "text": "Nothing held. The chest may be empty, or Allagan Tools hasn't seen it yet: it only knows a Free Company chest once it has been opened in the game.",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/inventory.jsx:451"
+    },
+    {
+      "side": "app",
+      "text": "Search characters to add...",
+      "why": "medium: the app picks with chips and a search box; the plugin with a ticked list",
+      "where": "renderer/inventory.jsx:50"
+    },
+    {
+      "side": "app",
+      "text": "The Levelling Plan needs the game data's sub tables. Update them in Settings → Data → Game Data.",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
+      "where": "renderer/levelling.jsx:269"
+    },
+    {
+      "side": "app",
+      "text": "the next one",
+      "why": "app only: a fallback when a sector is missing from the data; the plugin's hover leaves it out",
+      "where": "renderer/levelling.jsx:28"
+    },
+    {
+      "side": "app",
+      "text": "Market listings: the database doesn't have this table yet. The app adds it when it connects; if it couldn't, the banner at the top says why. A retainer's listings are seen when it is opened at a summoning bell with Allagan Tools running.",
+      "why": "app only: the app adds tables when it connects; the plugin is the one that makes them",
+      "where": "renderer/market.jsx:154"
+    },
+    {
+      "side": "app",
+      "text": "Failed to load rules",
+      "why": "app only: the app reads the Sub Rules on their own; the plugin reads them with the parts, so their errors are the page's",
+      "where": "renderer/parts.jsx:428"
+    },
+    {
+      "side": "app",
+      "text": "Could not update the rules",
+      "why": "app only: the app reads the Sub Rules on their own; the plugin reads them with the parts, so their errors are the page's",
+      "where": "renderer/parts.jsx:442"
+    },
+    {
+      "side": "app",
+      "text": "From each sub's Sub Rules, or Fight Club's best build from rank 85 for a sub with Fight Club builds ticked (both set below and on the Subs page, or in the plugin). Spares in bags, retainers and the FC chest are used first, then the parts other subs give up when upgraded.",
+      "why": "medium: names the other side (\"or in the plugin\" / \"or in the app\")",
+      "where": "renderer/parts.jsx:537"
+    },
+    {
+      "side": "app",
+      "text": "The database isn't up to date for this page yet. The app updates it when it connects; if it couldn't, the banner at the top says why. Each PC then reports here at its next sync.",
+      "why": "app only: the app adds tables when it connects; the plugin is the one that makes them",
+      "where": "renderer/pcs.jsx:128"
+    },
+    {
+      "side": "app",
+      "text": "Each PC running the plugin, per account label, as of its last sync. The plugin's \"Check what I can see\" (/xivfleet check) on a PC also shows its result here. A PC no longer used can be removed with the × beside its name.",
+      "why": "medium: the app says 'The plugin's'; the plugin also covers 'Just this PC'",
+      "where": "renderer/pcs.jsx:141"
+    },
+    {
+      "side": "app",
+      "text": "is still on. A PC that's no longer used can be removed with the × beside its name.",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
+      "where": "renderer/pcs.jsx:153"
+    },
+    {
+      "side": "app",
+      "text": "Its PC runs a plugin older than 0.10.0.",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/pcs.jsx:191"
+    },
+    {
+      "side": "app",
+      "text": "Their PCs run a plugin older than 0.10.0.",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/pcs.jsx:191"
+    },
+    {
+      "side": "app",
+      "text": "Its plugin last read the database",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/pcs.jsx:76"
+    },
+    {
+      "side": "app",
+      "text": "The Voyage Planner needs the game data's sub tables. Update them in Settings → Data → Game Data.",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
+      "where": "renderer/planner.jsx:376"
+    },
+    {
+      "side": "app",
+      "text": "been seen yet, so Where Is It?, the Shopping List and salvage counts leave them out. Open",
+      "why": "medium: the app's fold summary; same text as the plugin",
+      "where": "renderer/retainers.jsx:391"
+    },
+    {
+      "side": "app",
+      "text": "The plugin's Check what I can see (/xivfleet check) shows what each PC can see.",
+      "why": "medium: the app names the plugin",
+      "where": "renderer/retainers.jsx:399"
+    },
+    {
+      "side": "app",
+      "text": "Clear the filter to drag characters into a new order",
+      "why": "medium: the app reorders by dragging; the plugin with Up/Down buttons",
+      "where": "renderer/roster.jsx:161"
+    },
+    {
+      "side": "app",
+      "text": "Drag to reorder",
+      "why": "medium: the app reorders by dragging; the plugin with Up/Down buttons",
+      "where": "renderer/roster.jsx:161"
+    },
+    {
+      "side": "app",
+      "text": "Below the low-ceruleum warning (Settings → General → Warnings)",
+      "why": "medium: the app's Settings page path; the plugin's settings window differs",
+      "where": "renderer/roster.jsx:19"
+    },
+    {
+      "side": "app",
+      "text": "Below the low-repair-kit warning (Settings → General → Warnings)",
+      "why": "medium: the app's Settings page path; the plugin's settings window differs",
+      "where": "renderer/roster.jsx:20"
+    },
+    {
+      "side": "app",
+      "text": "Removing...",
+      "why": "medium: the app confirms in the row; the plugin in a popup",
+      "where": "renderer/roster.jsx:84"
+    },
+    {
+      "side": "app",
+      "text": "Yes, remove",
+      "why": "medium: the app confirms in the row; the plugin in a popup",
+      "where": "renderer/roster.jsx:84"
+    },
+    {
+      "side": "app",
+      "text": "from the app",
+      "why": "medium: says where the removal is done",
+      "where": "renderer/roster.jsx:98"
+    },
+    {
+      "side": "app",
+      "text": "The Route Finder needs the game data's sub tables. Update them in Settings → Data → Game Data.",
+      "why": "medium: the app reads the sub tables from the database (updated in Settings → Data); the plugin reads them from the game",
+      "where": "renderer/route-finder.jsx:137"
+    },
+    {
+      "side": "app",
+      "text": "Couldn't work out the unlocks",
+      "why": "app only: the app works the unlocks out in its main process, which can fail; the plugin works them out on the page",
+      "where": "renderer/route-finder.jsx:352"
+    },
+    {
+      "side": "app",
+      "text": "No sub from rank 85 has a Target route: Fight Club Data isn't imported (Settings → Data → Fight Club Data), or lists nothing for their ranks.",
+      "why": "medium: where Fight Club Data is imported is said each side's way",
+      "where": "renderer/routes.jsx:34"
+    },
+    {
+      "side": "app",
+      "text": "Fight Club recommends routes from rank 85 (import its data in Settings, here or in the plugin).",
+      "why": "medium: names the other side (\"here or in the plugin\" / \"here or in the app\")",
+      "where": "renderer/routes.jsx:41"
+    },
+    {
+      "side": "app",
+      "text": "Connection successful.",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
+      "where": "renderer/settings.jsx:1008"
+    },
+    {
+      "side": "app",
+      "text": "Close Settings and open it again once the database is back.",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
+      "where": "renderer/settings.jsx:1061"
+    },
+    {
+      "side": "app",
+      "text": "Couldn't load these settings",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
+      "where": "renderer/settings.jsx:1061"
+    },
+    {
+      "side": "app",
+      "text": "(already set - leave blank to keep)",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
+      "where": "renderer/settings.jsx:1200"
+    },
+    {
+      "side": "app",
+      "text": "(not set)",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
+      "where": "renderer/settings.jsx:1200"
+    },
+    {
+      "side": "app",
+      "text": "Setting up another PC, the plugin or Tailscale? See",
+      "why": "app-only: the app database settings page (the plugin has its own in-game setup)",
+      "where": "renderer/settings.jsx:1210"
+    },
+    {
+      "side": "app",
+      "text": "Importing...",
+      "why": "medium: the app's import dialog; the plugin shows Saving... on its edit line",
+      "where": "renderer/settings.jsx:150"
+    },
+    {
+      "side": "app",
+      "text": "Could not load backups",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:196"
+    },
+    {
+      "side": "app",
+      "text": "Backup made.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:219"
+    },
+    {
+      "side": "app",
+      "text": "Restore failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:227"
+    },
+    {
+      "side": "app",
+      "text": "Restored, except",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:231"
+    },
+    {
+      "side": "app",
+      "text": "tables. The state before the restore was saved as a backup, in case you want to undo.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:232"
+    },
+    {
+      "side": "app",
+      "text": "Delete failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:242"
+    },
+    {
+      "side": "app",
+      "text": "Game Data",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:257"
+    },
+    {
+      "side": "app",
+      "text": "Item names, recipes, worlds and the rest of the game's own lists. A note at the top says when new ones are out; this checks now.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:258"
+    },
+    {
+      "side": "app",
+      "text": "Last updated",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:261"
+    },
+    {
+      "side": "app",
+      "text": "No update has been made from here yet.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:262"
+    },
+    {
+      "side": "app",
+      "text": "Newest source",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:272"
+    },
+    {
+      "side": "app",
+      "text": "Everything is up to date",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:275"
+    },
+    {
+      "side": "app",
+      "text": "tables checked).",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:275"
+    },
+    {
+      "side": "app",
+      "text": "Will be updated",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:279"
+    },
+    {
+      "side": "app",
+      "text": "columns renamed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:284"
+    },
+    {
+      "side": "app",
+      "text": "new columns",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:285"
+    },
+    {
+      "side": "app",
+      "text": "no longer in the file (kept)",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:286"
+    },
+    {
+      "side": "app",
+      "text": "Will NOT be changed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:294"
+    },
+    {
+      "side": "app",
+      "text": "Already up to date",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:301"
+    },
+    {
+      "side": "app",
+      "text": "Each table is replaced in one step: if anything goes wrong, that table is left as it was.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:305"
+    },
+    {
+      "side": "app",
+      "text": "Apply update",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:306"
+    },
+    {
+      "side": "app",
+      "text": "Make a backup of the game tables before updating? (Recommended: it lets you undo the update from the Backups list below.)",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:311"
+    },
+    {
+      "side": "app",
+      "text": "Back up, then update",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:312"
+    },
+    {
+      "side": "app",
+      "text": "Update without a backup",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:313"
+    },
+    {
+      "side": "app",
+      "text": "Updating... this can take a minute.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:320"
+    },
+    {
+      "side": "app",
+      "text": "A backup was made first (see Backups below).",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:324"
+    },
+    {
+      "side": "app",
+      "text": "failed and left as it was",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:330"
+    },
+    {
+      "side": "app",
+      "text": "not changed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:331"
+    },
+    {
+      "side": "app",
+      "text": "Hide backups",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:339"
+    },
+    {
+      "side": "app",
+      "text": "Backups...",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:339"
+    },
+    {
+      "side": "app",
+      "text": "Copies of the game tables, kept inside the database (the newest",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:343"
+    },
+    {
+      "side": "app",
+      "text": "No backups yet (one is made the first time the game reads or syncs each day).",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:351"
+    },
+    {
+      "side": "app",
+      "text": "Restore this backup?",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:357"
+    },
+    {
+      "side": "app",
+      "text": "Yes, restore",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:359"
+    },
+    {
+      "side": "app",
+      "text": "This PC keeps its fleet in the plugin's file, not a shared database (as chosen in the game). The app reads and edits the same file as the game, so nothing needs setting up here.",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:392"
+    },
+    {
+      "side": "app",
+      "text": "Set up by",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:397"
+    },
+    {
+      "side": "app",
+      "text": "Last checked by the plugin",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:401"
+    },
+    {
+      "side": "app",
+      "text": "The plugin found damage on",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:402"
+    },
+    {
+      "side": "app",
+      "text": "To share the fleet between PCs, move it into a shared database from the game (Settings > Move your fleet). The app follows by itself once a connection to that database is saved here.",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:405"
+    },
+    {
+      "side": "app",
+      "text": "Could not list them",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:419"
+    },
+    {
+      "side": "app",
+      "text": "Backups of the fleet file",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:430"
+    },
+    {
+      "side": "app",
+      "text": "The plugin backs the file up once a day and keeps the newest",
+      "why": "app-only: the app reading the plugin fleet file (made and restored in the game)",
+      "where": "renderer/settings.jsx:431"
+    },
+    {
+      "side": "app",
+      "text": "Downloading and loading the game data. This takes a minute or two...",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:464"
+    },
+    {
+      "side": "app",
+      "text": "Update failed",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:467"
+    },
+    {
+      "side": "app",
+      "text": "tables. Not updated (kept as they were)",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:469"
+    },
+    {
+      "side": "app",
+      "text": "Updated all",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:470"
+    },
+    {
+      "side": "app",
+      "text": "Item names, recipes, worlds and the rest of the game's own lists, filled in by themselves the first time. After a game patch, this updates them.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:476"
+    },
+    {
+      "side": "app",
+      "text": "Not loaded yet.",
+      "why": "app only: Game Data (the app fills in the game's lists; the plugin reads them from the game)",
+      "where": "renderer/settings.jsx:480"
+    },
+    {
+      "side": "app",
+      "text": "This is version",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:506"
+    },
+    {
+      "side": "app",
+      "text": "Check for updates",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:507"
+    },
+    {
+      "side": "app",
+      "text": "The app also looks by itself when it starts and every hour, and downloads a new version in the background.",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:511"
+    },
+    {
+      "side": "app",
+      "text": "Get test versions",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:516"
+    },
+    {
+      "side": "app",
+      "text": "On: this PC gets new versions to try before everyone else, and every normal update too. Turning it off keeps the version you have until a normal version is newer.",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:521"
+    },
+    {
+      "side": "app",
+      "text": "Try new versions on this PC before everyone else gets them. Test versions may still have problems.",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:522"
+    },
+    {
+      "side": "app",
+      "text": "Hide what's new",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:527"
+    },
+    {
+      "side": "app",
+      "text": "What changed in this version and the few before it.",
+      "why": "medium: the app's own updates; Dalamud updates the plugin",
+      "where": "renderer/settings.jsx:528"
+    },
+    {
+      "side": "app",
+      "text": "Failed to save",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:565"
+    },
+    {
+      "side": "app",
+      "text": "Saved. The tabs change when Settings is closed.",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:568"
+    },
+    {
+      "side": "app",
+      "text": "This PC shows",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:610"
+    },
+    {
+      "side": "app",
+      "text": "The full app",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:612"
+    },
+    {
+      "side": "app",
+      "text": "your fleet's pages (Summary, Subs, Trends and the rest) and the database tools",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:612"
+    },
+    {
+      "side": "app",
+      "text": "The Database Helper",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:615"
+    },
+    {
+      "side": "app",
+      "text": "only the database tools, with no fleet pages",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:615"
+    },
+    {
+      "side": "app",
+      "text": "Both are this same app, and both keep the database up to date and make this PC's backups. The Database Helper only leaves out the pages that show your fleet: it keeps setup, the connection and moving the database, backups and restore, Remove everything and the PCs list. Your fleet is still in the game, through the plugin. Good for the PC that keeps the database, or one that only plays. For this PC only: switch back any time, nothing is lost.",
+      "why": "medium: the app's This PC shows / What do you run? save step",
+      "where": "renderer/settings.jsx:617"
+    },
+    {
+      "side": "app",
+      "text": "Only this PC changes; the plugin has the same looks in its own Settings.",
+      "why": "medium: says where the other side's looks are",
+      "where": "renderer/settings.jsx:654"
+    },
+    {
+      "side": "app",
+      "text": "Setup Help → The plugin",
+      "why": "medium: the app's Setup Help tab",
+      "where": "renderer/settings.jsx:680"
+    },
+    {
+      "side": "app",
+      "text": "How to install them",
+      "why": "medium: the app's Setup Help tab",
+      "where": "renderer/settings.jsx:680"
+    },
+    {
+      "side": "app",
+      "text": "Universalis (universalis.app) collects market board prices from players. With this on, the app asks it for the listings and the last week's sales of each item on the character's home world, data center and region. The market price is the cheapest listing, skipping a lone listing far below the others and checked against those sales. It's shown next to the vendor prices: the market value of loot and venture rewards on the Income page, which of your listings someone sells cheaper on the Gil & Market page, and the Sub Calculator's loot. The Parts page's Shopping List shows what its parts and materials cost to buy from the cheapest listings (on the world, data center or region you pick there). Only item numbers and world, data center or region names are sent. Prices are kept for 30 minutes. Items not sold on the market board (such as salvage) keep their vendor price.",
+      "why": "medium: says the app asks it; the plugin says the plugin",
+      "where": "renderer/settings.jsx:710"
+    },
+    {
+      "side": "app",
+      "text": "Checking the connection and the database...",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:831"
+    },
+    {
+      "side": "app",
+      "text": "Timing each database question behind Income and Summary...",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:850"
+    },
+    {
+      "side": "app",
+      "text": "Income and Summary",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:852"
+    },
+    {
+      "side": "app",
+      "text": "Speed Check",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:871"
+    },
+    {
+      "side": "app",
+      "text": "If tabs are slow to load, this finds out why: how long reaching the database takes, how the app finds your characters, what else the database is busy with, and how long each tab takes. It only reads, and takes up to a minute.",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:872"
+    },
+    {
+      "side": "app",
+      "text": "Run speed check",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:876"
+    },
+    {
+      "side": "app",
+      "text": "Couldn't copy: try again",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:877"
+    },
+    {
+      "side": "app",
+      "text": "The speed check couldn't run",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:880"
+    },
+    {
+      "side": "app",
+      "text": "Time to load",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:887"
+    },
+    {
+      "side": "app",
+      "text": "couldn't load",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:890"
+    },
+    {
+      "side": "app",
+      "text": "Where Income and Summary spend their time",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:894"
+    },
+    {
+      "side": "app",
+      "text": "couldn't measure",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:898"
+    },
+    {
+      "side": "app",
+      "text": "questions to the database",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:898"
+    },
+    {
+      "side": "app",
+      "text": "Copy results includes the full detail.",
+      "why": "medium: the app's Speed Check (app setup)",
+      "where": "renderer/settings.jsx:907"
+    },
+    {
+      "side": "app",
+      "text": "Needs the vendor list from the game data: check for game data updates in Settings → Data and apply them.",
+      "why": "app only: the plugin always has the vendor list (it reads the game's files)",
+      "where": "renderer/shopping.jsx:334"
+    },
+    {
+      "side": "app",
+      "text": "Tick parts off as you craft them; every PC sees it. Once the plugin sees a crafted part in bags, a retainer or the FC chest, it leaves the list by itself. The materials below are for every part on the list, made or not.",
+      "why": "medium: says who sees the ticks each side's way (\"here or in the app\", \"every game on this PC\")",
+      "where": "renderer/shopping.jsx:361"
+    },
+    {
+      "side": "app",
+      "text": "Vendor prices need the vendor list from the game data: check for game data updates in Settings → Data and apply them.",
+      "why": "app only: the plugin always has the vendor list (it reads the game's files)",
+      "where": "renderer/shopping.jsx:369"
+    },
+    {
+      "side": "app",
+      "text": "The app saves each sub's Next rank date every hour while it's open. The average counts dates worked out a day or more before the rank-up, early or late; a rank-up counts from when its voyage came back.",
+      "why": "medium: the app saves while it's open, the plugin while a game shows the fleet",
+      "where": "renderer/subs.jsx:279"
+    },
+    {
+      "side": "app",
+      "text": "couldn't be loaded",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/summary.jsx:147"
+    },
+    {
+      "side": "app",
+      "text": "needs a database update (see the banner at the top)",
+      "why": "app only: the app's banner for an old database",
+      "where": "renderer/summary.jsx:149"
+    },
+    {
+      "side": "app",
+      "text": "venture done",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/summary.jsx:155"
+    },
+    {
+      "side": "app",
+      "text": "(Settings → General → Warnings)",
+      "why": "medium: the app's Settings page path; the plugin's settings window differs",
+      "where": "renderer/supplies.jsx:30"
+    },
+    {
+      "side": "app",
+      "text": "now lowest first",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:410"
+    },
+    {
+      "side": "app",
+      "text": "now highest first",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:410"
+    },
+    {
+      "side": "app",
+      "text": "Click to sort, drag to move",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:412"
+    },
+    {
+      "side": "app",
+      "text": "Click to sort",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:412"
+    },
+    {
+      "side": "app",
+      "text": "Width of",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:422"
+    },
+    {
+      "side": "app",
+      "text": "Left and Right arrows change it",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:422"
+    },
+    {
+      "side": "app",
+      "text": "Drag to resize",
+      "why": "medium: the app's column headers (drag to move, keyboard resize); ImGui headers do this themselves",
+      "where": "renderer/tables.jsx:426"
+    },
+    {
+      "side": "app",
+      "text": "while the rest of its account is. Its data is as it was then. Untick it in the plugin and use × to remove it, or tick it again.",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
+      "where": "renderer/tables.jsx:620"
+    },
+    {
+      "side": "app",
+      "text": "once on the game that plays it. From then on, only the game a character last logged in on syncs it, so the old copy is left alone.",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/tables.jsx:643"
+    },
+    {
+      "side": "app",
+      "text": "in AutoRetainer's settings, open Advanced → Character Synchronization and click Prune deleted characters (AutoRetainer asks for the JustBackup plugin first, so it can keep a backup).",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/tables.jsx:647"
+    },
+    {
+      "side": "app",
+      "text": "stopped switching for 3 days.",
+      "why": "same: built from a template in the plugin",
+      "where": "renderer/tables.jsx:658"
+    },
+    {
+      "side": "app",
+      "text": "unknown error",
+      "why": "medium: the app's clipboard and save dialog errors",
+      "where": "renderer/tables.jsx:814"
+    },
+    {
+      "side": "app",
+      "text": "Couldn't copy the table: click in the window and try again.",
+      "why": "medium: the app's clipboard and save dialog errors",
+      "where": "renderer/tables.jsx:900"
+    },
+    {
+      "side": "app",
+      "text": "Drag the bottom-right corner of the table to make it taller or shorter.",
+      "why": "medium: the app's table can be resized by dragging",
+      "where": "renderer/trends.jsx:687"
+    },
+    {
+      "side": "app",
+      "text": "Unknown value",
+      "why": "app only: an error message for a bad value, not shown normally",
+      "where": "renderer/trends.jsx:882"
+    },
+    {
+      "side": "app",
+      "text": "Show chart",
+      "why": "medium: the app opens a chart in the page; the plugin in its own view",
+      "where": "renderer/trends.jsx:940"
+    },
+    {
+      "side": "app",
+      "text": "Trends for",
+      "why": "medium: the app's chart title; the plugin's chart view has Back to Trends",
+      "where": "renderer/trends.jsx:980"
+    },
+    {
+      "side": "plugin",
+      "text": "The app's scheduled task makes the daily backup on this PC (the game leaves it to the app).",
+      "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:120"
+    },
+    {
+      "side": "plugin",
+      "text": "Made by a running game on this PC when it's due (or as soon as a game starts after that time). With the app on this PC, its scheduled task can make it instead, with no game running.",
+      "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:121"
+    },
+    {
+      "side": "plugin",
+      "text": "Choose a backup (.dump)",
+      "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Backups.cs:159"
+    },
+    {
+      "side": "plugin",
+      "text": "it stopped",
+      "why": "plugin only: a background task that failed without a message",
+      "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:103"
+    },
+    {
+      "side": "plugin",
+      "text": "The Build Finder needs the game's sub data, which couldn't be read.",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
+      "where": "XIVFleetCompanion/Windows/MainWindow.BuildFinder.cs:153"
+    },
+    {
+      "side": "plugin",
+      "text": "Compare Builds needs the game's sub data, which couldn't be read.",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Compare.cs:91"
+    },
+    {
+      "side": "plugin",
+      "text": "Not connected to the database.",
+      "why": "plugin only: the plugin can run without a database (fleet file)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Connections.cs:45"
+    },
+    {
+      "side": "plugin",
+      "text": "Live prices didn't arrive this time, vendor prices shown.",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Connections.cs:86"
+    },
+    {
+      "side": "plugin",
+      "text": "Retainers without a venture",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1016"
+    },
+    {
+      "side": "plugin",
+      "text": "Below the low-ceruleum warning of",
+      "why": "same: the app builds this hover from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1172"
+    },
+    {
+      "side": "plugin",
+      "text": "Ceruleum / day",
+      "why": "same: the app builds these column names from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1174"
+    },
+    {
+      "side": "plugin",
+      "text": "Ceruleum: days left",
+      "why": "same: the app builds these column names from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1175"
+    },
+    {
+      "side": "plugin",
+      "text": "Buy ceruleum",
+      "why": "same: the app builds these column names from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1176"
+    },
+    {
+      "side": "plugin",
+      "text": "Below the low-repair-kit warning of",
+      "why": "same: the app builds this hover from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1181"
+    },
+    {
+      "side": "plugin",
+      "text": "Repair kits / day",
+      "why": "same: the app builds these column names from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1183"
+    },
+    {
+      "side": "plugin",
+      "text": "Repair kits: days left",
+      "why": "same: the app builds these column names from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1184"
+    },
+    {
+      "side": "plugin",
+      "text": "Buy repair kits",
+      "why": "same: the app builds these column names from a template",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1185"
+    },
+    {
+      "side": "plugin",
+      "text": "Ceruleum from FC Credits couldn't be read",
+      "why": "plugin only: the plugin reads FC Credits on their own; in the app the whole page fails",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1203"
+    },
+    {
+      "side": "plugin",
+      "text": "Something needs a look",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:307"
+    },
+    {
+      "side": "plugin",
+      "text": "Not syncing",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:314"
+    },
+    {
+      "side": "plugin",
+      "text": "Syncing is off",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:329"
+    },
+    {
+      "side": "plugin",
+      "text": "Turn syncing on in Settings.",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:333"
+    },
+    {
+      "side": "plugin",
+      "text": "This PC syncs every",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:334"
+    },
+    {
+      "side": "plugin",
+      "text": "by CrownedPandaXIV.",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:395"
+    },
+    {
+      "side": "plugin",
+      "text": "not running (optional)",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:418"
+    },
+    {
+      "side": "plugin",
+      "text": "and right after a character logs out",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:424"
+    },
+    {
+      "side": "plugin",
+      "text": "Sync interval",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:424"
+    },
+    {
+      "side": "plugin",
+      "text": "Goes through every character and shows what AutoRetainer, Allagan Tools and FC Tracker have for it, without writing anything (also /xivfleet check).",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:431"
+    },
+    {
+      "side": "plugin",
+      "text": "Fleet Companion Status",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:438"
+    },
+    {
+      "side": "plugin",
+      "text": "Sync this game's fleet",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:443"
+    },
+    {
+      "side": "plugin",
+      "text": "Last sync: never",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:451"
+    },
+    {
+      "side": "plugin",
+      "text": "last played in another game, so that game syncs",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:456"
+    },
+    {
+      "side": "plugin",
+      "text": "Another game on this PC also syncs with no Account Label. Give each game its own Account Label in Settings (for example, the account's name), or they keep overwriting each other's status.",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:481"
+    },
+    {
+      "side": "plugin",
+      "text": "Another game on this PC also syncs as \"",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:482"
+    },
+    {
+      "side": "plugin",
+      "text": "\". Give each game its own Account Label in Settings, or they keep overwriting each other's status.",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:482"
+    },
+    {
+      "side": "plugin",
+      "text": "More than one game syncs this fleet: give this one an Account Label in Settings (for example, the account's name), so they can be told apart.",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:488"
+    },
+    {
+      "side": "plugin",
+      "text": "Fleet data: not chosen yet (open the Summary to choose)",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:497"
+    },
+    {
+      "side": "plugin",
+      "text": "Database: set up",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:500"
+    },
+    {
+      "side": "plugin",
+      "text": "Database: not set up yet (open the settings)",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:500"
+    },
+    {
+      "side": "plugin",
+      "text": "AutoRetainer: running",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:502"
+    },
+    {
+      "side": "plugin",
+      "text": "AutoRetainer: not running",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:502"
+    },
+    {
+      "side": "plugin",
+      "text": "Allagan Tools: running",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:503"
+    },
+    {
+      "side": "plugin",
+      "text": "Allagan Tools: not running",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:503"
+    },
+    {
+      "side": "plugin",
+      "text": "XIV Fleet Companion v",
+      "why": "medium: the plugin's Status window (syncing this game, plugins running); the app shows these in its header",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:51"
+    },
+    {
+      "side": "plugin",
+      "text": "Database tools",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:129"
+    },
+    {
+      "side": "plugin",
+      "text": "Your fleet is in one file on this PC (Just this PC), so there's nothing to set up here. These tools are for a database shared between PCs: to switch to one, use Move your fleet (above).",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:135"
+    },
+    {
+      "side": "plugin",
+      "text": "This PC: PostgreSQL",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
+    },
+    {
+      "side": "plugin",
+      "text": "not installed",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
+    },
+    {
+      "side": "plugin",
+      "text": "installed, not signed in",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:155"
+    },
+    {
+      "side": "plugin",
+      "text": "Playing on one PC? You don't need a database: Move your fleet (above) moves it into one file on this PC.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:163"
+    },
+    {
+      "side": "plugin",
+      "text": "Every PC is on one home network (no Tailscale needed)",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:169"
+    },
+    {
+      "side": "plugin",
+      "text": "PostgreSQL's master password (chosen when it was installed)",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:173"
+    },
+    {
+      "side": "plugin",
+      "text": "Choose PostgreSQL's master password",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:173"
+    },
+    {
+      "side": "plugin",
+      "text": "nothing to install here",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:181"
+    },
+    {
+      "side": "plugin",
+      "text": "Sign in to Tailscale below on every PC, with the same account.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:189"
+    },
+    {
+      "side": "plugin",
+      "text": "Finish signing in in your browser.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:199"
+    },
+    {
+      "side": "plugin",
+      "text": "\". This PC now uses it, and the plugin sets up its tables at the next sync.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:235"
+    },
+    {
+      "side": "plugin",
+      "text": "This PC has no Tailscale or home network address. Set up Tailscale first (Set up this PC).",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:271"
+    },
+    {
+      "side": "plugin",
+      "text": "Moved. This PC now uses the database here. Your other PCs switch to",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
+    },
+    {
+      "side": "plugin",
+      "text": "since this PC has the data now. The old database stays on",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
+    },
+    {
+      "side": "plugin",
+      "text": "unused. Once every PC has switched, you can remove it there: Database tools → Leftovers from moving the database.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:313"
+    },
+    {
+      "side": "plugin",
+      "text": "This takes a few minutes, longer for a big database. Keep the game open. The plugins pause while the copy is made and catch up afterwards.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:321"
+    },
+    {
+      "side": "plugin",
+      "text": "The plugin's address for Dalamud's Custom Plugin Repositories: https://raw.githubusercontent.com/CrownedPandaXIV/XIVFleetCompanion-Releases/main/repo.json",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:376"
+    },
+    {
+      "side": "plugin",
+      "text": "Fleet data",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:387"
+    },
+    {
+      "side": "plugin",
+      "text": "none saved",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:388"
+    },
+    {
+      "side": "plugin",
+      "text": "Only leftovers are in PostgreSQL on this PC, and it was installed for XIV Fleet Companion, so PostgreSQL itself can go too. The plugin stays.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:388"
+    },
+    {
+      "side": "plugin",
+      "text": "PostgreSQL here",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:389"
+    },
+    {
+      "side": "plugin",
+      "text": "Tailscale here",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:389"
+    },
+    {
+      "side": "plugin",
+      "text": "Sync problem",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:392"
+    },
+    {
+      "side": "plugin",
+      "text": "Sync warning",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:392"
+    },
+    {
+      "side": "plugin",
+      "text": "Copy the details",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:395"
+    },
+    {
+      "side": "plugin",
+      "text": "The plugin stays, and keeps using the database on your other PC.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:428"
+    },
+    {
+      "side": "plugin",
+      "text": "PostgreSQL is removed from this PC. The plugin stays, and keeps using the database on your other PC.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:437"
+    },
+    {
+      "side": "plugin",
+      "text": "On each other PC, type these into the app (Settings → Database) and into the plugin (/xivfleet, then its settings). Every PC uses the same details.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:459"
+    },
+    {
+      "side": "plugin",
+      "text": "The database is on this PC, but this PC has no address other PCs can use yet. Install Tailscale (Set up this PC), or connect this PC to your home network, then come back here.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:462"
+    },
+    {
+      "side": "plugin",
+      "text": "No database connection.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:471"
+    },
+    {
+      "side": "plugin",
+      "text": "Windows could not remove the scheduled task",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:480"
+    },
+    {
+      "side": "plugin",
+      "text": "Password: the same one you use on this PC (never shown here)",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:482"
+    },
+    {
+      "side": "plugin",
+      "text": "Not connecting? On the other PC, type these into the database settings and click Test Database Connection (it tries them before saving): it says what's wrong.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:486"
+    },
+    {
+      "side": "plugin",
+      "text": "Everything is removed. Remove the plugin in the game's plugin list if you're done with it.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:488"
+    },
+    {
+      "side": "plugin",
+      "text": "Check this PC again",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:495"
+    },
+    {
+      "side": "plugin",
+      "text": "Include what you did, what you expected, and what happened instead, and the details below (they never have passwords in them). For something about the plugin or the game, also /xivfleet check's Copy results.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:496"
+    },
+    {
+      "side": "plugin",
+      "text": "For when you're done with XIV Fleet Companion on this PC. Removing the plugin in the game's plugin list removes only the plugin, and keeps your database, PostgreSQL and Tailscale; this removes the rest too.",
+      "why": "medium: the same text naming the plugin/game where the app names itself, or in-game-only setup (status line, Set up this PC inline, Sync problem lines, repository URL, ImGui layout)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.DatabaseTools.cs:521"
+    },
+    {
+      "side": "plugin",
+      "text": "The Sub Rules can't be shown until the database is up to date: the plugin updates it at its next sync.",
+      "why": "plugin only: the plugin reads the rules with the parts, from a newer database",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:113"
+    },
+    {
+      "side": "plugin",
+      "text": "Move characters up or down, then save. The order is the Character Roster's everywhere",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:280"
+    },
+    {
+      "side": "plugin",
+      "text": "in the game and the app.",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:280"
+    },
+    {
+      "side": "plugin",
+      "text": "Save order",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:283"
+    },
+    {
+      "side": "plugin",
+      "text": "To top",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:321"
+    },
+    {
+      "side": "plugin",
+      "text": "Remove this PC from the list (a PC no longer used, or renamed) This removes the PC's row and its last \"Check what I can see\" result. Characters and their data stay. If the plugin still runs there, the PC comes back at its next sync.",
+      "why": "medium: the plugin's remove popups; the app confirms in the row",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:435"
+    },
+    {
+      "side": "plugin",
+      "text": "This removes the character and what is stored for it: subs, retainers (and their market listings), inventory and Free Company details. Its chart history and venture rewards are kept but don't show. If the plugin still syncs it, it comes back at the next sync (with its chart history), so untick it in the plugin's Characters list first.",
+      "why": "medium: the plugin's popup text; the app confirms in the row",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:460"
+    },
+    {
+      "side": "plugin",
+      "text": "Can't be undone. If a game still syncs this character, it comes back at the next sync.",
+      "why": "medium: the plugin's remove popups; the app confirms in the row",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:473"
+    },
+    {
+      "side": "plugin",
+      "text": "every game on this PC sees it.",
+      "why": "medium: says who sees the ticks each side's way (\"here or in the app\", \"every game on this PC\")",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Edits.cs:512"
+    },
+    {
+      "side": "plugin",
+      "text": "Choose characters",
+      "why": "medium: the plugin picks from a ticked list; the app with chips",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:131"
+    },
+    {
+      "side": "plugin",
+      "text": "Choose Free Companies",
+      "why": "medium: the plugin picks from a ticked list; the app with chips",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:175"
+    },
+    {
+      "side": "plugin",
+      "text": "NOT money",
+      "why": "plugin only: part of a query, not shown",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Inventory.cs:275"
+    },
+    {
+      "side": "plugin",
+      "text": "The Levelling Plan needs the game's sub data, which couldn't be read.",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Levelling.cs:82"
+    },
+    {
+      "side": "plugin",
+      "text": "Change order",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:174"
+    },
+    {
+      "side": "plugin",
+      "text": "Move characters up or down in the Character Roster order (used everywhere",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:175"
+    },
+    {
+      "side": "plugin",
+      "text": "in the game and the app).",
+      "why": "medium: the plugin reorders with Up/Down buttons; the app by dragging",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:175"
+    },
+    {
+      "side": "plugin",
+      "text": "Which retainer",
+      "why": "medium: ImGui fold title; the app's fold uses the warning line as its summary",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:265"
+    },
+    {
+      "side": "plugin",
+      "text": "Click for gear suggestions.",
+      "why": "medium: ImGui shows gear suggestions on hover/click differently",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:306"
+    },
+    {
+      "side": "plugin",
+      "text": "Hover a slot's status for gear suggestions.",
+      "why": "medium: ImGui shows gear suggestions on hover/click differently",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:313"
+    },
+    {
+      "side": "plugin",
+      "text": "in another game on this PC",
+      "why": "plugin only: the Just this PC mode",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:376"
+    },
+    {
+      "side": "plugin",
+      "text": "Each game on this PC that syncs, per account label, as of its last sync.",
+      "why": "plugin only: the Just this PC mode",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:425"
+    },
+    {
+      "side": "plugin",
+      "text": "\"Check what I can see\" (/xivfleet check) on a PC also shows its result here. A PC no longer used can be removed with the Remove button beside it.",
+      "why": "medium: the app says 'The plugin's'; the plugin also covers 'Just this PC'",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:426"
+    },
+    {
+      "side": "plugin",
+      "text": "is still on. A PC that's no longer used can be removed with the Remove button beside it.",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:490"
+    },
+    {
+      "side": "plugin",
+      "text": "1. Log in as",
+      "why": "same: the plugin numbers the steps; the app lists them",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:530"
+    },
+    {
+      "side": "plugin",
+      "text": "2. If you'd rather not wait, tidy AutoRetainer on the game that doesn't play",
+      "why": "same: the plugin numbers the steps; the app lists them",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:532"
+    },
+    {
+      "side": "plugin",
+      "text": "while the rest of its account is. Its data is as it was then. Untick it in the plugin and use Remove to remove it, or tick it again.",
+      "why": "medium: the app's remove control is ×; the plugin's is a Remove button",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Lists.cs:95"
+    },
+    {
+      "side": "plugin",
+      "text": "market / day",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:173"
+    },
+    {
+      "side": "plugin",
+      "text": "0 characters compared",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:234"
+    },
+    {
+      "side": "plugin",
+      "text": "Repairs: repair kits used at",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:241"
+    },
+    {
+      "side": "plugin",
+      "text": "gil each.",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:263"
+    },
+    {
+      "side": "plugin",
+      "text": "Repairs: repair kits used (set the repair kit price on the Supplies page to count them).",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:263"
+    },
+    {
+      "side": "plugin",
+      "text": "market / voyage",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:320"
+    },
+    {
+      "side": "plugin",
+      "text": "Working out...",
+      "why": "plugin only: the plugin works the numbers out in the background",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:351"
+    },
+    {
+      "side": "plugin",
+      "text": "Reading the routes...",
+      "why": "plugin only: the plugin works Look ahead out itself and waits for the routes",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:121"
+    },
+    {
+      "side": "plugin",
+      "text": "Look ahead needs the routes",
+      "why": "plugin only: the plugin works Look ahead out itself and waits for the routes",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:121"
+    },
+    {
+      "side": "plugin",
+      "text": "or in the app",
+      "why": "medium: names the other side (\"or in the plugin\" / \"or in the app\")",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Parts.cs:130"
+    },
+    {
+      "side": "plugin",
+      "text": "The Voyage Planner needs the game's sub data, which couldn't be read.",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:339"
+    },
+    {
+      "side": "plugin",
+      "text": "Reading Universalis's list...",
+      "why": "medium: the plugin fetches Universalis's list of worlds when the Voyage Planner opens; the app has it from the start",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Planner.cs:551"
+    },
+    {
+      "side": "plugin",
+      "text": "The Route Finder needs the game's sub data, which couldn't be read.",
+      "why": "medium: the plugin reads the sub tables from the game; the app reads them from the database",
+      "where": "XIVFleetCompanion/Windows/MainWindow.RouteFinder.cs:87"
+    },
+    {
+      "side": "plugin",
+      "text": "The plugin saves each sub's Next rank date every hour while a game shows the fleet.",
+      "why": "medium: the app saves while it's open, the plugin while a game shows the fleet",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:190"
+    },
+    {
+      "side": "plugin",
+      "text": "here or in the app).",
+      "why": "medium: names the other side (\"here or in the plugin\" / \"here or in the app\")",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Routes.cs:195"
+    },
+    {
+      "side": "plugin",
+      "text": "the Warnings",
+      "why": "medium: the plugin's edit line name, file dialog and fleet-file wording",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:117"
+    },
+    {
+      "side": "plugin",
+      "text": "Saved in the database, for the app too.",
+      "why": "medium: the plugin's edit line name, file dialog and fleet-file wording",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:148"
+    },
+    {
+      "side": "plugin",
+      "text": "Shared with the app",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:34"
+    },
+    {
+      "side": "plugin",
+      "text": "Fleet settings",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:34"
+    },
+    {
+      "side": "plugin",
+      "text": "Saved in the database: the app and every PC's plugin use the same.",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:35"
+    },
+    {
+      "side": "plugin",
+      "text": "Saved in the fleet file: every game on this PC uses the same.",
+      "why": "medium: the plugin's settings window heading and where it saves (database or fleet file)",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:35"
+    },
+    {
+      "side": "plugin",
+      "text": "with a class. Showing",
+      "why": "same: built from a template in the app / says the plugin asks it",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:69"
+    },
+    {
+      "side": "plugin",
+      "text": "Universalis (universalis.app) collects market board prices from players. With this on, the plugin asks it for the listings and the last week's sales of each item on the character's home world, data center and region. The market price is the cheapest listing, skipping a lone listing far below the others and checked against those sales. It's shown next to the vendor prices: the market value of loot and venture rewards on the Income page, which of your listings someone sells cheaper on the Gil & Market page, and the Sub Calculator's loot. The Parts page's Shopping List shows what its parts and materials cost to buy from the cheapest listings (on the world, data center or region you pick there). Only item numbers and world, data center or region names are sent. Prices are kept for 30 minutes. Items not sold on the market board (such as salvage) keep their vendor price.",
+      "why": "same: built from a template in the app / says the plugin asks it",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Settings.cs:83"
+    },
+    {
+      "side": "plugin",
+      "text": "gil for those, from the cheapest listing up. The other",
+      "why": "same: the app's gil text comes from a helper",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:128"
+    },
+    {
+      "side": "plugin",
+      "text": "Reading what the fleet holds...",
+      "why": "plugin only: the plugin reads what's held before working the list out itself",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:351"
+    },
+    {
+      "side": "plugin",
+      "text": "The crafting data couldn't be read from the game's files.",
+      "why": "plugin only: the plugin reads the game's own files",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Shopping.cs:56"
+    },
+    {
+      "side": "plugin",
+      "text": "Fleet data: Just this PC",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:121"
+    },
+    {
+      "side": "plugin",
+      "text": "Not checked for damage yet (once a week, the first time the game reads the file).",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:128"
+    },
+    {
+      "side": "plugin",
+      "text": "Checks the fleet file isn't damaged (this also runs once a week by itself). Games carry on meanwhile.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:134"
+    },
+    {
+      "side": "plugin",
+      "text": "Backups: none yet (one is made the first time the game reads or syncs each day).",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:146"
+    },
+    {
+      "side": "plugin",
+      "text": "the newest from",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:147"
+    },
+    {
+      "side": "plugin",
+      "text": "The last backup didn't work",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:151"
+    },
+    {
+      "side": "plugin",
+      "text": "Puts the fleet back as it was in that backup. Games can keep running: they see it straight away. Your fleet as it is now is backed up first, so a restore can be undone the same way.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:190"
+    },
+    {
+      "side": "plugin",
+      "text": "Click again to restore",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:197"
+    },
+    {
+      "side": "plugin",
+      "text": "Your fleet is in a file on this PC. Moving it to a shared database lets your other PCs and the XIV Fleet Companion app use it too.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:234"
+    },
+    {
+      "side": "plugin",
+      "text": "Your fleet is in a shared database. Moving it to this PC keeps it in one file here instead, with nothing else to install: for when this is the only PC you play on.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:243"
+    },
+    {
+      "side": "plugin",
+      "text": "Every table is copied and checked before anything switches. The shared database is left as it is. Afterwards you see your fleet in the game, and in the XIV Fleet Companion app on this PC (1.10 or later).",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:246"
+    },
+    {
+      "side": "plugin",
+      "text": "set in Settings, here or in the app",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:25"
+    },
+    {
+      "side": "plugin",
+      "text": "set in Settings",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:25"
+    },
+    {
+      "side": "plugin",
+      "text": "synced to the shared database in the last day. After the move",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:254"
+    },
+    {
+      "side": "plugin",
+      "text": "they keep",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:254"
+    },
+    {
+      "side": "plugin",
+      "text": "syncing there, not to this PC: only move if you've stopped playing there.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:255"
+    },
+    {
+      "side": "plugin",
+      "text": "Try the move first",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:262"
+    },
+    {
+      "side": "plugin",
+      "text": "Copies your whole fleet and checks every row, exactly as a move does, then undoes it all. Nothing switches and nothing is lost. It tells you whether the move would work and how long it takes.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:265"
+    },
+    {
+      "side": "plugin",
+      "text": "Move my fleet to the shared database",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:269"
+    },
+    {
+      "side": "plugin",
+      "text": "Move my fleet to this PC",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:269"
+    },
+    {
+      "side": "plugin",
+      "text": "Click again to move",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:272"
+    },
+    {
+      "side": "plugin",
+      "text": "Syncing waits while it copies. If anything goes wrong, nothing changes.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:284"
+    },
+    {
+      "side": "plugin",
+      "text": "Where should your fleet data live?",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:38"
+    },
+    {
+      "side": "plugin",
+      "text": "The plugin keeps your characters, subs, retainers and their history somewhere it can read them back. Choose one; you can move your fleet to the other later (Settings → Move your fleet). Every game on this PC uses the same.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:40"
+    },
+    {
+      "side": "plugin",
+      "text": "Just this PC",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:51"
+    },
+    {
+      "side": "plugin",
+      "text": "Every game on this PC keeps your fleet in one file. Nothing else to install or set up.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:53"
+    },
+    {
+      "side": "plugin",
+      "text": "You see your fleet here, in the game, and in the XIV Fleet Companion app on this PC (1.10 or later). Backed up once a day; the last 7 are kept.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:56"
+    },
+    {
+      "side": "plugin",
+      "text": "Shared between PCs",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:67"
+    },
+    {
+      "side": "plugin",
+      "text": "Your fleet lives in a database that several PCs and the XIV Fleet Companion app can all use.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:69"
+    },
+    {
+      "side": "plugin",
+      "text": "For playing on more than one PC. One PC keeps the database: Settings → Database tools → Set up this PC installs and sets it up. The other PCs enter its details in Settings.",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:72"
+    },
+    {
+      "side": "plugin",
+      "text": "Use a shared database",
+      "why": "in-game only: where the fleet lives and moving it between the file and a shared database is chosen in the game",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Store.cs:75"
+    },
+    {
+      "side": "plugin",
+      "text": "Could not chart this",
+      "why": "plugin only: an ImGui plot error",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:406"
+    },
+    {
+      "side": "plugin",
+      "text": "Back to Trends",
+      "why": "medium: the plugin's chart view replaces the page",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:612"
+    },
+    {
+      "side": "plugin",
+      "text": "Trends, last 30 days",
+      "why": "same: built from a template in the app",
+      "where": "XIVFleetCompanion/Windows/MainWindow.Trends.cs:654"
+    },
+    {
+      "side": "plugin",
+      "text": "Copy this table, or save it as a CSV file for Excel or Google Sheets.",
+      "why": "medium: the plugin's Export button hover; the app opens the menu by right-click",
+      "where": "XIVFleetCompanion/Windows/Ui.cs:213"
+    }
+  ]
+}

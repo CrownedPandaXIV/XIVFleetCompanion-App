@@ -136,7 +136,7 @@ function rankUpBasis(r) {
 function RankUpWhen({ rankUp, at, voyages, label }) {
   if (!at) {
     const why = rankUp.method === 'measured' ? 'No experience gained over the last week.' : 'No route or game data to work it out from.';
-    return <span title={why}>{rankUp.method === 'measured' ? 'No progress' : '—'}</span>;
+    return <span className="dim" title={why}>{rankUp.method === 'measured' ? 'No progress' : '—'}</span>;
   }
   const date = new Date(at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const count = voyages ? ` (${voyages} voyage${voyages === 1 ? '' : 's'})` : '';
@@ -149,7 +149,7 @@ function RankUpWhen({ rankUp, at, voyages, label }) {
 
 // "2 · O-J": the map's number (dimmed, its name on hover) before the route's letters, which every map reuses.
 function RouteCell({ sub }) {
-  if (!sub.current_route) return '—';
+  if (!sub.current_route) return <span className="dim">—</span>;
   const map = sub.current_map;
   if (!map) return sub.current_route;
   return (
@@ -161,15 +161,15 @@ function RouteCell({ sub }) {
 
 function NextRankCell({ sub }) {
   const r = sub.rank_up;
-  if (!r) return '—';
-  if (!r.nextRank) return <span title={`Rank ${r.maxRank} is the highest.`}>Max rank</span>;
+  if (!r) return <span className="dim">—</span>;
+  if (!r.nextRank) return <span className="dim" title={`Rank ${r.maxRank} is the highest.`}>Max rank</span>;
   return <RankUpWhen rankUp={r} at={r.nextRankAt} voyages={r.voyages} label={`Rank ${r.nextRank}`} />;
 }
 
 function NextBuildCell({ sub }) {
   const r = sub.rank_up;
   const b = r && r.nextBuild;
-  if (!b) return <span title="No build change ahead in Sub Rules, and nothing in Fight Club makes more after repair kits.">—</span>;
+  if (!b) return <span className="dim" title="No build change ahead in Sub Rules, and nothing in Fight Club makes more after repair kits.">—</span>;
   const fc = b.fightClub;
   const why = fc
     ? `From Fight Club (your Sub Rules have no change ahead): on ${fc.route}, ${fc.net.toLocaleString()} gil a day after repair kits` +
@@ -205,13 +205,13 @@ const SUB_COLUMN_DEFS = [
   { key: 'sub', label: 'Sub', locked: true, cell: (s) => s.sub_name, sort: (r) => r.sub_name },
   { key: 'status', label: 'Status', cell: (s) => <SubStatusCell returnTime={s.return_time} />, sort: (r) => (Number(r.return_time) > 0 ? Number(r.return_time) : null) },
   // The rank, with a thin bar for how far to the next.
-  { key: 'rank', label: 'Rank', cell: (s) => <><RankBar pct={s.rank_progress_pct} rank={s.rank} />{formatRank(s.rank, s.rank_progress_pct)}</>, sort: (r) => r.rank + (Number(r.rank_progress_pct) || 0) / 100 },
+  { key: 'rank', label: 'Rank', cell: (s) => <><RankBar pct={s.rank_progress_pct} rank={s.rank} /><span title={s.rank_progress_pct === null || s.rank_progress_pct === undefined ? undefined : `${s.rank_progress_pct}% of the way to rank ${Number(s.rank) + 1}`}>{formatRank(s.rank, s.rank_progress_pct)}</span></>, sort: (r) => r.rank + (Number(r.rank_progress_pct) || 0) / 100 },
   { key: 'nextRank', label: 'Next rank', cell: (s) => <NextRankCell sub={s} />, sort: (r) => (r.rank_up && r.rank_up.nextRankAt) || null },
   { key: 'nextBuild', label: 'Next build', cell: (s) => <NextBuildCell sub={s} />, sort: (r) => (r.rank_up && r.rank_up.nextBuild && r.rank_up.nextBuild.at) || null },
   { key: 'currentSetup', label: 'Build', cell: (s) => <BuildText build={s.current_setup} />, sort: (r) => r.current_setup },
   { key: 'repair', label: 'Repair in', cell: (s) => <RepairDueCell due={s.repair_due} />, sort: (r) => (r.repair_due ? r.repair_due.voyages : null) },
-  { key: 'speed', label: 'Speed', cell: (s) => (s.speed === '' ? '—' : s.speed), sort: (r) => (r.speed === '' ? null : r.speed) },
-  { key: 'range', label: 'Range', cell: (s) => (s.range === '' ? '—' : s.range), sort: (r) => (r.range === '' ? null : r.range) },
+  { key: 'speed', label: 'Speed', cell: (s) => (s.speed === '' ? <span className="dim">—</span> : s.speed), sort: (r) => (r.speed === '' ? null : r.speed) },
+  { key: 'range', label: 'Range', cell: (s) => (s.range === '' ? <span className="dim">—</span> : s.range), sort: (r) => (r.range === '' ? null : r.range) },
   { key: 'currentRoute', label: 'Current route', cell: (s) => <RouteCell sub={s} />, sort: (r) => (r.current_route ? `${r.current_map ? r.current_map.id : 0}|${r.current_route}` : null) },
   { key: 'currentGilDay', label: 'Current gil/day', cell: (s) => <GilDay value={s.current_gil_day} why={ROUTES_NO_CURRENT_GIL} />, sort: (r) => (typeof r.current_gil_day === 'number' ? r.current_gil_day : null) },
   // Green when it's on it, amber when it isn't (Route Optimization lists those).
@@ -276,7 +276,7 @@ function ForecastAccuracy({ refreshKey }) {
     return `${c.subName}${c.characterName ? ` (${c.characterName})` : ''} rank ${c.rank}: said ${when(c.predictedAt)}, ranked up ${when(c.at)}, ${off}; ` +
       `worked out ${forecastOffText(c.at - c.madeAt)} before`;
   });
-  const how = 'The app saves each sub\'s Next rank date every hour while it is open. The average counts dates worked out a day or more ' +
+  const how = 'The app saves each sub\'s Next rank date every hour while it\'s open. The average counts dates worked out a day or more ' +
     'before the rank-up, early or late; a rank-up counts from when its voyage came back.';
   const title = lines.length ? `${how}\n\nRecent rank-ups:\n${lines.join('\n')}` : how;
   const text = accuracy.count
@@ -367,14 +367,15 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
         )}
         <span style={{ marginLeft: '16px' }}><ColumnPicker cols={subCols} /></span>
         <FilterBox page="subs" value={subsFilter} onChange={setSubsFilter} />
-        {/* How many subs follow Fight Club's builds (the Fight Club builds column), as the plugin's Subs tab. */}
-        <span className="dim subs-fc-count" style={{ marginLeft: '16px' }} title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits">
-          Fight Club builds: {rows.filter((r) => r.craft_enabled).length.toLocaleString()} of {rows.length.toLocaleString()} subs
-        </span>
-        <span style={{ marginLeft: 'auto' }}><ForecastAccuracy refreshKey={refreshKey} /></span>
       </div>
       <UpdatedLine at={loadedAt} />
       <EditLine />
+      {/* Each on its own line under the controls, as the plugin's: how close the Next rank dates came, and how many subs
+          follow Fight Club's builds (the Fight Club builds column). */}
+      <div><ForecastAccuracy refreshKey={refreshKey} /></div>
+      <div className="dim subs-fc-count" title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits.">
+        Fight Club builds: {rows.filter((r) => r.craft_enabled).length.toLocaleString()} of {rows.length.toLocaleString()} subs
+      </div>
 
       {subRows.length === 0 && <div className="status">Nothing matches.</div>}
 

@@ -59,8 +59,6 @@ contextBridge.exposeInMainWorld('api', {
   getPostgresConfig: () => invoke('settings:get-postgres-config'),
   savePostgresConfig: (payload) => invoke('settings:save-postgres-config', payload),
   testPostgresConnection: (payload) => invoke('settings:test-postgres-connection', payload),
-  getAutoRefreshInterval: () => invoke('settings:get-auto-refresh-interval'),
-  saveAutoRefreshInterval: (minutes) => invoke('settings:save-auto-refresh-interval', minutes),
   getConnectionStatus: () => ipcRenderer.invoke('get-connection-status'),
   // The listeners below pass only data, never Electron's event object (that would hand the page the
   // IPC channel itself), and return a function that stops listening.

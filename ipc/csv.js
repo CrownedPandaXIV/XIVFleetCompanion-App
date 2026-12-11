@@ -1,4 +1,4 @@
-// "Export this table to CSV" (right-click any table): asks where to save, then writes the file.
+// "Export to CSV" (right-click any table): asks where to save, then writes the file.
 const { ipcMain, dialog, BrowserWindow, app } = require('electron');
 const fs = require('fs');
 const path = require('path');

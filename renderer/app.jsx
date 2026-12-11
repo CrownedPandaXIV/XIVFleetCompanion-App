@@ -128,7 +128,7 @@ function SidebarSync({ rows, folded }) {
   const elsewhere = rows.reduce((n, r) => n + (Number(r.characters_elsewhere) || 0), 0);
   const line = last ? `Synced ${formatAge(now - last)}${problems.length ? ', partly' : ''}` : 'Not synced yet';
   const tone = problems.length ? 'tone-warn' : last ? 'tone-good' : 'dim';
-  const hover = (last ? `This PC last synced ${new Date(last).toLocaleString()}. ${line}.` : 'No game on this PC has synced to this database yet.')
+  const hover = (last ? `This PC last synced ${whenText(last)}. ${line}.` : 'No game on this PC has synced to this database yet.')
     + (problems.length ? `\n${problems.join('\n')}` : '')
     + (elsewhere > 0 ? `\n${elsewhere} character(s) are synced by another PC or account, where they last logged in.` : '');
   return (
@@ -541,6 +541,12 @@ function PluginDataStatus({ refreshKey }) {
   );
 }
 
+// "Synced by" is usually the same for a whole account: said once, in its band (as the plugin's).
+function rosterSyncedBy(rows) {
+  const by = [...new Set(rows.map(syncedBy))];
+  return by.length === 1 && by[0] !== '—' ? ` · synced by ${by[0]}` : '';
+}
+
 function App() {
   const [rows, setRows] = useState(null);
   const rosterLoadedAt = useLoadedAt(rows);
@@ -612,7 +618,21 @@ function App() {
     };
   }, []);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [refreshEvery, setRefreshEvery] = useState(5);
+  // Refreshing on fixed times, as the plugin's: subs and what needs attention every 30 seconds; characters, Free
+  // Companies, retainers, PCs and inventory every minute; the rest every 5 minutes. Each page watches its own key
+  // (the Refresh button's refreshKey plus its tier's tick); while Settings is open, it waits.
+  const [ticks, setTicks] = useState({ fast: 0, lists: 0, rest: 0 });
+  useEffect(() => {
+    if (showSettings) return undefined;
+    const bump = (tier) => setTicks((t) => ({ ...t, [tier]: t[tier] + 1 }));
+    const ids = [setInterval(() => bump('fast'), 30 * 1000), setInterval(() => bump('lists'), 60 * 1000), setInterval(() => bump('rest'), 5 * 60 * 1000)];
+    return () => ids.forEach(clearInterval);
+  }, [showSettings]);
+  const keyFor = (tier) => `${refreshKey}.${ticks[tier]}`;
+  const tierOf = (view) => (view === 'subs' ? 'fast' : ['retainers', 'fcDirectory', 'pcs', 'inventory', 'roster'].includes(view) ? 'lists' : 'rest');
+  const TIER_SECONDS = { fast: 30, lists: 60, rest: 300 };
+  const pageKey = keyFor(tierOf(currentView));
+
   // What the player runs (play-style.js): { uses: { subs, retainers }, hidden: [view keys] }.
   const [playStyle, setPlayStyle] = useState({ style: 'both', uses: { subs: true, retainers: true }, hidden: [] });
   useEffect(() => {
@@ -623,7 +643,7 @@ function App() {
   const hiddenViews = React.useMemo(() => (helperMode
     ? VIEWS.filter((v) => !v.helper).map((v) => v.key)
     : [...playStyle.hidden, ...VIEWS.filter((v) => v.helperOnly).map((v) => v.key)]), [helperMode, playStyle]);
-  const sidebarBadges = useSidebarBadges({ refreshKey, uses: playStyle.uses, off: !appMode || helperMode });
+  const sidebarBadges = useSidebarBadges({ refreshKey: keyFor('fast'), uses: playStyle.uses, off: !appMode || helperMode });
   const thisPcSync = useThisPcSync({ refreshKey, off: !appMode || helperMode });
   // A tab left out (after the choice changed) goes back to the first page.
   useEffect(() => {
@@ -668,26 +688,7 @@ function App() {
 
   useEffect(() => {
     if (appMode === 'fleet') fetchRoster();
-  }, [fetchRoster, refreshKey, appMode]);
-
-  // Auto-refresh: triggers the same refresh the Refresh button does (bumps refreshKey, which every view
-  // watches) every few minutes (Settings → Auto-Refresh). The interval is read again each time Settings
-  // closes, so a new one applies straight away; while Settings is open, it waits.
-  useEffect(() => {
-    if (showSettings) return undefined;
-    let intervalId;
-    let stopped = false;
-    // If the setting can't be read, it refreshes at the usual 5 minutes rather than not at all.
-    window.api.getAutoRefreshInterval().catch(() => ({})).then((result) => {
-      if (stopped) return;
-      const minutes = (result && result.minutes) || 5;
-      setRefreshEvery(minutes);
-      intervalId = setInterval(() => {
-        setRefreshKey((k) => k + 1);
-      }, minutes * 60 * 1000);
-    });
-    return () => { stopped = true; clearInterval(intervalId); };
-  }, [showSettings]);
+  }, [fetchRoster, refreshKey, ticks.lists, appMode]);
 
   useEffect(() => window.api.onOpenSettings(() => setShowSettings(true)), []);
 
@@ -744,7 +745,7 @@ function App() {
     <div className="app-shell">
       <SidebarNav currentView={currentView} onSelect={setCurrentView} hidden={hiddenViews} badges={sidebarBadges} sync={thisPcSync} />
 
-      <RefreshEveryContext.Provider value={refreshEvery}>
+      <RefreshEveryContext.Provider value={TIER_SECONDS[tierOf(currentView)]}>
       <div className="main-pane" key={lookKey}>
         <div className="header-row">
           <div>
@@ -852,7 +853,7 @@ function App() {
             {!error && rows !== null && rows.length > 0 && groupByAccountEnabled &&
               groupByAccount(rosterRows).map((group) => (
                 <div key={group.label} className="account-group">
-                  <h2>{group.label} <span className="count">({group.rows.length})</span></h2>
+                  <h2>{group.label} <span className="count">· {group.rows.length} character{group.rows.length === 1 ? '' : 's'}{rosterSyncedBy(group.rows)}</span></h2>
                   <RosterTable
                     rows={group.rows}
                     onReorder={handleReorder}
@@ -881,38 +882,38 @@ function App() {
           </div>
         )}
 
-        {currentView === 'subs' && <SubmarinesView refreshKey={refreshKey} onOpenPlanner={openInPlanner} />}
+        {currentView === 'subs' && <SubmarinesView refreshKey={pageKey} onOpenPlanner={openInPlanner} />}
 
-        {currentView === 'parts' && <PartsView refreshKey={refreshKey} />}
+        {currentView === 'parts' && <PartsView refreshKey={pageKey} />}
 
-        {currentView === 'salvage' && <SalvageView refreshKey={refreshKey} />}
-        {currentView === 'routeFinder' && <RouteFinderView refreshKey={refreshKey} onOpenPlanner={openBuildInPlanner} />}
-        {currentView === 'buildFinder' && <BuildFinderView refreshKey={refreshKey} onOpenPlanner={openBuildInPlanner} compare={compareLink} />}
-        {currentView === 'planner' && <PlannerView refreshKey={refreshKey} openSub={plannerSub} onOpenSubUsed={() => setPlannerSub(null)} compare={compareLink} />}
-        {currentView === 'levelling' && <LevellingView refreshKey={refreshKey} onOpenPlanner={openBuildInPlanner} />}
-        {currentView === 'compare' && <CompareView refreshKey={refreshKey} state={compareState} setState={setCompareState} onOpenPlanner={openBuildInPlanner} />}
+        {currentView === 'salvage' && <SalvageView refreshKey={pageKey} />}
+        {currentView === 'routeFinder' && <RouteFinderView refreshKey={pageKey} onOpenPlanner={openBuildInPlanner} />}
+        {currentView === 'buildFinder' && <BuildFinderView refreshKey={pageKey} onOpenPlanner={openBuildInPlanner} compare={compareLink} />}
+        {currentView === 'planner' && <PlannerView refreshKey={pageKey} openSub={plannerSub} onOpenSubUsed={() => setPlannerSub(null)} compare={compareLink} />}
+        {currentView === 'levelling' && <LevellingView refreshKey={pageKey} onOpenPlanner={openBuildInPlanner} />}
+        {currentView === 'compare' && <CompareView refreshKey={pageKey} state={compareState} setState={setCompareState} onOpenPlanner={openBuildInPlanner} />}
 
-        {currentView === 'routeOpt' && <RouteOptimizationView refreshKey={refreshKey} onOpenPlanner={openInPlanner} />}
+        {currentView === 'routeOpt' && <RouteOptimizationView refreshKey={pageKey} onOpenPlanner={openInPlanner} />}
 
-        {currentView === 'summary' && <SummaryView uses={playStyle.uses} onNavigate={setCurrentView} onOpenTrend={(metric) => { setTrendsPreset({ metric, at: Date.now() }); setCurrentView('trends'); }} refreshKey={refreshKey} onOpenSettings={() => setShowSettings('general')} />}
+        {currentView === 'summary' && <SummaryView uses={playStyle.uses} onNavigate={setCurrentView} onOpenTrend={(metric) => { setTrendsPreset({ metric, at: Date.now() }); setCurrentView('trends'); }} refreshKey={pageKey} fastKey={keyFor('fast')} onOpenSettings={() => setShowSettings('general')} />}
 
-        {currentView === 'inventory' && <InventoryView refreshKey={refreshKey} />}
+        {currentView === 'inventory' && <InventoryView refreshKey={pageKey} />}
 
-        {currentView === 'retainers' && <RetainersView refreshKey={refreshKey} />}
+        {currentView === 'retainers' && <RetainersView refreshKey={pageKey} />}
 
-        {currentView === 'fcDirectory' && <FCDirectoryView refreshKey={refreshKey} />}
+        {currentView === 'fcDirectory' && <FCDirectoryView refreshKey={pageKey} />}
 
-        {currentView === 'trends' && <TrendsView refreshKey={refreshKey} preset={trendsPreset} onPresetUsed={() => setTrendsPreset(null)} />}
+        {currentView === 'trends' && <TrendsView refreshKey={pageKey} preset={trendsPreset} onPresetUsed={() => setTrendsPreset(null)} />}
 
-        {currentView === 'supplies' && <SuppliesView refreshKey={refreshKey} />}
+        {currentView === 'supplies' && <SuppliesView refreshKey={pageKey} />}
 
-        {currentView === 'income' && <IncomeView refreshKey={refreshKey} uses={playStyle.uses} />}
+        {currentView === 'income' && <IncomeView refreshKey={pageKey} uses={playStyle.uses} />}
 
-        {currentView === 'market' && <MarketView refreshKey={refreshKey} uses={playStyle.uses} />}
+        {currentView === 'market' && <MarketView refreshKey={pageKey} uses={playStyle.uses} />}
 
-        {currentView === 'pcs' && <PcsView refreshKey={refreshKey} />}
+        {currentView === 'pcs' && <PcsView refreshKey={pageKey} />}
 
-        {currentView === 'helper' && <HelperView refreshKey={refreshKey} onOpenSettings={(tab) => setShowSettings(tab)} onNavigate={setCurrentView} />}
+        {currentView === 'helper' && <HelperView refreshKey={pageKey} onOpenSettings={(tab) => setShowSettings(tab)} onNavigate={setCurrentView} />}
 
         {/* A page key that isn't in VIEWS (an old saved one) shows a pointer rather than a blank page. */}
         {!activeView && <div className="status">Choose a page on the left.</div>}

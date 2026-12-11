@@ -88,7 +88,7 @@ function MultiCharacterPicker({ roster, selectedCids, onChange }) {
 
 // The Inventory pages' own columns. (Rows are items, so the master list of character / FC columns does not apply.)
 const CHAR_INV_COLUMN_DEFS = [
-  { key: 'owner', label: 'Character', cell: (r) => `${r.owner_name} (${r.owner_world})`, sort: (r) => r.owner_name },
+  { key: 'owner', label: 'Character', cell: (r) => <CharacterName name={r.owner_name} world={r.owner_world} />, sort: (r) => r.owner_name },
   { key: 'location', label: 'Location', cell: (r) => r.location, sort: (r) => r.location },
   { key: 'item', label: 'Item', locked: true, cell: (r) => r.item_name, sort: (r) => r.item_name },
   { key: 'quantity', label: 'Quantity', cell: (r) => r.quantity, sort: (r) => r.quantity }
@@ -119,7 +119,7 @@ function useHideEquipped() {
 
 function HideEquippedBox({ hide, onChange }) {
   return (
-    <label title="Leave out gear being worn by the characters and their retainers">
+    <label title="Leave out gear being worn by the characters and their retainers.">
       <input type="checkbox" className="hide-equipped" checked={hide} onChange={(e) => onChange(e.target.checked)} />
       {' '}Hide equipped gear
     </label>
@@ -173,7 +173,7 @@ function CharacterInventoryTab({ refreshKey }) {
   }, [selectedCids, refreshKey]);
 
   const filtered = (rows || []).filter((r) =>
-    matchesWords(r.item_name, search) && !(hideEquipped && r.equipped)
+    matchesWords(`${r.item_name} ${r.owner_name} ${r.owner_world} ${r.location}`, search) && !(hideEquipped && r.equipped)
   );
 
   const displayRows = sort.sortColumn
@@ -228,7 +228,7 @@ function CharacterInventoryTab({ refreshKey }) {
       {selectedCids.length > 0 && (
         <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <label>
-            <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            <FilterBox page="inventory" value={search} onChange={setSearch} />
           </label>
           <label>
             <input type="checkbox" checked={aggregate} onChange={(e) => setAggregate(e.target.checked)} />
@@ -377,7 +377,7 @@ function FcInventoryTab({ refreshKey }) {
   }, [selectedFcIds, refreshKey]);
 
   const filtered = (rows || []).filter((r) =>
-    matchesWords(r.item_name, search)
+    matchesWords(`${r.item_name} ${r.fc_name} ${r.tab}`, search)
   );
 
   const displayRows = sort.sortColumn
@@ -431,7 +431,7 @@ function FcInventoryTab({ refreshKey }) {
       {selectedFcIds.length > 0 && (
         <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <label>
-            <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            <FilterBox page="inventory" value={search} onChange={setSearch} />
           </label>
           <label>
             <input type="checkbox" checked={aggregate} onChange={(e) => setAggregate(e.target.checked)} />
@@ -495,7 +495,7 @@ function FleetInventoryTab({ refreshKey }) {
     <div>
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
       <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} />
+        <FilterBox page="inventory" value={search} onChange={setSearch} />
         <HideEquippedBox hide={hideEquipped} onChange={setHideEquipped} />
         {sort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => sort.resetSort()}>Reset Sorting</button>}
         <ColumnPicker cols={cols} />
@@ -621,7 +621,7 @@ function WhereIsItTab({ refreshKey }) {
   );
 }
 
-// refreshKey: every tab follows Refresh, Auto-Refresh and a reconnect, keeping its choices.
+// refreshKey: every tab follows Refresh, its timed refresh and a reconnect, keeping its choices.
 function InventoryView({ refreshKey }) {
   const [subView, setSubView] = useState('where'); // where | character | fc | fleet
 

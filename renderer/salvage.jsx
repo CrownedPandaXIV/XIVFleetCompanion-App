@@ -39,14 +39,16 @@ function SalvageBreakdownCell({ total, breakdown }) {
               {breakdown.map((item) => (
                 <tr key={item.item_id}>
                   <td style={{ padding: '2px 6px' }}>{item.name}</td>
-                  <td style={{ padding: '2px 6px' }}>{item.qty}</td>
-                  <td style={{ padding: '2px 6px' }}>{item.price.toLocaleString()}</td>
-                  <td style={{ padding: '2px 6px' }}>{item.subtotal.toLocaleString()}</td>
+                  <td className="num" style={{ padding: '2px 6px' }}>{item.qty.toLocaleString()}</td>
+                  <td className="num" style={{ padding: '2px 6px' }}>{item.price.toLocaleString()}</td>
+                  <td className="num" style={{ padding: '2px 6px' }}>{item.subtotal.toLocaleString()}</td>
                 </tr>
               ))}
               <tr style={{ borderTop: '1px solid var(--border-strong)' }}>
-                <td style={{ padding: '4px 6px', fontWeight: 600 }} colSpan={3}>Total</td>
-                <td style={{ padding: '4px 6px', fontWeight: 600 }}>
+                <td style={{ padding: '4px 6px', fontWeight: 600 }}>Total</td>
+                <td className="num" style={{ padding: '4px 6px', fontWeight: 600 }}>{breakdown.reduce((sum, item) => sum + item.qty, 0).toLocaleString()}</td>
+                <td />
+                <td className="num" style={{ padding: '4px 6px', fontWeight: 600 }}>
                   {breakdown.reduce((sum, item) => sum + item.subtotal, 0).toLocaleString()}
                 </td>
               </tr>

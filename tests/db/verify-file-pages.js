@@ -131,7 +131,7 @@ const { copyIntoFile } = require('./copy-to-file');
 const READS = [
   ['get-roster'], ['get-data-freshness'], ['get-pcs'], ['get-loot'], ['get-market'],
   ['get-parts-needed', {}], ['get-sub-build-rules'],
-  ['settings:get-auto-refresh-interval'], ['settings:get-repair-kit-cost'], ['settings:get-low-thresholds'],
+  ['settings:get-repair-kit-cost'], ['settings:get-low-thresholds'],
   ['get-retainer-summary'], ['get-retainer-targets'],
   ['get-supplies'], ['get-metric-catalog'], ['get-metric-subjects'],
   ['get-play-style'], ['get-universalis-setting'],

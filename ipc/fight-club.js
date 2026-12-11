@@ -1,5 +1,6 @@
 // Fight Club import: read the route spreadsheet, check it, and replace the stored copy.
 const { ipcMain, dialog } = require('electron');
+const path = require('path');
 const XLSX = require('xlsx');
 const { withClient } = require('../db');
 
@@ -162,7 +163,7 @@ function parseAndValidateFightClubFile(filePath) {
 
 ipcMain.handle('import-fight-club:pick-file', async () => {
   const result = await dialog.showOpenDialog({
-    title: 'Select Fight Club Excel Export',
+    title: "Choose Fight Club's spreadsheet (.xlsx)",
     filters: [{ name: 'Excel Files', extensions: ['xlsx', 'xls'] }],
     properties: ['openFile']
   });
@@ -171,10 +172,12 @@ ipcMain.handle('import-fight-club:pick-file', async () => {
     return { success: false, canceled: true };
   }
 
+  // The file's name, for "From file.xlsx:" (as the plugin's).
+  const fileName = path.basename(result.filePaths[0]);
   try {
-    return parseAndValidateFightClubFile(result.filePaths[0]);
+    return { ...parseAndValidateFightClubFile(result.filePaths[0]), fileName };
   } catch (err) {
-    return { success: false, stage: 'read', error: err.message };
+    return { success: false, stage: 'read', error: err.message, fileName };
   }
 });
 // Commits a confirmed set of rows (already filtered by the person in the

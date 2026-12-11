@@ -15,7 +15,8 @@ function rfWhen(ms) {
 
 // A sector letter as a tag: green explored, amber to explore, blue dashed could open, grey not yet; outlined when a must.
 // Its hover: the sector's name, its map and the rank it needs ("Ivory Shoals · Deep-sea Site · rank 1").
-const rfSectorTitle = (sector) => (sector ? [sector.name, sector.mapName, sector.rankReq ? `rank ${sector.rankReq}` : ''].filter(Boolean).join(' · ') : '');
+// A sector's hover, as the plugin's: "A: Name · Map · rank N" (more, such as its state, before the rank).
+const rfSectorTitle = (sector, more) => (sector ? [`${sector.letter}: ${sector.name}`, sector.mapName, more, sector.rankReq ? `rank ${sector.rankReq}` : ''].filter(Boolean).join(' · ') : '');
 function RfLetter({ sector, state, must, title }) {
   const cls = state === 'explored' ? 'g' : state === 'discovered' ? 'a' : state === 'chance' ? 'c' : state === 'locked' ? 'l' : '';
   return <span className={`rf-letter ${cls}${must ? ' must' : ''}`} title={title ? `${title}\n${rfSectorTitle(sector)}` : rfSectorTitle(sector)}>{sector ? sector.letter : '?'}</span>;
@@ -56,7 +57,7 @@ const RF_COLUMN_DEFS = [
   { key: 'route', label: 'Route', locked: true, td: (r, ctx) => (
     <td>
       <span className="rf-route">{r.route.map((id) => <RfLetter key={id} sector={ctx.sectorOf.get(id)} state={ctx.stateOf(id) === 'discovered' ? 'discovered' : null} must={ctx.must.includes(id)} />)}</span>
-      {r.explores > 0 && <span className="rf-tag new" title="Sectors discovered but not explored yet: this voyage explores them">explores {r.route.filter((id) => ctx.stateOf(id) === 'discovered').map((id) => ctx.sectorOf.get(id).letter).join(', ')}</span>}
+      {r.explores > 0 && <span className="rf-tag new" title="Sectors discovered but not explored yet: this voyage explores them.">explores {r.route.filter((id) => ctx.stateOf(id) === 'discovered').map((id) => ctx.sectorOf.get(id).letter).join(', ')}</span>}
       {r.chances > 0 && <span className="rf-tag chance" title={rfChancesText(r.route, ctx)}>{r.chances} chance{r.chances === 1 ? '' : 's'} at new sectors</span>}
       {r === ctx.top && <span className="rf-tag best">best</span>}
     </td>
@@ -68,7 +69,7 @@ const RF_COLUMN_DEFS = [
     : <span className="rf-barcell"><span className="rf-lead">{r.itemPerDay.toFixed(2)}</span><RfBar value={r.itemPerDay} max={ctx.max.item} /></span>}</td>, sort: (r) => r.itemPerDay || 0 },
   { key: 'tiers', label: 'Loot tier per stop', td: (r) => <td><RfTiers stops={r.stops} /></td>, sort: (r) => r.stops.reduce((s, x) => s + (x.tier || 0), 0) },
   { key: 'range', label: 'Range', td: (r, ctx) => <td className="num" title={`${plannerN(ctx.range - r.range)} more range than this route uses (${plannerN(r.range)})`}><span className="finder-spare">+{plannerN(ctx.range - r.range)}</span></td>, sort: (r) => -r.range },
-  { key: 'planner', label: 'Voyage Planner', td: (r, ctx) => <td><button className="finder-open" onClick={() => ctx.onOpen(r)}>Open in Voyage Planner</button></td> },
+  { key: 'planner', label: 'Voyage Planner', td: (r, ctx) => <td><button className="finder-open" onClick={() => ctx.onOpen(r)} title="Open this build and route in Sub Calculator → Voyage Planner.">Open in Voyage Planner</button></td> },
 ];
 
 function RouteFinderView({ refreshKey, onOpenPlanner }) {
@@ -205,7 +206,7 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
             <h2 className="finder-heading">Your sub</h2>
             <div className="rf-sub">
               <PlannerSubPicker subs={base.subs} chosen={chosen} onChoose={loadSub} />
-              {chosen && <button className="link-button" onClick={() => setChosen(null)} title="Stop starting from this sub; the build stays as it is">Clear sub</button>}
+              {chosen && <button className="link-button" onClick={() => setChosen(null)} title="Stop starting from this sub; the build stays as it is.">Clear sub</button>}
               {chosen && <span className="rf-subname">{chosen.subName}</span>}
               {chosen && <span className="dim">{[chosen.character, chosen.world, chosen.fc].filter(Boolean).join(' · ')}</span>}
               <span className="rf-pill">Rank {rank}</span>
@@ -303,9 +304,10 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
           </section>
 
           <section className="finder-band">
-            <h2 className="finder-heading">Routes <span className="count">{exploreFirst ? 'new sectors first, then ' : ''}{rankBy === 'gil' ? 'most gil a day' : rankBy === 'item' && itemId ? 'most of the item a day' : 'best experience an hour'} first</span></h2>
+            <h2 className="finder-heading">Routes <span className="count">{exploreFirst ? 'new sectors first, then ' : ''}{rankBy === 'gil' ? 'most gil a day first' : rankBy === 'item' && itemId ? 'most of the item a day first' : 'best experience an hour first'}</span></h2>
             <Working busy={busy}>Working out the routes…</Working>
-            {found && found.error && <div className="error">{found.error}</div>}
+            {found && found.error && <div className="error">Couldn't work out the routes: {found.error}</div>}
+            {found && <SubPricesWarning pricing={found.pricing} />}
             {found && !found.error && (
               <div className="finder-tally">
                 {found.total === null
@@ -313,7 +315,7 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
                   : <span><b>{plannerN(found.total)}</b> route{found.total === 1 ? '' : 's'} fit{maxHours ? ` in ${maxHours}h` : ''} and in range</span>}
                 {must.length > 0 && <span>with <b>{must.map((id) => sectorOf.get(id).letter).join(', ')}</b></span>}
                 {found.newOnes > 0 && <span className="warn"><b>{plannerN(found.newOnes)}</b> {found.total === null ? 'of these ' : ''}explore or could open something new</span>}
-                <span>{found.pricing && found.pricing.source === 'market' ? `gil at market prices (${found.pricing.place})` : 'gil at vendor prices'}<LivePricesNote market={found.pricing} /></span>
+                <span>{found.pricing && found.pricing.source === 'market' ? `gil at market prices (${found.pricing.place})` : 'gil at vendor prices'}</span>
               </div>
             )}
             {routes.length > 0 && (
@@ -345,9 +347,9 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
         <React.Fragment>
           <div className="rf-note">
             <span className="finder-field">Free Company {fcSelect}</span>
-            {fc && fc.readAt ? <span className="dim">Read at the workshop {rfWhen(fc.readAt)}. {RF_ODDS}</span> : notRead}
+            {fc && fc.readAt ? <span className="dim">read at the workshop {rfWhen(fc.readAt)}. {RF_ODDS}</span> : notRead}
           </div>
-          {unlocks && unlocks.error && <div className="error">{unlocks.error}</div>}
+          {unlocks && unlocks.error && <div className="error">Couldn't work out the unlocks: {unlocks.error}</div>}
           {unlocks && unlocks.read && (
             <React.Fragment>
               <div className="rf-cards">
@@ -432,11 +434,12 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
                         <div className="rf-grid">
                           {list.map((s) => {
                             const st = unlocks.states[s.id];
-                            return <span key={s.id} className={`rf-sq ${st}`} title={`${s.letter}: ${s.name}, ${RF_STATE_TEXT[st]}, rank ${s.rankReq}`}><RfLetter sector={s} state={st} /><span className="nm">{s.name}</span></span>;
+                            return <span key={s.id} className={`rf-sq ${st}`} title={rfSectorTitle(s, RF_STATE_TEXT[st])}><RfLetter sector={s} state={st} /><span className="nm">{s.name}</span></span>;
                           })}
                         </div>
                       ) : (
-                        <div className="dim">Opens from {opener ? <React.Fragment><RfLetter sector={opener} state={unlocks.states[opener.id]} /> {opener.name} on {mapName(opener.map)}</React.Fragment> : 'a sector on the map before'}, by chance.</div>
+                        opener ? <div className="dim">Opens from <RfLetter sector={opener} state={unlocks.states[opener.id]} /> {opener.name} on {mapName(opener.map)}, by chance.</div>
+                          : <div className="dim">Opens from a sector on the map before, by chance.</div>
                       )}
                     </div>
                   );

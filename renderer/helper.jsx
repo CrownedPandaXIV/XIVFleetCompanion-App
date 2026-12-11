@@ -91,8 +91,8 @@ function HelperView({ refreshKey, onOpenSettings, onNavigate }) {
             <div className="helper-line">
               {last
                 ? (last.ok
-                  ? <>Last backup: {new Date(last.at).toLocaleString()}</>
-                  : <span className="tone-warn">The last backup failed ({new Date(last.at).toLocaleString()}): {last.message}</span>)
+                  ? <>Last backup: {whenText(last.at)}</>
+                  : <span className="tone-warn">The last backup failed ({whenText(last.at)}): {last.message}</span>)
                 : <span className="dim">No backup made on this PC yet.</span>}
             </div>
             <div className="helper-line">

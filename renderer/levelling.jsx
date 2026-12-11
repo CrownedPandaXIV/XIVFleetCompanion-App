@@ -25,11 +25,11 @@ const lvToOpenTitle = (t, ctx) => {
   const via = ctx.sectorOf.get(t.via);
   const next = ctx.sectorOf.get(t.next);
   const goal = ctx.sectorOf.get(t.target);
-  return `This stage goes through ${via ? `${via.letter} (${rfSectorTitle(via)})` : 'a sector'} to open ${next ? `${next.letter} (${rfSectorTitle(next)})` : 'the next one'}`
+  return `This stage goes through ${via ? rfSectorTitle(via) : 'a sector'} to open ${next ? rfSectorTitle(next) : 'the next one'}`
     + `${goal && t.target !== t.next ? `, on the way to ${goal.letter} (${goal.mapName})` : ''}. Each voyage through it has a ${lvChance(ctx)}% chance;`
     + ` the plan counts on about ${lvVisits(ctx)} voyages.`;
 };
-const lvDiscoversTitle = (r, ctx) => `Expected to open on this stage: ${r.discovers.map((id) => { const x = ctx.sectorOf.get(id); return x ? `${x.letter} (${rfSectorTitle(x)})` : id; }).join('; ')}.`
+const lvDiscoversTitle = (r, ctx) => `Expected to open on this stage: ${r.discovers.map((id) => { const x = ctx.sectorOf.get(id); return x ? rfSectorTitle(x) : id; }).join('; ')}.`
   + ` Each voyage through the sector before one has a ${lvChance(ctx)}% chance to open it; the plan counts on about ${lvVisits(ctx)} voyages. It may open sooner or later.`;
 
 // The stages table (the shared table: columns to size, move, sort and choose, remembered). Each row a stage: its ranks,
@@ -60,7 +60,7 @@ const LV_STAGE_COLUMN_DEFS = [
       with {r.better.missing.length === 1 ? 'it' : 'them'}, {r.better.route.map((id) => ctx.sectorOf.get(id).letter).join('-')} gives {plannerN(r.better.gain * 100)}% more an hour{r.better.atRank > r.fromRank ? ` from rank ${r.better.atRank}` : ''}.</span>
   ) : <span className="dim">—</span>}</td> },
   { key: 'planner', label: 'Voyage Planner', sortable: false, cell: (r, ctx) => (
-    <button className="finder-open" onClick={() => ctx.onOpenPlanner({ rank: r.fromRank, parts: r.parts, route: r.route })}>Open in Voyage Planner</button>) },
+    <button className="finder-open" onClick={() => ctx.onOpenPlanner({ rank: r.fromRank, parts: r.parts, route: r.route })} title="Open this stage's build and route in Sub Calculator → Voyage Planner.">Open in Voyage Planner</button>) },
 ];
 
 // One plan's stages, with each part swap as a full-width row before the first stage that uses it (in plan order; a
@@ -221,7 +221,7 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
   // A sub's own target, while it's still above its rank (else the default).
   const targetOf = (s) => (targets[keyOf(s)] > s.rank ? targets[keyOf(s)] : defaultTarget(s, s.rank));
 
-  // A refresh (Auto-Refresh, the Refresh button) reloads the subs: the chosen sub's rank, experience and parts follow
+  // A refresh (the timed refresh, the Refresh button) reloads the subs: the chosen sub's rank, experience and parts follow
   // its new ones, unless they were changed here (Change parts or rank).
   useEffect(() => {
     if (!base || !chosen) return;
@@ -285,7 +285,7 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
   const nextRank = chosen ? nextBuilds.get(keyOf(chosen)) : null;
   // A new Free Company (only A and B discovered) is a choice for one sub; every sub has to be in a real one.
   const fcSelect = <FcPicker fcs={base.fcs} value={mode === 'fc' && isNewFc ? null : fcId} onChange={setFcId} extra={mode === 'one' ? LV_NEW_FC : null} />;
-  const everyBox = <label className="finder-check" title="Plan as if every sector were discovered: how long it takes once the Free Company has found them"><input type="checkbox" checked={everySector} onChange={(e) => setEverySector(e.target.checked)} /> Use every sector</label>;
+  const everyBox = <label className="finder-check" title="Plan as if every sector were discovered: how long it takes once the Free Company has found them."><input type="checkbox" checked={everySector} onChange={(e) => setEverySector(e.target.checked)} /> Use every sector</label>;
   const reading = !everySector && fc && fc.readAt;
   const fcNote = <span className="dim lv-note">{everySector ? 'Every sector, as if all were discovered.' : isNewFc ? 'From a new Free Company\'s sectors (only A and B discovered), opening more on the way: each voyage through a sector has a chance to open each one it leads to, and the plan counts on the expected number of voyages.' : reading ? `From the sectors ${fc.name} has discovered (read at the workshop ${rfWhen(fc.readAt)}), opening more on the way: each voyage through a sector has a chance to open each one it leads to, and the plan counts on the expected number of voyages.` : 'Not read yet: every sector is allowed.'}</span>;
   const chanceBox = reading ? (
@@ -318,7 +318,7 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
             <h2 className="finder-heading">Your sub</h2>
             <div className="rf-sub">
               <PlannerSubPicker subs={base.subs} chosen={chosen} onChoose={loadSub} />
-              {chosen && <button className="link-button" onClick={() => { setChosen(null); setTarget(null); }} title="Stop starting from this sub; the build stays as it is">Clear sub</button>}
+              {chosen && <button className="link-button" onClick={() => { setChosen(null); setTarget(null); }} title="Stop starting from this sub; the build stays as it is.">Clear sub</button>}
               {chosen && <span className="rf-subname">{chosen.subName}</span>}
               {chosen && <span className="dim">{[chosen.character, chosen.world, chosen.fc].filter(Boolean).join(' · ')}</span>}
               <span className="rf-pill">Rank {rank}</span>
@@ -358,7 +358,7 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
             <h2 className="finder-heading">The plan <span className="count">best experience at each rank, sent out again as soon as it's back</span></h2>
             {choices}
             <Working busy={busy}>Working out the plan…</Working>
-            {answer && answer.error && <div className="error">{answer.error}</div>}
+            {answer && answer.error && <div className="error">Couldn't work out the plan: {answer.error}</div>}
             {rank >= base.maxRank && <div className="status">This sub is at the top rank.</div>}
             {one && one.error && <div className="error">{one.error}</div>}
             {one && !one.error && (
@@ -375,12 +375,12 @@ function LevellingView({ refreshKey, onOpenPlanner }) {
 
       {mode === 'fc' && (
         <section className="finder-band">
-          <h2 className="finder-heading">Every sub in {fcSelect} <span className="count">each to its next build's rank (else the top rank)</span></h2>
-          <div className="finder-row">{everyBox}{chanceBox}{fcNote}
+          <h2 className="finder-heading">Every sub in a Free Company <span className="count">each to its next build's rank (else the top rank)</span></h2>
+          <div className="finder-row"><span className="finder-field">Free Company {fcSelect}</span>{everyBox}{chanceBox}{fcNote}
             {Object.keys(targets).length > 0 && <button className="link-button" onClick={() => setTargets({})}>Reset targets</button>}</div>
           {choices}
           <Working busy={busy}>Working out the plans…</Working>
-          {answer && answer.error && <div className="error">{answer.error}</div>}
+          {answer && answer.error && <div className="error">Couldn't work out the plans: {answer.error}</div>}
           {!fcSubs.length && <div className="status">No subs in this Free Company.</div>}
           {fcSubs.length > 0 && (
             <div className={busy ? 'is-busy' : ''}>

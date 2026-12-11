@@ -106,7 +106,7 @@ function gearTone(targetMode, slots) {
   return slots.some((s) => s.status === 'Mismatch' || s.status === 'Wrong Job' || s.status === 'Empty') ? 'tone-warn' : 'tone-good';
 }
 
-function AvgIlvlCell({ avgIlvl, gearSlots, jobAbbreviation, targetMode, targetValue, onlyCrafted }) {
+function AvgIlvlCell({ itemsSeen = true, avgIlvl, gearSlots, jobAbbreviation, targetMode, targetValue, onlyCrafted }) {
   const [hovering, setHovering] = useState(false);
   const slots = gearSlots || [];
 
@@ -115,6 +115,7 @@ function AvgIlvlCell({ avgIlvl, gearSlots, jobAbbreviation, targetMode, targetVa
       style={{ position: 'relative', cursor: slots.length > 0 ? 'help' : 'default' }}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
+      title={itemsSeen ? undefined : "Allagan Tools hasn't seen this retainer's items yet: open it at a summoning bell on a PC running the plugin."}
     >
       <span className={gearTone(targetMode, slots)} style={slots.length > 0 ? { textDecoration: 'underline dotted', textUnderlineOffset: '3px' } : undefined}>
         {typeof avgIlvl === 'number' ? avgIlvl.toFixed(1) : '—'}
@@ -172,7 +173,7 @@ const RETAINER_COLUMN_DEFS = [
     : <span className="dim">—</span>), sort: (r) => r.job_abbreviation },
   { key: 'gil', label: 'Gil', td: (r) => <td className="num"><GilText gil={typeof r.gil === 'number' ? r.gil : null} /></td>, sort: (r) => (typeof r.gil === 'number' ? r.gil : null) },
   { key: 'avgIlvl', label: 'Avg ilvl', sort: (r) => (typeof r.avg_ilvl === 'number' ? r.avg_ilvl : null),
-    td: (r) => <AvgIlvlCell avgIlvl={r.avg_ilvl} gearSlots={r.gear_slots} jobAbbreviation={r.job_abbreviation} targetMode={r.target_mode} targetValue={r.target_value} onlyCrafted={r.only_crafted} /> },
+    td: (r) => <AvgIlvlCell itemsSeen={r.items_seen} avgIlvl={r.avg_ilvl} gearSlots={r.gear_slots} jobAbbreviation={r.job_abbreviation} targetMode={r.target_mode} targetValue={r.target_value} onlyCrafted={r.only_crafted} /> },
   { key: 'ventureType', label: 'Venture type', cell: (r) => r.venture_type || '—', sort: (r) => r.venture_type },
   { key: 'status', label: 'Status', sort: (r) => (r.has_venture && Number(r.venture_ends_at) > 0 ? Number(r.venture_ends_at) : null), cell: (r) => <RetainerStatusCell hasVenture={r.has_venture} ventureEndsAt={r.venture_ends_at} hasJob={!!r.job_abbreviation} /> },
   // The target ("ilvl 90, crafted only"), and Edit: a small box with the mode, value and crafted-only, Save and Clear,
@@ -368,7 +369,7 @@ function RetainersView({ refreshKey }) {
       {shownRows.length > 0 && !retainersSort.sortColumn && groupByAccountEnabled &&
         groupByAccount(shownRows).map((group) => (
           <div key={group.label} className="account-group">
-            <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label}</h1>
+            <h1 style={{ fontSize: '17px', padding: '16px 24px 4px' }}>{group.label} <span className="count">· {group.rows.length} retainer{group.rows.length === 1 ? '' : 's'}</span></h1>
             {table(group.rows)}
           </div>
         ))}

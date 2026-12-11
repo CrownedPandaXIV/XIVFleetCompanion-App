@@ -3,7 +3,7 @@
 // restoring one. Everything here belongs to this PC (ipc/backups.js).
 
 const backupSize = (bytes) => (bytes === null || bytes === undefined ? '' : `${(bytes / 1048576).toFixed(1)} MB`);
-const backupWhen = (ms) => (ms ? new Date(ms).toLocaleString() : '');
+const backupWhen = (ms) => (ms ? whenText(ms) : '');
 
 function BackupsSection() {
   const [data, setData] = useState(null);
@@ -24,12 +24,12 @@ function BackupsSection() {
 
   if (error && !data) {
     return (
-      <section className="settings-section backups-section"><h3>Backups</h3>
+      <section className="settings-section backups-section"><h3>Backups of the shared database</h3>
         <div className="status">{error} <button onClick={() => { setError(null); load(false); }}>Try again</button></div>
       </section>
     );
   }
-  if (!data || !form) return <section className="settings-section backups-section"><h3>Backups</h3><div className="status">Loading...</div></section>;
+  if (!data || !form) return <section className="settings-section backups-section"><h3>Backups of the shared database</h3><div className="status">Loading...</div></section>;
 
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
   const busy = !!working;
@@ -77,11 +77,11 @@ function BackupsSection() {
 
   return (
     <section className="settings-section backups-section">
-      <h3>Backups</h3>
+      <h3>Backups of the shared database</h3>
       <div className="alerts-help">
-        A copy of the whole database, made every day on this PC with PostgreSQL's own tools. Turn this on in the
-        app on the PC that has the database, or on any PC once it has the backup tools. Everything here is for this
-        PC only.
+        Copies of the whole database, made every day on this PC with PostgreSQL's own tools. Turn this on on the PC that
+        has the database, or on any PC once it has the backup tools. The app and the plugin make the same backups (on a PC
+        with both, they share them). Everything here is for this PC only.
       </div>
       {error && <div className="error">Could not update: {error}. Showing what was loaded before.</div>}
 
@@ -90,7 +90,7 @@ function BackupsSection() {
           ? (last.ok
             ? <>Last backup: {backupWhen(last.at)} ({backupSize(last.size)}){last.copyError ? <span className="warning"> The second copy failed: {last.copyError}</span> : ''}</>
             : <span className="warning">The last backup failed ({backupWhen(last.at)}): {last.message}</span>)
-          : 'No backup made by the app on this PC yet.'}
+          : 'No backup made on this PC yet.'}
       </div>
 
       {!tools.found && <div className="warning backups-no-tools">{tools.error}</div>}
@@ -126,12 +126,12 @@ function BackupsSection() {
 
       <div className="settings-row">
         <label>Backup folder <input type="text" className="backups-folder" value={form.folder} onChange={(e) => set('folder', e.target.value)} placeholder="E:\FleetBackups" /></label>
-        <button onClick={() => choose('folder', 'Where should backups go?')} disabled={busy}>Browse...</button>
+        <button onClick={() => choose('folder', 'Folder for the backups')} disabled={busy}>Browse...</button>
         {data.settings.folder && <button onClick={() => window.api.openBackupFolder(data.settings.folder)}>Open</button>}
       </div>
       <div className="settings-row">
         <label>Second copy (optional) <input type="text" className="backups-copy-folder" value={form.copyFolder} onChange={(e) => set('copyFolder', e.target.value)} placeholder="\\LAPTOP\FleetBackups" /></label>
-        <button onClick={() => choose('copyFolder', 'Where should the second copy go?')} disabled={busy}>Browse...</button>
+        <button onClick={() => choose('copyFolder', 'Folder for a second copy (another PC or drive)')} disabled={busy}>Browse...</button>
         {form.copyFolder && <button onClick={() => set('copyFolder', '')} disabled={busy}>Clear</button>}
       </div>
       <div className="alerts-help">
@@ -152,6 +152,7 @@ function BackupsSection() {
 
       <div className="settings-row">
         <button onClick={save} disabled={busy}>Save</button>
+        {unsaved && <button className="backups-undo" onClick={() => setForm(data.settings)} disabled={busy}>Undo changes</button>}
         <button onClick={() => act('Backing up...', () => window.api.backUpNow(), (r) => r.message)} disabled={busy || unsaved || !data.settings.folder || !tools.found}>Back up now</button>
         {unsaved && <span className="alerts-help">Save first.</span>}
         {(working || status) && <span className="save-status backups-status">{working || status}</span>}
@@ -165,7 +166,7 @@ function BackupsSection() {
           : 'Choose and save a backup folder first: the database as it is now is backed up there before restoring.'}</span>
       </div>
       {data.backups.length === 0
-        ? <div className="status">None yet.</div>
+        ? <div className="status">No backups in that folder yet.</div>
         : (
           <table className="backups-list">
             <thead><tr><th>Taken</th><th>Size</th><th></th></tr></thead>
@@ -202,12 +203,12 @@ function BackupsSection() {
             <p>First, the database as it is now is backed up, so this can be undone by restoring that backup. If anything goes
               wrong while restoring, nothing is changed.</p>
             <div className="modal-actions">
-              <button onClick={() => setConfirmRestore(null)}>Cancel</button>
               <button className="danger" onClick={() => {
                 const b = confirmRestore;
                 setConfirmRestore(null);
-                act('Restoring (backing up first)...', () => (b.picked ? window.api.restoreBackupFile(b.file) : window.api.restoreBackup(b.file)), (r) => r.message);
+                act('Restoring (backing up the database as it is first)...', () => (b.picked ? window.api.restoreBackupFile(b.file) : window.api.restoreBackup(b.file)), (r) => r.message);
               }}>Restore</button>
+              <button onClick={() => setConfirmRestore(null)}>Cancel</button>
             </div>
           </div>
         </div>,

@@ -5,6 +5,7 @@ name: Tests
 #   database  the trend-chart queries against a real Postgres, checked against an independent calculation
 #   ui        the real app, started against a scratch database, clicked through by a script
 #   installer the Windows installer builds (nothing is published here; see release.yml)
+#   parity    the app's text against the plugin's (v2), so the two say the same things (tests/parity/README.md)
 on:
   pull_request:
   workflow_call:
@@ -28,6 +29,20 @@ jobs:
     - name: Syntax check
       run: |
         for f in *.js ipc/*.js backups/*.js db/*.js subs/*.js characters/*.js shared/*.js setup/*.js; do node --check "$f"; done
+
+  parity:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v5
+    - uses: actions/checkout@v5
+      with:
+        repository: CrownedPandaXIV/XIVFleetCompanion
+        ref: v2
+        path: plugin
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 22
+    - run: node tests/parity/parity.js --plugin plugin
 
   database:
     runs-on: ubuntu-24.04
