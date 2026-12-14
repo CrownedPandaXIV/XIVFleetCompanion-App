@@ -1182,12 +1182,6 @@
       "where": "renderer/trends.jsx:882"
     },
     {
-      "side": "app",
-      "text": "Show chart",
-      "why": "medium: the app opens a chart in the page; the plugin in its own view",
-      "where": "renderer/trends.jsx:940"
-    },
-    {
       "side": "plugin",
       "text": "The app's scheduled task makes the daily backup on this PC (the game leaves it to the app).",
       "why": "in-game only: how a running game makes the daily backup, and the in-game file picker",

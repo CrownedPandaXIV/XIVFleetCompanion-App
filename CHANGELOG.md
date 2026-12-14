@@ -3,6 +3,16 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.16 - 2026-12-14
+
+### Fixed
+- **Sector names no longer show asterisks** ("the Wreckage of *Discovery I*"): the game data's italics marks are
+  left off, as in the plugin.
+
+### Changed
+- **Chart dates as the plugin's:** the time axis is labelled at even steps across the chart (times for the last two
+  days, dates beyond), without the vertical grid lines.
+
 ## 1.13.15 - 2026-12-11
 
 ### Changed

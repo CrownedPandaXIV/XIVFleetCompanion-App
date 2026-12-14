@@ -64,6 +64,20 @@ function buildTrendMetrics(prices) {
 
 const trendFullNumber = (n) => (n === null || n === undefined ? '—' : Math.round(n).toLocaleString('en-US'));
 
+// A time on the chart's axis, as short as the span allows (as the plugin's TrendTick): 14:30, Nov 14 or Nov 2026.
+function trendTick(ms, span) {
+  const d = new Date(ms);
+  if (span <= 2 * TREND_DAY) return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+  if (span <= 400 * TREND_DAY) return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+}
+
+// The time axis's places, as the plugin's: evenly across the span, about one per 110 pixels (2 to 8 gaps).
+function trendTimeSplits(width, min, max) {
+  const count = Math.min(8, Math.max(2, Math.floor(width / 110)));
+  return Array.from({ length: count + 1 }, (_, k) => min + ((max - min) * k) / count);
+}
+
 function trendCompactNumber(n) {
   if (n === null || n === undefined) return '';
   const abs = Math.abs(n);
@@ -182,7 +196,7 @@ function TrendChart({ timestamps, series, dimmed, onZoom, height = 360 }) {
       width: Math.max(240, host.clientWidth),
       height,
       legend: { show: false },
-      padding: [12, 16, 0, 0],
+      padding: [12, 28, 0, 0], // room on the right for the last date, centred on the chart's end
       scales: {
         x: { time: true },
         y: {
@@ -195,7 +209,10 @@ function TrendChart({ timestamps, series, dimmed, onZoom, height = 360 }) {
         },
       },
       axes: [
-        { ...axisBase, size: 40 },
+        // Times evenly across, as the plugin's, with no upright grid lines (it draws none).
+        { ...axisBase, size: 40, grid: { show: false },
+          splits: (u, axisIdx, min, max) => trendTimeSplits(u.bbox.width / (window.devicePixelRatio || 1), min, max),
+          values: (u, splits) => splits.map((t) => trendTick(t * 1000, (u.scales.x.max - u.scales.x.min) * 1000)) },
         { ...axisBase, size: 64, values: (u, ticks) => ticks.map(trendCompactNumber) },
       ],
       cursor: {

@@ -45,7 +45,8 @@ async function loadGame(client) {
   const startingPoints = [];
   for (const r of rows) {
     // The game's names end in the sector's letter ("South Isle of Zozonan (A)"): left off, as the letter is shown beside it.
-    const s = { id: Number(r.id), letter: r.letter || '', name: String(r.name || '').replace(new RegExp(`\\s*\\(${String(r.letter || '').replace(/[^A-Za-z]/g, '')}\\)$`), '').trim(), map: Number(r.map) || 0, rankReq: Number(r.rankReq) || 0,
+    // Italics in the game data's text are marked with asterisks ("the Wreckage of *Discovery I*"): left off, as the plugin's.
+    const s = { id: Number(r.id), letter: r.letter || '', name: String(r.name || '').replace(/\*/g, '').replace(new RegExp(`\\s*\\(${String(r.letter || '').replace(/[^A-Za-z]/g, '')}\\)$`), '').trim(), map: Number(r.map) || 0, rankReq: Number(r.rankReq) || 0,
       x: Number(r.x) || 0, y: Number(r.y) || 0, z: Number(r.z) || 0, expReward: Number(r.expReward) || 0,
       surveyMinutes: Number(r.surveyMinutes) || 0, surveyDistance: Number(r.surveyDistance) || 0, tanks: Number(r.tanks) || 0 };
     if (String(r.starting).toLowerCase() === 'true') startingPoints.push(s);
