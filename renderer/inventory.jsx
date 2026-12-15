@@ -227,9 +227,7 @@ function CharacterInventoryTab({ refreshKey }) {
       {error && <div className="error">Couldn't load these bags: {error}</div>}
       {selectedCids.length > 0 && (
         <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <label>
-            <FilterBox page="inventory" value={search} onChange={setSearch} />
-          </label>
+          <FilterBox page="inventory" value={search} onChange={setSearch} />
           <label>
             <input type="checkbox" checked={aggregate} onChange={(e) => setAggregate(e.target.checked)} />
             {' '}Aggregate totals across selected characters
@@ -430,9 +428,7 @@ function FcInventoryTab({ refreshKey }) {
       {error && <div className="error">Couldn't load these chests: {error}</div>}
       {selectedFcIds.length > 0 && (
         <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <label>
-            <FilterBox page="inventory" value={search} onChange={setSearch} />
-          </label>
+          <FilterBox page="inventory" value={search} onChange={setSearch} />
           <label>
             <input type="checkbox" checked={aggregate} onChange={(e) => setAggregate(e.target.checked)} />
             {' '}Aggregate totals across selected FCs

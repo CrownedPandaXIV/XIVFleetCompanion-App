@@ -3,6 +3,12 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.20 - 2026-12-15
+
+### Fixed
+- **Inventory, Character and FC tabs:** the Filter box lines up with the search box above it instead of sitting
+  slightly to the right.
+
 ## 1.13.19 - 2026-12-15
 
 ### Changed
