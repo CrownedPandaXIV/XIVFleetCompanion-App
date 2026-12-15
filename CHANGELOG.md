@@ -3,6 +3,12 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.19 - 2026-12-15
+
+### Changed
+- **Chart numbers as the plugin's:** the numbers up the side of a chart step evenly in about four steps (1, 2, 2.5 or 5
+  times a power of ten), as the plugin's; a short chart showed only two.
+
 ## 1.13.18 - 2026-12-15
 
 ### Changed

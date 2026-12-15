@@ -73,6 +73,18 @@ function trendTick(ms, span) {
 }
 
 // The time axis's places, as the plugin's: evenly across the span, about one per 110 pixels (2 to 8 gaps).
+// The value axis's numbers, as the plugin's TrendsMath.NiceTicks: about `count` steps of 1, 2, 2.5 or 5 times a power of
+// ten, from the first whole step at or above the bottom to the top.
+function trendNiceTicks(low, high, count = 4) {
+  if (!(high > low)) return [low];
+  const raw = (high - low) / Math.max(1, count);
+  const power = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * power).find((x) => x >= raw);
+  const ticks = [];
+  for (let v = Math.ceil(low / step) * step; v <= high + step * 1e-9; v += step) ticks.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  return ticks;
+}
+
 function trendTimeSplits(width, min, max) {
   const count = Math.min(8, Math.max(2, Math.floor(width / 110)));
   return Array.from({ length: count + 1 }, (_, k) => min + ((max - min) * k) / count);
@@ -213,7 +225,8 @@ function TrendChart({ timestamps, series, dimmed, onZoom, height = 360 }) {
         { ...axisBase, size: 40, grid: { show: false },
           splits: (u, axisIdx, min, max) => trendTimeSplits(u.bbox.width / (window.devicePixelRatio || 1), min, max),
           values: (u, splits) => splits.map((t) => trendTick(t * 1000, (u.scales.x.max - u.scales.x.min) * 1000)) },
-        { ...axisBase, size: 64, values: (u, ticks) => ticks.map(trendCompactNumber) },
+        // About four numbers up the side, as the plugin's (the chart library would fit fewer on a short chart).
+        { ...axisBase, size: 64, splits: (u, axisIdx, min, max) => trendNiceTicks(min, max, 4), values: (u, ticks) => ticks.map(trendCompactNumber) },
       ],
       cursor: {
         x: true,
