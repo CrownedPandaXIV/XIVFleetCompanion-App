@@ -75,6 +75,9 @@ async function recordDatabaseVersion() {
     let app;
     let t;
     try {
+      // Column choices are shared through the database (shared/column-choices.js): each scenario starts from the
+      // tables' own columns, as from an empty profile.
+      await withDb(async (db) => { await db.query(`DELETE FROM tier3_settings WHERE setting_key LIKE 'columns:%'`); });
       await withDb(scenario.before);
       if (scenario.setup) await scenario.setup();
       app = startApp(profile, scenario.env ? scenario.env() : {});

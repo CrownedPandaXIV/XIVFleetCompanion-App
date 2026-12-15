@@ -198,6 +198,8 @@ contextBridge.exposeInMainWorld('api', {
   saveShoppingProgress: (input) => invoke('save-shopping-progress', input),
   getShoppingChoices: () => invoke('get-shopping-choices'),
   saveShoppingChoices: (input) => invoke('save-shopping-choices', input),
+  getColumnChoices: () => invoke('get-column-choices'),
+  saveColumnChoice: (input) => invoke('save-column-choice', input),
   saveCsv: (input) => invoke('save-csv', input),
   getSetupDetails: () => invoke('setup:get-details'),
   getProblemInfo: () => invoke('help:problem-info'),

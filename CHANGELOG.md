@@ -3,6 +3,13 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.18 - 2026-12-15
+
+### Changed
+- **Column choices are shared with the plugin and every PC:** the columns shown in a table, and their order, are kept
+  in the database, so hiding, adding or moving one (or Reset columns) shows the same in the plugin and on the other
+  PCs. Until a table's columns are changed after updating, each side keeps its own choice. Needs plugin 2.7.27.
+
 ## 1.13.17 - 2026-12-15
 
 ### Changed

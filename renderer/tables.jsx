@@ -226,6 +226,32 @@ function makeExtraDef(entry) {
   };
 }
 
+// The tables' column choices shared with the plugin and the other PCs, by column label (shared/column-choices.js):
+// read when a table opens, so a choice made in the plugin shows the next time the page is opened. null until read
+// (or when the database can't give them): each table then uses the choice saved on this PC.
+let sharedChoices = null;
+let sharedReading = null;
+const sharedListeners = new Set();
+function readSharedChoices() {
+  if (!window.api || !window.api.getColumnChoices) return Promise.resolve(null);
+  if (!sharedReading) {
+    sharedReading = window.api.getColumnChoices().then((r) => {
+      if (r && r.success) { sharedChoices = r.choices || {}; sharedListeners.forEach((f) => f()); }
+    }).catch(() => {}).finally(() => { sharedReading = null; });
+  }
+  return sharedReading;
+}
+// How a column is named in the shared choice: a table's own column by its label (the plugin's keys differ, its labels
+// match), an added one from the master list by its key (the same in the plugin; its label can be one of the table's
+// own, as the character's Gil on the Retainers).
+const sharedId = (d) => (d.extra ? d.key : d.label);
+function setSharedChoice(tableKey, choice) {
+  if (!sharedChoices) sharedChoices = {};
+  if (choice) sharedChoices[tableKey] = choice;
+  else delete sharedChoices[tableKey];
+  sharedListeners.forEach((f) => f());
+}
+
 // Options:
 //   tableKey      storage name, e.g. 'roster'
 //   ownDefs       the table's own columns: { key, label, cell(row), sort?(row), cellStyle?(row), locked?, default? }
@@ -251,13 +277,27 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
   const lockedKeys = ownDefs.filter((d) => d.locked).map((d) => d.key);
   const defaultKeys = ownDefs.filter((d) => d.default !== false).map((d) => d.key);
 
-  const [saved, setSaved] = useState(() => {
+  const [mine, setSaved] = useState(() => {
     try {
       const s = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (s && Array.isArray(s.shown) && Array.isArray(s.known)) return s;
     } catch { /* ignore */ }
     return null;
   });
+  // The shared choice, when there is one, in place of this PC's: its labels as this table's keys (a label this table
+  // doesn't have, or not yet, is skipped here and kept in the database).
+  const [, setSharedTick] = useState(0);
+  useEffect(() => {
+    const changed = () => setSharedTick((t) => t + 1);
+    sharedListeners.add(changed);
+    readSharedChoices();
+    return () => { sharedListeners.delete(changed); };
+  }, [tableKey]);
+  const shared = sharedChoices && Object.prototype.hasOwnProperty.call(sharedChoices, tableKey) ? sharedChoices[tableKey] : null;
+  const keyOfShared = new Map(defs.map((d) => [sharedId(d), d.key]));
+  const saved = shared
+    ? { shown: shared.shown.map((l) => keyOfShared.get(l)).filter(Boolean), known: ownDefs.filter((d) => shared.known.includes(sharedId(d))).map((d) => d.key) }
+    : mine;
 
   // Shown columns: the saved choice (columns that no longer exist are skipped), plus own default columns added by
   // a later version, plus any locked column.
@@ -278,6 +318,14 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
     const next = { shown: nextShown, known: ownKeys };
     setSaved(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* not remembered */ }
+    // For the plugin and the other PCs too, by label: shown at once, then as the database merged it.
+    const shownLabels = nextShown.map((k) => defByKey.get(k)).filter(Boolean).map(sharedId);
+    const ownLabels = ownDefs.map(sharedId);
+    setSharedChoice(tableKey, { shown: shownLabels, known: [...new Set([...((shared && shared.known) || []), ...ownLabels])] });
+    if (window.api && window.api.saveColumnChoice) {
+      window.api.saveColumnChoice({ table: tableKey, shown: shownLabels, labels: defs.map(sharedId), known: ownLabels })
+        .then((r) => { if (r && r.success && r.choice) setSharedChoice(tableKey, r.choice); }).catch(() => {});
+    }
   }
   // Positions are edited in the full saved list, so a column that cannot be shown yet (its group of extra
   // columns is still loading) is not lost.
@@ -300,6 +348,9 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
   function reset() {
     setSaved(null);
     try { localStorage.removeItem(storageKey); } catch { /* ignore */ }
+    // The table's own columns again everywhere.
+    if (shared) setSharedChoice(tableKey, null);
+    if (window.api && window.api.saveColumnChoice) window.api.saveColumnChoice({ table: tableKey, reset: true }).catch(() => {});
   }
 
   // Values for the extra columns that are shown.
