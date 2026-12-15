@@ -3,6 +3,12 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.17 - 2026-12-15
+
+### Changed
+- **Character Roster:** Ceruleum and Repair kits have thousands separators ("2,195"), as the other numbers and the
+  plugin's.
+
 ## 1.13.16 - 2026-12-14
 
 ### Fixed
