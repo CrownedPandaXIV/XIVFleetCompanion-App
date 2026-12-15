@@ -3,6 +3,13 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.21 - 2026-12-15
+
+### Changed
+- **Trends table, as the plugin's:** times are on the 24-hour clock (also in "Showing ... to ..." and when a value began
+  being recorded), the amounts sit at the right of their column, each column is only as wide as what's in it, and an
+  Export button above the table copies it or saves it as a CSV file.
+
 ## 1.13.20 - 2026-12-15
 
 ### Fixed

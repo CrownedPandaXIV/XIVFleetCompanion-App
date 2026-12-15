@@ -1015,7 +1015,8 @@ function tableAfter(el) {
 }
 
 // Export beside Columns, as the plugin's: the same menu as right-clicking the table (Copy table, Export to CSV).
-function TableExportButton() {
+// first: the first thing on its line, so no gap before it.
+function TableExportButton({ first } = {}) {
   const open = (e) => {
     const table = tableAfter(e.currentTarget.closest('.controls') || e.currentTarget);
     if (!table) return;
@@ -1023,7 +1024,7 @@ function TableExportButton() {
     // After this click has finished (a click anywhere closes the menu).
     setTimeout(() => document.dispatchEvent(new CustomEvent('table-export-menu', { detail: { x: r.left, y: r.bottom + 2, table } })), 0);
   };
-  return <button className="table-export-button" style={{ marginLeft: 6 }} onClick={open}>Export</button>;
+  return <button className="table-export-button" style={{ marginLeft: first ? 0 : 6 }} onClick={open}>Export</button>;
 }
 
 function TableExportMenu() {

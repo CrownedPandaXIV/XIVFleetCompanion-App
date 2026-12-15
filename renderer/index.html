@@ -966,6 +966,9 @@
     .u-select { background: color-mix(in srgb, var(--accent-strong) 18%, transparent); }
     .trend-table-box { box-sizing: border-box; overflow: auto; resize: vertical; min-height: 160px; border: 1px solid var(--hover); border-radius: 4px; }
     .trend-table-box table { margin: 0; }
+    /* Each column as wide as what's in it, as the plugin's. */
+    .trend-table-box table.trend-table { width: auto; }
+    .trend-table-box table.trend-table td, .trend-table-box table.trend-table th { white-space: nowrap; }
     .trend-table-box th { position: sticky; top: 0; z-index: 1; background: var(--bg); }
     .trend-note { color: var(--dim); font-size: 13px; padding: 4px 0; }
     .trends-root select, .trends-root input[type="text"] {

@@ -101,7 +101,7 @@ function trendCompactNumber(n) {
 }
 
 function trendFormatTime(ms) {
-  return new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
 // A line over its span (as the plugin's TrendsMath.Stats): now, at the start (its first recorded point), the change and
@@ -697,8 +697,10 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
               onZoom={(from, to) => setZoom({ from, to })}
             />
           ) : (
+            <>
+            <div style={{ marginBottom: 6 }}><TableExportButton first /></div>
             <TrendTableBox dimmed={loading}>
-              <table>
+              <table className="trend-table">
                 <thead>
                   <tr>
                     <th>Time</th>
@@ -709,12 +711,13 @@ function TrendsView({ refreshKey, preset, onPresetUsed = () => {} }) {
                   {result.timestamps.map((t, i) => (
                     <tr key={t}>
                       <td>{trendFormatTime(t)}</td>
-                      {chartSeries.map((s, j) => <td key={j}>{trendFullNumber(s.values[i])}</td>)}
+                      {chartSeries.map((s, j) => <td key={j} className="num">{trendFullNumber(s.values[i])}</td>)}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </TrendTableBox>
+            </>
           )}
           {mode === 'table' && hasData && <div className="trend-note" style={{ marginTop: '4px' }}>Drag the bottom-right corner of the table to make it taller or shorter.</div>}
           {hasData && mode === 'chart' && <div className="trend-note" style={{ marginTop: '6px' }}>Drag across the chart to zoom into that span.</div>}

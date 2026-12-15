@@ -1171,12 +1171,6 @@
     },
     {
       "side": "app",
-      "text": "Drag the bottom-right corner of the table to make it taller or shorter.",
-      "why": "medium: the app's table can be resized by dragging",
-      "where": "renderer/trends.jsx:687"
-    },
-    {
-      "side": "app",
       "text": "Unknown value",
       "why": "app only: an error message for a bad value, not shown normally",
       "where": "renderer/trends.jsx:882"
