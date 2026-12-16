@@ -21,7 +21,7 @@ module.exports = async (t) => {
 
   // Dragging a column wider: shown at every mouse move, saved once when let go.
   const drag = await ev(`(() => {
-    const handle = document.querySelector('.rf .finder-table thead [title="Drag to resize"]');
+    const handle = document.querySelector('.rf .finder-table thead [title^="Drag to resize"]');
     const th = handle.closest('th');
     const before = th.getBoundingClientRect().width;
     const real = Storage.prototype.setItem;

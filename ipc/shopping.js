@@ -388,4 +388,36 @@ ipcMain.handle('save-shopping-progress', async (event, input = {}) => {
   }, (err) => ({ success: false, error: err.message }));
 });
 
+// The choices (Buy from vendors where they sell it, Show items already held in full, Prices from), kept in the
+// database so every PC and the plugin share them (as the plugin's FleetEdits.SaveShoppingChoices).
+// { choices: { buyFromVendors, showHeld, priceScope } }, or choices null when nobody has chosen yet.
+const CHOICE_KEYS = { buyFromVendors: 'shopping_buy_from_vendors', showHeld: 'shopping_show_held', priceScope: 'shopping_price_scope' };
+ipcMain.handle('get-shopping-choices', async () => withClient(async (client) => {
+  const { rows } = await client.query('SELECT setting_key, setting_value FROM tier3_settings WHERE setting_key = ANY($1)', [Object.values(CHOICE_KEYS)]);
+  if (!rows.length) return { success: true, choices: null };
+  const value = (key) => { const row = rows.find((r) => r.setting_key === key); return row ? row.setting_value : null; };
+  return {
+    success: true,
+    choices: {
+      buyFromVendors: value(CHOICE_KEYS.buyFromVendors) === 'true',
+      showHeld: value(CHOICE_KEYS.showHeld) === 'true',
+      priceScope: value(CHOICE_KEYS.priceScope) || null,
+    },
+  };
+}, (err) => ({ success: false, error: err.message })));
+
+ipcMain.handle('save-shopping-choices', async (event, input = {}) => {
+  const priceScope = input.priceScope == null ? '' : String(input.priceScope);
+  if (priceScope.length > 200) return { success: false, error: 'Not a place to take prices from.' };
+  return withClient(async (client) => {
+    const values = [[CHOICE_KEYS.buyFromVendors, input.buyFromVendors ? 'true' : 'false'], [CHOICE_KEYS.showHeld, input.showHeld ? 'true' : 'false'], [CHOICE_KEYS.priceScope, priceScope]];
+    for (const [key, value] of values) {
+      await client.query(
+        `INSERT INTO tier3_settings (setting_key, setting_value, updated_at) VALUES ($1, $2, now())
+         ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = now()`, [key, value]);
+    }
+    return { success: true };
+  }, (err) => ({ success: false, error: err.message }));
+});
+
 module.exports = { columnsByKey };

@@ -32,6 +32,8 @@ module.exports = async (t) => {
   await ev(`document.querySelector('.planner-picker-sub').click()`);
   await waitFor(`document.querySelectorAll('.planner-chip').length === 2 && document.body.innerText.includes('What this build reaches')`, 'the sub loaded', 15000);
   await t.shot('planner-loaded');
+  const chips = await ev(`[...document.querySelectorAll('.planner-chip')].map((c) => c.innerText).join(' | ')`);
+  check(chips.includes('Deep-sea Site 1') && !chips.includes('*'), `sector names leave off the game data's italics marks (${chips.replace(/\n/g, ' ')})`);
 
   const stats = await ev(`[...document.querySelectorAll('.planner-stat b')].map((b) => b.innerText)`);
   check(stats.every((s) => /^\d[\d,]*$/.test(s)), `all five stats are worked out (${stats.join(', ')})`);

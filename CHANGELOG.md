@@ -3,6 +3,87 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.21 - 2026-12-15
+
+### Changed
+- **Trends table, as the plugin's:** times are on the 24-hour clock (also in "Showing ... to ..." and when a value began
+  being recorded), the amounts sit at the right of their column, each column is only as wide as what's in it, and an
+  Export button above the table copies it or saves it as a CSV file.
+
+## 1.13.20 - 2026-12-15
+
+### Fixed
+- **Inventory, Character and FC tabs:** the Filter box lines up with the search box above it instead of sitting
+  slightly to the right.
+
+## 1.13.19 - 2026-12-15
+
+### Changed
+- **Chart numbers as the plugin's:** the numbers up the side of a chart step evenly in about four steps (1, 2, 2.5 or 5
+  times a power of ten), as the plugin's; a short chart showed only two.
+
+## 1.13.18 - 2026-12-15
+
+### Changed
+- **Column choices are shared with the plugin and every PC:** the columns shown in a table, and their order, are kept
+  in the database, so hiding, adding or moving one (or Reset columns) shows the same in the plugin and on the other
+  PCs. Until a table's columns are changed after updating, each side keeps its own choice. Needs plugin 2.7.27.
+
+## 1.13.17 - 2026-12-15
+
+### Changed
+- **Character Roster:** Ceruleum and Repair kits have thousands separators ("2,195"), as the other numbers and the
+  plugin's.
+
+## 1.13.16 - 2026-12-14
+
+### Fixed
+- **Sector names no longer show asterisks** ("the Wreckage of *Discovery I*"): the game data's italics marks are
+  left off, as in the plugin.
+
+### Changed
+- **Chart dates as the plugin's:** the time axis is labelled at even steps across the chart (times for the last two
+  days, dates beyond), without the vertical grid lines.
+
+## 1.13.15 - 2026-12-11
+
+### Changed
+- **Columns fit their contents:** columns start as wide as their contents on one line, and double-clicking the line
+  at a column's edge fits it again; widths you drag are still remembered (saved widths are reset this once).
+  Numbers are right-aligned, as the plugin's.
+- **Shopping List choices are shared:** Buy from vendors, Show held items and the price scope are kept in the
+  database, so the plugin and every PC show the same list. The two totals are on lines of their own.
+- **Sub Rules:** Character override is a drop-down with a search box, as the plugin's.
+
+### Fixed
+- **The "Synced" and "Plugin data" lines didn't update:** they only checked again on Refresh or when Settings
+  closed, so the time kept climbing while the plugin was syncing. They now check every 30 seconds.
+
+## 1.13.14 - 2026-12-11
+
+### Added
+- **Export button** beside Columns on every table: the same Copy table and Export to CSV as right-clicking it.
+- **Suggest one** in New database on this PC, as the plugin's.
+
+### Changed
+- **Matched to the plugin (third parity review):**
+  - Summary and Income show venture and loot income at vendor prices at once, and add the market's when Universalis
+    answers (they waited for it before, up to a minute). The Ready for New Parts table's Rank is right-aligned.
+  - Parts: Look ahead and Filter on one line above the tabs; Detail's Group by account and Columns inside Detail.
+  - Route Finder: Your maps shows each sector's full name; the letters that can be explored next in amber.
+  - Character Roster: the drag grip says "Reset Sorting to drag..." while sorted; × says "Remove ... from the app
+    and the game".
+  - Settings: the connection's first box is "Address"; "The two passwords don't match."; Setup Help's plugin and
+    Tailscale steps point to Settings → Database and Settings → General. Shopping List: "(here or in the game)".
+  - Messages: "Asking the database which PostgreSQL version it runs...", "The backup tools can be downloaded for
+    PostgreSQL X to Y only.", and Remove everything's "it wasn't installed for XIV Fleet Companion".
+
+### Fixed
+- Notes on Subs and Trends lined up with the rest of the page; Route Finder and Build Finder notes in the note size;
+  the Retainers and Free Companies account headings the same size as on other pages; the Income price-adjusted note
+  in amber; a gap between Group by account and Columns on Income; Gil & Market's Filter box no longer indented; the
+  Route Finder legend no longer hovers "A: undefined"; Inventory's chips use ×.
+
 ## 1.13.13 - 2026-12-11
 
 ### Changed

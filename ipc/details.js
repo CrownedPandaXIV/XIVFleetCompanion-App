@@ -343,7 +343,13 @@ async function loadLoot(client, { universalis = null, windowDays: days = null } 
   };
 }
 
-ipcMain.handle('get-loot', () => withDetails(async (client) => loadLoot(client, { universalis: await liveUniversalis(client) })));
+// { vendorOnly: true }: vendor prices only, at once (with liveOn saying whether live prices follow), as the plugin shows
+// them before Universalis answers.
+ipcMain.handle('get-loot', (event, opts) => withDetails(async (client) => {
+  const universalis = await liveUniversalis(client);
+  if (opts && opts.vendorOnly) return { ...(await loadLoot(client, {})), liveOn: !!universalis };
+  return loadLoot(client, { universalis });
+}));
 
 // ---- Gil and market listings (Market page) ----
 

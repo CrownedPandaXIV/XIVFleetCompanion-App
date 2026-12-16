@@ -16,7 +16,7 @@ function rfWhen(ms) {
 // A sector letter as a tag: green explored, amber to explore, blue dashed could open, grey not yet; outlined when a must.
 // Its hover: the sector's name, its map and the rank it needs ("Ivory Shoals · Deep-sea Site · rank 1").
 // A sector's hover, as the plugin's: "A: Name · Map · rank N" (more, such as its state, before the rank).
-const rfSectorTitle = (sector, more) => (sector ? [`${sector.letter}: ${sector.name}`, sector.mapName, more, sector.rankReq ? `rank ${sector.rankReq}` : ''].filter(Boolean).join(' · ') : '');
+const rfSectorTitle = (sector, more) => (sector && sector.name ? [`${sector.letter}: ${sector.name}`, sector.mapName, more, sector.rankReq ? `rank ${sector.rankReq}` : ''].filter(Boolean).join(' · ') : '');
 function RfLetter({ sector, state, must, title }) {
   const cls = state === 'explored' ? 'g' : state === 'discovered' ? 'a' : state === 'chance' ? 'c' : state === 'locked' ? 'l' : '';
   return <span className={`rf-letter ${cls}${must ? ' must' : ''}`} title={title ? `${title}\n${rfSectorTitle(sector)}` : rfSectorTitle(sector)}>{sector ? sector.letter : '?'}</span>;
@@ -297,7 +297,7 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
             )}
             {(discoveredHere.length > 0 || chanceHere.length > 0) && (
               <div className="rf-strip">
-                {discoveredHere.length > 0 && <span><b>{discoveredHere.map((s) => s.letter).join(', ')}</b> can be explored next.</span>}
+                {discoveredHere.length > 0 && <span><b className="tone-warn">{discoveredHere.map((s) => s.letter).join(', ')}</b> can be explored next.</span>}
                 <label className="finder-check"><input type="checkbox" checked={exploreFirst} onChange={(e) => setExploreFirst(e.target.checked)} /> Put routes that explore something new first</label>
               </div>
             )}
@@ -406,7 +406,7 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
                           );
                         })}
                       </div>
-                      <div className="dim">{unlocks.nextMap.steps.filter((x) => x.how === 'chance').length} sector{unlocks.nextMap.steps.filter((x) => x.how === 'chance').length === 1 ? '' : 's'} to open by chance on the way.</div>
+                      <div className="dim finder-note">{unlocks.nextMap.steps.filter((x) => x.how === 'chance').length} sector{unlocks.nextMap.steps.filter((x) => x.how === 'chance').length === 1 ? '' : 's'} to open by chance on the way.</div>
                     </React.Fragment>
                   )}
                 </section>
@@ -438,8 +438,8 @@ function RouteFinderView({ refreshKey, onOpenPlanner }) {
                           })}
                         </div>
                       ) : (
-                        opener ? <div className="dim">Opens from <RfLetter sector={opener} state={unlocks.states[opener.id]} /> {opener.name} on {mapName(opener.map)}, by chance.</div>
-                          : <div className="dim">Opens from a sector on the map before, by chance.</div>
+                        opener ? <div className="dim finder-note">Opens from <RfLetter sector={opener} state={unlocks.states[opener.id]} /> {opener.name} on {mapName(opener.map)}, by chance.</div>
+                          : <div className="dim finder-note">Opens from a sector on the map before, by chance.</div>
                       )}
                     </div>
                   );

@@ -42,7 +42,7 @@ function chooseDownload(versionNum, { toolsDownloadFor, toolsMajors }) {
   const file = toolsDownloadFor(major);
   if (file) return { file };
   const majors = toolsMajors();
-  return { message: `The database runs PostgreSQL ${major || 'of an unknown version'}. The app can get the backup tools for PostgreSQL ${Math.min(...majors)} to ${Math.max(...majors)} only.` };
+  return { message: `The database runs PostgreSQL ${major || 'of an unknown version'}. The backup tools can be downloaded for PostgreSQL ${Math.min(...majors)} to ${Math.max(...majors)} only.` };
 }
 
 // deps: { download(file, dest, onProgress), powershell(script) -> { ok, stderr }, version(dumpExe) -> { ok, code,

@@ -39,7 +39,7 @@ function MultiCharacterPicker({ roster, selectedCids, onChange }) {
             }}
           >
             {r.name} ({r.world}){' '}
-            <button onClick={() => removeCid(r.cid)} style={{ fontSize: '0.8em', padding: '0 4px' }}>x</button>
+            <button onClick={() => removeCid(r.cid)} style={{ fontSize: '0.8em', padding: '0 4px' }}>×</button>
           </span>
         ))}
       </div>
@@ -197,8 +197,8 @@ function CharacterInventoryTab({ refreshKey }) {
         <tr>
           {isAggregate
             ? <>
-                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} />
-                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} />
+                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
+                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
               </>
             : <ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={sort.handleSortClick} />}
         </tr>
@@ -227,9 +227,7 @@ function CharacterInventoryTab({ refreshKey }) {
       {error && <div className="error">Couldn't load these bags: {error}</div>}
       {selectedCids.length > 0 && (
         <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <label>
-            <FilterBox page="inventory" value={search} onChange={setSearch} />
-          </label>
+          <FilterBox page="inventory" value={search} onChange={setSearch} />
           <label>
             <input type="checkbox" checked={aggregate} onChange={(e) => setAggregate(e.target.checked)} />
             {' '}Aggregate totals across selected characters
@@ -287,7 +285,7 @@ function MultiFcPicker({ fcList, selectedFcIds, onChange }) {
             }}
           >
             {fc.fc_name} ({fc.member_names.join(', ')} — {fc.world}){' '}
-            <button onClick={() => removeFcId(fc.fc_id)} style={{ fontSize: '0.8em', padding: '0 4px' }}>x</button>
+            <button onClick={() => removeFcId(fc.fc_id)} style={{ fontSize: '0.8em', padding: '0 4px' }}>×</button>
           </span>
         ))}
       </div>
@@ -401,8 +399,8 @@ function FcInventoryTab({ refreshKey }) {
         <tr>
           {isAggregate
             ? <>
-                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} />
-                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} />
+                <ResizableHeader label="Item" columnKey="item" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
+                <ResizableHeader label="Quantity" columnKey="quantity" widths={cols.widths} startResize={cols.startResize} fit={cols.fit} />
               </>
             : <ColumnHeadCells cols={cols} sortColumn={sort.sortColumn} sortDirection={sort.sortDirection} onSortClick={sort.handleSortClick} />}
         </tr>
@@ -430,9 +428,7 @@ function FcInventoryTab({ refreshKey }) {
       {error && <div className="error">Couldn't load these chests: {error}</div>}
       {selectedFcIds.length > 0 && (
         <div className="controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <label>
-            <FilterBox page="inventory" value={search} onChange={setSearch} />
-          </label>
+          <FilterBox page="inventory" value={search} onChange={setSearch} />
           <label>
             <input type="checkbox" checked={aggregate} onChange={(e) => setAggregate(e.target.checked)} />
             {' '}Aggregate totals across selected FCs

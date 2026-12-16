@@ -63,6 +63,7 @@ require('./ipc/roster');
 require('./ipc/fight-club');
 require('./ipc/parts');
 require('./ipc/shopping');
+require('./ipc/column-choices');
 require('./ipc/supplies');
 require('./ipc/income');
 require('./ipc/details');

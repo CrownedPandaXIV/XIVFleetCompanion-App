@@ -22,7 +22,7 @@ module.exports = async (t) => {
   check(Math.abs(tableWidth - sum) <= before.length, `the table is as wide as its columns, not stretched to the page (${tableWidth}, columns ${sum})`);
   await ev(`(() => {
     const ths = document.querySelector('table').querySelectorAll('thead th');
-    const handle = ths[ths.length - 1].querySelector('div[title="Drag to resize"]');
+    const handle = ths[ths.length - 1].querySelector('div[title^="Drag to resize"]');
     const r = handle.getBoundingClientRect();
     handle.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: r.left + 2, clientY: r.top + 2 }));
     document.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: r.left + 122, clientY: r.top + 2 }));

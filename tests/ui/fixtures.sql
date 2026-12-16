@@ -91,7 +91,8 @@ insert into ffxiv_submarinepart (id, "class", slot, speed, range) select (cl * 4
 -- What the Sub Calculator's Planner reads besides: sector names, rank needed, survey distance and ceruleum; each rank's
 -- and part's surveillance, retrieval and favor; a part's rank and repair materials. Sectors 1 and 2 have XIVStats data.
 alter table ffxiv_submarineexploration add column destination text, add column rank_req text, add column survey_distance text, add column ceruleum_tank_req text;
-update ffxiv_submarineexploration set destination = case id when '1' then 'the Ivory Shoals (O)' when '2' then 'Deep-sea Site 1 (J)' when '3' then 'Nowhere (Z)' end,
+-- Sector 2's name has the game data's italics marks (asterisks), which the pages leave off.
+update ffxiv_submarineexploration set destination = case id when '1' then 'the Ivory Shoals (O)' when '2' then 'Deep-sea *Site 1* (J)' when '3' then 'Nowhere (Z)' end,
   rank_req = '1', survey_distance = '10', ceruleum_tank_req = '1' where id <> '0';
 alter table ffxiv_submarinerank add column surveillance_bonus text, add column retrieval_bonus text, add column favor_bonus text;
 update ffxiv_submarinerank set surveillance_bonus = id, retrieval_bonus = id, favor_bonus = id;

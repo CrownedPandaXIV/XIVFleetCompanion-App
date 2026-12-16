@@ -178,9 +178,18 @@ function IncomeLootSection({ refreshKey, part, filter = '' }) {
     rows: data && data.ventures ? data.ventures : null, idOf: (r) => r.ownerCid, refreshKey,
   });
   useEffect(() => {
-    window.api.getLoot().then((result) => {
+    // Vendor prices at once, then the market's when Universalis answers (as the plugin's).
+    let live = true;
+    let marketShown = false;
+    const show = (result) => {
+      if (!live) return;
       if (result.success) { setData(result); setError(null); } else setError(result.error);
+    };
+    window.api.getLoot({ vendorOnly: true }).then((result) => {
+      if (!marketShown) show(result);
+      if (result.success && result.liveOn) window.api.getLoot().then((m) => { marketShown = true; show(m); });
     });
+    return () => { live = false; };
   }, [refreshKey]);
 
   if (error && data === null) return <div className="error">Loot per voyage failed to load: {error}</div>;
@@ -357,7 +366,7 @@ function IncomeView({ refreshKey, uses = { subs: true, retainers: true } }) {
           </label>
         )}
         {incomeSort.sortColumn && <button title={RESET_SORT_HOVER} onClick={() => incomeSort.resetSort(setGroupByAccountEnabled)}>Reset Sorting</button>}
-        <ColumnPicker cols={incomeCols} />
+        <span style={{ marginLeft: '16px' }}><ColumnPicker cols={incomeCols} /></span>
       </div>
 
       <div className="supplies-summary">

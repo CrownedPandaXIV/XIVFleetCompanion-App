@@ -12,6 +12,8 @@ const asked = [];
 module.exports = async (t) => {
   const { ev, waitFor, check, nav, clickText, shot } = t;
   await ev(`window.localStorage.clear()`);
+  // The Shopping List's choices are kept in the database (shared with the plugin): start from the defaults.
+  await ev(`window.api.saveShoppingChoices({ buyFromVendors: false, showHeld: false, priceScope: null })`);
   await nav('Parts');
   await waitFor(`[...document.querySelectorAll('.controls button')].some(b => b.innerText.trim() === 'Shopping List')`, 'the Parts page', 20000);
   await clickText('.controls button', 'Shopping List');
@@ -41,7 +43,8 @@ module.exports = async (t) => {
   check(hull && /^[\d,]+ gil$/.test(hull['to make']) && hull.cheaper === 'Make', 'cheaper to make: ' + JSON.stringify(hull));
   const bridge = await part('Whale-class Bridge');
   check(bridge && bridge['market board'].startsWith('1 gil (Maduin)') && bridge.cheaper === 'Buy', 'cheaper to buy: ' + JSON.stringify(bridge));
-  const note = await ev(`[...document.querySelectorAll('.shopping-list .shopping-note')].map(e => e.innerText).find(t => t.startsWith('Market board prices')) || ''`);
+  // The note, then each total on a line of its own (as the plugin's).
+  const note = await ev(`[...document.querySelectorAll('.shopping-list .shopping-note, .shopping-list .shopping-total-line')].map(e => e.innerText).filter(t => t.startsWith('Market board prices') || t.startsWith('Buying')).join(' ')`);
   check(/^Market board prices from Dynamis/.test(note) && /Totals go up the listings from the cheapest/.test(note)
     && /Buying the parts not made yet: 609,901 gil \(3 with too few for sale\)/.test(note) && /Buying every material still short: [\d,]+ gil/.test(note),
     'where the prices are from and the totals: ' + note);
@@ -70,13 +73,14 @@ module.exports = async (t) => {
   check(asked.some((u) => u.startsWith('/api/v2/Dynamis/')), 'asked Universalis for Dynamis');
   await shot('shopping-market-dc');
 
-  // One world: no world named after each price; remembered on this PC.
+  // One world: no world named after each price; saved in the database, for every PC and the plugin.
   await ev(`(() => { const s = document.querySelector('.shopping-list select');
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, 'world:Maduin');
     s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   await waitFor(`(() => { const s = document.querySelector('.shopping-list select'); return s && s.value === 'world:Maduin'; })()`, 'Maduin chosen', 30000);
   await waitFor(`[...document.querySelectorAll('.shopping-parts tbody td')].some(td => td.innerText.trim().startsWith('650,000 gil ·'))`, "Maduin's price", 30000);
-  check(await ev(`localStorage.getItem('shoppingPriceScope')`) === 'world:Maduin', 'remembered');
+  await waitFor(`window.api.getShoppingChoices().then((r) => r.choices && r.choices.priceScope === 'world:Maduin')`, 'saved for every PC', 10000);
+  check(true, 'remembered for every PC and the plugin');
   check(asked.some((u) => u.startsWith('/api/v2/Maduin/')), 'asked Universalis for Maduin');
 
   // A region.

@@ -39,6 +39,26 @@ module.exports = async (t) => {
   await press(at57, 'Keep');
   check((await buttons(at57)).includes('Delete') && (await ranks()).length === saved + 2, 'Keep leaves the rule');
 
+  // Character override is a drop-down, as the plugin's: "All characters", then a search box over the roster.
+  const last63 = (await ranks()).indexOf('63');
+  const picker = `${rows}[${last63}].querySelector('.character-override')`;
+  check(await ev(`${picker}.querySelector('select').selectedOptions[0].innerText`) === 'All characters', 'Character override starts on All characters');
+  await ev(`${picker}.querySelector('select').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))`);
+  await waitFor(`!!${picker}.querySelector('input[type=text]')`, 'the character list');
+  const listed = await ev(`[...${picker}.querySelectorAll('.character-option')].map((o) => o.innerText)`);
+  check(listed[0] === 'All characters' && listed.length > 1, 'the list: All characters, then the roster (' + listed.length + ')');
+  const pick = listed[1];
+  await ev(`(() => { const box = ${picker}.querySelector('input[type=text]');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(box, ${JSON.stringify(pick.split(' (')[0])});
+    box.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+  await sleep(200);
+  const found = await ev(`[...${picker}.querySelectorAll('.character-option')].map((o) => o.innerText)`);
+  check(found.includes(pick) && found.length < listed.length, 'the search narrows the list: ' + JSON.stringify(found));
+  await ev(`[...${picker}.querySelectorAll('.character-option')].find((o) => o.innerText === ${JSON.stringify(pick)}).dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))`);
+  await sleep(200);
+  check(await ev(`${picker}.querySelector('select').selectedOptions[0].innerText`) === pick && !(await ev(`!!${picker}.querySelector('input[type=text]')`)),
+    'picking one shows it in the box and closes the list');
+
   // Tidy up: the saved one deleted, the unsaved one taken off with Cancel.
   await press(at57, 'Delete');
   await press(at57, 'Delete it');

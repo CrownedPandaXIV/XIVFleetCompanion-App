@@ -49,7 +49,7 @@ test("PostgreSQL that was already on this PC (or on another port) stays: only th
     assert.deepStrictEqual([plan.removePostgres, plan.dropDatabase, plan.undoConnections, plan.needsMasterPassword, plan.canRemoveTailscale], [false, true, true, true, false]);
     assert.ok(plan.removes.includes('The "fleet" database and its login "fleet_app"'));
     assert.ok(plan.keeps.some((k) => k.startsWith('PostgreSQL itself')));
-    assert.ok(plan.keeps.includes("Tailscale (the app didn't install it)"));
+    assert.ok(plan.keeps.includes("Tailscale (it wasn't installed for XIV Fleet Companion)"));
     assert.deepStrictEqual(re.removalSteps(plan, { backup: false }).map((s) => s.id), ['database', 'tasks', 'admin']);
   }
 });
@@ -79,7 +79,7 @@ test('after the database moved away: the copy it left goes with PostgreSQL the a
   // The copy already tidied away (Leftovers): PostgreSQL the app installed stays, and says how to remove it.
   const tidied = re.removalPlan(facts({ ...away, movedAway: null, installed: { postgres: { port: 5432 }, tailscale: false } }));
   assert.deepStrictEqual([tidied.removePostgres, tidied.dropDatabase, tidied.undoConnections], [false, false, false]);
-  assert.ok(tidied.keeps.some((k) => /none of the app's databases is in it now; Settings → Database → Leftovers/.test(k)), JSON.stringify(tidied.keeps));
+  assert.ok(tidied.keeps.some((k) => /none of the fleet's databases is in it now; Settings → Database → Leftovers/.test(k)), JSON.stringify(tidied.keeps));
 });
 
 function fakeDeps(over = {}) {

@@ -644,7 +644,8 @@ function App() {
     ? VIEWS.filter((v) => !v.helper).map((v) => v.key)
     : [...playStyle.hidden, ...VIEWS.filter((v) => v.helperOnly).map((v) => v.key)]), [helperMode, playStyle]);
   const sidebarBadges = useSidebarBadges({ refreshKey: keyFor('fast'), uses: playStyle.uses, off: !appMode || helperMode });
-  const thisPcSync = useThisPcSync({ refreshKey, off: !appMode || helperMode });
+  // Re-checked every 30 seconds with the subs (as the plugin's line, which follows each sync).
+  const thisPcSync = useThisPcSync({ refreshKey: keyFor('fast'), off: !appMode || helperMode });
   // A tab left out (after the choice changed) goes back to the first page.
   useEffect(() => {
     if (appMode && hiddenViews.includes(currentView)) setCurrentView(helperMode ? 'helper' : 'summary');
@@ -758,7 +759,7 @@ function App() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <ConnectionDot status={connection} />
-            <PluginDataStatus refreshKey={refreshKey} />
+            <PluginDataStatus refreshKey={keyFor('fast')} />
             <button
               onClick={() => setRefreshKey((k) => k + 1)}
               title="Reload what is on screen from the database. The plugin sends new data on its own schedule."

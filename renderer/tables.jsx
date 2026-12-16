@@ -74,6 +74,43 @@ function Pips({ filled, total, title }) {
 // per-table id so different tables' column sets never collide.
 // columnKeys/defaultWidths only used to seed a table's FIRST run;
 // after that, whatever's saved wins.
+// Columns nobody has sized yet are fitted to their contents when the table first shows rows (as the plugin's): only a
+// width you drag or double-click is saved. Widths saved before 1.13.15 were dropped once, so every table starts fitted.
+const WIDTHS_FITTED_KEY = 'colWidthsFitted:1';
+try {
+  if (!localStorage.getItem(WIDTHS_FITTED_KEY)) {
+    Object.keys(localStorage).filter((k) => k.startsWith('colWidths:')).forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem(WIDTHS_FITTED_KEY, '1');
+  }
+} catch { /* not remembered */ }
+
+// How wide a column must be to show every cell (heading included) on one line, in px.
+function fitColumnWidth(th) {
+  const table = th.closest('table');
+  if (!table) return null;
+  const index = th.cellIndex;
+  table.classList.add('measuring');
+  // Measured at 1px wide, so a block inside a cell doesn't hold the column at its present width.
+  const before = th.style.width;
+  th.style.width = '1px';
+  let widest = 0;
+  try {
+    for (const row of table.rows) {
+      const cell = row.cells[index];
+      if (!cell || cell.colSpan > 1 || row.cells.length !== table.rows[0].cells.length) continue;
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      const style = getComputedStyle(cell);
+      const width = range.getBoundingClientRect().width + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      widest = Math.max(widest, width);
+    }
+  } finally {
+    th.style.width = before;
+    table.classList.remove('measuring');
+  }
+  return widest > 0 ? Math.min(800, Math.ceil(widest) + 8) : null;
+}
+
 function useColumnWidths(tableKey, columnKeys, defaultWidth = 150) {
   const storageKey = `colWidths:${tableKey}`;
   const [widths, setWidths] = useState(() => {
@@ -86,26 +123,28 @@ function useColumnWidths(tableKey, columnKeys, defaultWidth = 150) {
     // Every saved width is kept, the added columns' (from the Columns menu) as well as the table's own.
     const result = {};
     for (const [k, w] of Object.entries(saved)) if (Number(w) > 0) result[k] = Number(w);
-    columnKeys.forEach((k) => {
-      result[k] = result[k] || defaultWidth;
-    });
     return result;
   });
   const widthsRef = useRef(widths);
   widthsRef.current = widths;
+  // The widths you set (saved); the others are fitted.
+  const setByYou = useRef(new Set(Object.keys(widths)));
 
-  // Shown at once; saved (save: false while dragging) only when the change is done, so a drag writes once.
+  // Shown at once; saved (save: false while dragging or fitting) only when you're done, so a drag writes once.
   function persist(newWidths, save = true) {
     widthsRef.current = newWidths;
     setWidths(newWidths);
     if (save) {
-      try { localStorage.setItem(storageKey, JSON.stringify(newWidths)); } catch { /* not remembered */ }
+      const mine = {};
+      for (const k of setByYou.current) if (newWidths[k] > 0) mine[k] = newWidths[k];
+      try { localStorage.setItem(storageKey, JSON.stringify(mine)); } catch { /* not remembered */ }
     }
   }
 
   // From a mouse drag, or from the keyboard on the resize handle (Left / Right arrows: 10 px at a time).
   function startResize(columnKey, e) {
     const startWidth = widthsRef.current[columnKey] || defaultWidth;
+    setByYou.current.add(columnKey);
     if (e.type === 'keydown') {
       const step = { ArrowLeft: -10, ArrowRight: 10 }[e.key];
       if (!step) return;
@@ -130,7 +169,17 @@ function useColumnWidths(tableKey, columnKeys, defaultWidth = 150) {
     document.addEventListener('mouseup', onUp);
   }
 
-  return { widths, startResize };
+  // Double-click on the handle: just wide enough for every cell on one line (saved). byYou false: a column nobody
+  // has sized, fitted when it first shows rows (not saved).
+  function fit(columnKey, th, byYou) {
+    if (!byYou && setByYou.current.has(columnKey)) return;
+    const width = fitColumnWidth(th);
+    if (!width) return;
+    if (byYou) setByYou.current.add(columnKey);
+    persist({ ...widthsRef.current, [columnKey]: width }, byYou);
+  }
+
+  return { widths, startResize, fit, defaultWidth };
 }
 
 // ---- Table columns: each table's own columns plus the master list -----------------------------------------
@@ -177,6 +226,32 @@ function makeExtraDef(entry) {
   };
 }
 
+// The tables' column choices shared with the plugin and the other PCs, by column label (shared/column-choices.js):
+// read when a table opens, so a choice made in the plugin shows the next time the page is opened. null until read
+// (or when the database can't give them): each table then uses the choice saved on this PC.
+let sharedChoices = null;
+let sharedReading = null;
+const sharedListeners = new Set();
+function readSharedChoices() {
+  if (!window.api || !window.api.getColumnChoices) return Promise.resolve(null);
+  if (!sharedReading) {
+    sharedReading = window.api.getColumnChoices().then((r) => {
+      if (r && r.success) { sharedChoices = r.choices || {}; sharedListeners.forEach((f) => f()); }
+    }).catch(() => {}).finally(() => { sharedReading = null; });
+  }
+  return sharedReading;
+}
+// How a column is named in the shared choice: a table's own column by its label (the plugin's keys differ, its labels
+// match), an added one from the master list by its key (the same in the plugin; its label can be one of the table's
+// own, as the character's Gil on the Retainers).
+const sharedId = (d) => (d.extra ? d.key : d.label);
+function setSharedChoice(tableKey, choice) {
+  if (!sharedChoices) sharedChoices = {};
+  if (choice) sharedChoices[tableKey] = choice;
+  else delete sharedChoices[tableKey];
+  sharedListeners.forEach((f) => f());
+}
+
 // Options:
 //   tableKey      storage name, e.g. 'roster'
 //   ownDefs       the table's own columns: { key, label, cell(row), sort?(row), cellStyle?(row), locked?, default? }
@@ -202,13 +277,27 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
   const lockedKeys = ownDefs.filter((d) => d.locked).map((d) => d.key);
   const defaultKeys = ownDefs.filter((d) => d.default !== false).map((d) => d.key);
 
-  const [saved, setSaved] = useState(() => {
+  const [mine, setSaved] = useState(() => {
     try {
       const s = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (s && Array.isArray(s.shown) && Array.isArray(s.known)) return s;
     } catch { /* ignore */ }
     return null;
   });
+  // The shared choice, when there is one, in place of this PC's: its labels as this table's keys (a label this table
+  // doesn't have, or not yet, is skipped here and kept in the database).
+  const [, setSharedTick] = useState(0);
+  useEffect(() => {
+    const changed = () => setSharedTick((t) => t + 1);
+    sharedListeners.add(changed);
+    readSharedChoices();
+    return () => { sharedListeners.delete(changed); };
+  }, [tableKey]);
+  const shared = sharedChoices && Object.prototype.hasOwnProperty.call(sharedChoices, tableKey) ? sharedChoices[tableKey] : null;
+  const keyOfShared = new Map(defs.map((d) => [sharedId(d), d.key]));
+  const saved = shared
+    ? { shown: shared.shown.map((l) => keyOfShared.get(l)).filter(Boolean), known: ownDefs.filter((d) => shared.known.includes(sharedId(d))).map((d) => d.key) }
+    : mine;
 
   // Shown columns: the saved choice (columns that no longer exist are skipped), plus own default columns added by
   // a later version, plus any locked column.
@@ -229,6 +318,14 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
     const next = { shown: nextShown, known: ownKeys };
     setSaved(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* not remembered */ }
+    // For the plugin and the other PCs too, by label: shown at once, then as the database merged it.
+    const shownLabels = nextShown.map((k) => defByKey.get(k)).filter(Boolean).map(sharedId);
+    const ownLabels = ownDefs.map(sharedId);
+    setSharedChoice(tableKey, { shown: shownLabels, known: [...new Set([...((shared && shared.known) || []), ...ownLabels])] });
+    if (window.api && window.api.saveColumnChoice) {
+      window.api.saveColumnChoice({ table: tableKey, shown: shownLabels, labels: defs.map(sharedId), known: ownLabels })
+        .then((r) => { if (r && r.success && r.choice) setSharedChoice(tableKey, r.choice); }).catch(() => {});
+    }
   }
   // Positions are edited in the full saved list, so a column that cannot be shown yet (its group of extra
   // columns is still loading) is not lost.
@@ -251,6 +348,9 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
   function reset() {
     setSaved(null);
     try { localStorage.removeItem(storageKey); } catch { /* ignore */ }
+    // The table's own columns again everywhere.
+    if (shared) setSharedChoice(tableKey, null);
+    if (window.api && window.api.saveColumnChoice) window.api.saveColumnChoice({ table: tableKey, reset: true }).catch(() => {});
   }
 
   // Values for the extra columns that are shown.
@@ -295,11 +395,11 @@ function useTableColumns({ tableKey, ownDefs, subject = null, excludeExtras = []
     });
   }
 
-  const { widths, startResize } = useColumnWidths(tableKey, ownKeys);
+  const { widths, startResize, fit } = useColumnWidths(tableKey, ownKeys);
   return {
     rows: rowsWithExtras,
     defs, visibleDefs, available, accessors,
-    widths, startResize,
+    widths, startResize, fit,
     add, remove, move, moveBy, reset,
     isCustom: saved !== null,
     canAddMore: !!subject,
@@ -334,6 +434,7 @@ function ColumnPicker({ cols }) {
   return (
     <span ref={boxRef} className="column-chooser-wrap">
       <button onClick={() => setOpen(!open)}>Columns</button>
+      <TableExportButton />
       {cols.extrasFailed && !open && <span style={{ color: 'var(--danger)', marginLeft: 8 }}>Some added columns could not load</span>}
       {open && (
         <div className="column-chooser">
@@ -378,13 +479,25 @@ function ColumnPicker({ cols }) {
 // One resizable <th>. A thin drag handle sits on the right edge -
 // mousedown there (not on the header text itself) starts the resize,
 // so clicking/selecting header text still works normally.
-function ResizableHeader({ label, columnKey, widths, startResize, sortable, sortColumn, sortDirection, onSortClick, onMoveColumn }) {
+function ResizableHeader({ label, columnKey, widths, startResize, fit, sortable, sortColumn, sortDirection, onSortClick, onMoveColumn }) {
   const [hovering, setHovering] = useState(false);
   const [dropTarget, setDropTarget] = useState(false);
+  const thRef = useRef(null);
+  // A column nobody has sized is fitted to its contents once the table has rows (and again when it gets more).
+  const fittedAt = useRef(0);
+  React.useLayoutEffect(() => {
+    const table = fit && thRef.current ? thRef.current.closest('table') : null;
+    const rows = table ? table.rows.length : 0;
+    if (rows > 1 && rows !== fittedAt.current) {
+      fittedAt.current = rows;
+      fit(columnKey, thRef.current, false);
+    }
+  });
   const isSorted = sortable && sortColumn === columnKey;
   const COLUMN_DRAG = 'text/x-fleet-column';
   return (
     <th
+      ref={thRef}
       className="resizable"
       style={{ width: `${widths[columnKey] || 150}px`, position: 'relative', boxShadow: dropTarget ? 'inset 3px 0 0 var(--accent)' : undefined }}
       onDragOver={onMoveColumn ? (e) => {
@@ -418,7 +531,8 @@ function ResizableHeader({ label, columnKey, widths, startResize, sortable, sort
         {isSorted && (sortDirection === 'asc' ? ' \u25B2' : ' \u25BC')}
       </span>
       <div
-        onMouseDown={(e) => startResize(columnKey, e)}
+        onMouseDown={(e) => { if (e.detail < 2) startResize(columnKey, e); }}
+        onDoubleClick={fit ? (e) => { e.preventDefault(); fit(columnKey, thRef.current, true); } : undefined}
         onKeyDown={(e) => startResize(columnKey, e)}
         role="separator"
         aria-orientation="vertical"
@@ -426,7 +540,7 @@ function ResizableHeader({ label, columnKey, widths, startResize, sortable, sort
         tabIndex={0}
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
-        title="Drag to resize"
+        title={fit ? 'Drag to resize; double-click to fit the column to its contents' : 'Drag to resize'}
         style={{
           position: 'absolute',
           right: 0,
@@ -722,15 +836,38 @@ function HouseAge({ row }) {
 // column's cell() for columns that need the table's handlers (for example a checkbox).
 function ColumnHeadCells({ cols, sortColumn = null, sortDirection = 'asc', onSortClick }) {
   return cols.visibleDefs.map((def) => (
-    <ResizableHeader key={def.key} label={def.label} columnKey={def.key} widths={cols.widths} startResize={cols.startResize}
+    <ResizableHeader key={def.key} label={def.label} columnKey={def.key} widths={cols.widths} startResize={cols.startResize} fit={cols.fit}
       sortable={def.sortable !== false} sortColumn={sortColumn} sortDirection={sortDirection} onSortClick={onSortClick} onMoveColumn={cols.move} />
   ));
 }
+// A number, alone or with its unit ("1,538", "35.4", "36 days", "500 gil", "12%", "new" for a sub's rank): set to the
+// right, as the plugin's tables do, so the figures line up down the column.
+const NUMBER_LIKE = /^(?:[-+]?[\d,]+(?:\.\d+)?\s*(?:gil|days?|%)?|new)$/;
+function plainText(node) {
+  if (node === null || node === undefined || node === false) return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(plainText).join('');
+  if (React.isValidElement(node)) {
+    if (['input', 'select', 'button', 'textarea', 'a'].includes(node.type)) return null;
+    const inner = plainText(node.props.children);
+    return inner;
+  }
+  return null;
+}
+function isNumberCell(content) {
+  if (typeof content === 'number') return true;
+  const text = plainText(content);
+  return typeof text === 'string' && text.trim() !== '' && /\d|^new$/.test(text.trim()) && NUMBER_LIKE.test(text.trim());
+}
 function ColumnBodyCells({ cols, row, ctx }) {
   // A column whose cell needs its own <td> (for example one with a hover tooltip) gives `td(row, ctx)` instead of `cell`.
-  return cols.visibleDefs.map((def) => (def.td
-    ? <React.Fragment key={def.key}>{def.td(row, ctx)}</React.Fragment>
-    : <td key={def.key} style={def.cellStyle ? def.cellStyle(row) : undefined}>{def.cell(row, ctx)}</td>));
+  return cols.visibleDefs.map((def) => {
+    if (def.td) return <React.Fragment key={def.key}>{def.td(row, ctx)}</React.Fragment>;
+    const content = def.cell(row, ctx);
+    const own = def.cellStyle ? def.cellStyle(row) : undefined;
+    const style = isNumberCell(content) && !(own && own.textAlign) ? { textAlign: 'right', fontVariantNumeric: 'tabular-nums', ...own } : own;
+    return <td key={def.key} style={style}>{content}</td>;
+  });
 }
 
 // A whole table from useTableColumns: the Columns menu's choice and order, resizable headers you can drag to
@@ -755,7 +892,7 @@ function ColumnTable({ cols, sort, rows, rowKey, rowClassName, className, ctx })
   );
 }
 
-// ---- "Copy table" / "Export to CSV": right-click any table in the app ----
+// ---- "Copy table" / "Export to CSV": right-click any table in the app, or its Export button ----
 
 // What a cell shows, as text: a box's value, a list's choice, a tick as Yes/No, otherwise its text (for a
 // heading as written, not in the capitals the page shows it in, and without the sort arrow).
@@ -865,6 +1002,31 @@ function tableTitle(table) {
   return [...new Set(parts)].join(' - ') || 'Table';
 }
 
+// The first table after a control (its next siblings, then its parents' next siblings): the table its controls belong to.
+function tableAfter(el) {
+  for (let node = el; node && node !== document.body; node = node.parentElement) {
+    for (let s = node.nextElementSibling; s; s = s.nextElementSibling) {
+      if (s.tagName === 'TABLE') return s;
+      const inside = s.querySelector && s.querySelector('table');
+      if (inside) return inside;
+    }
+  }
+  return null;
+}
+
+// Export beside Columns, as the plugin's: the same menu as right-clicking the table (Copy table, Export to CSV).
+// first: the first thing on its line, so no gap before it.
+function TableExportButton({ first } = {}) {
+  const open = (e) => {
+    const table = tableAfter(e.currentTarget.closest('.controls') || e.currentTarget);
+    if (!table) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    // After this click has finished (a click anywhere closes the menu).
+    setTimeout(() => document.dispatchEvent(new CustomEvent('table-export-menu', { detail: { x: r.left, y: r.bottom + 2, table } })), 0);
+  };
+  return <button className="table-export-button" style={{ marginLeft: first ? 0 : 6 }} onClick={open}>Export</button>;
+}
+
 function TableExportMenu() {
   const [menu, setMenu] = useState(null);
   const [note, setNote] = useState(null);
@@ -878,10 +1040,13 @@ function TableExportMenu() {
       setMenu({ x: e.clientX, y: e.clientY, table });
     }
     function close() { setMenu(null); }
+    function onButton(e) { setMenu(e.detail); }
+    document.addEventListener('table-export-menu', onButton);
     document.addEventListener('contextmenu', onContextMenu);
     document.addEventListener('click', close);
     window.addEventListener('blur', close);
     return () => {
+      document.removeEventListener('table-export-menu', onButton);
       document.removeEventListener('contextmenu', onContextMenu);
       document.removeEventListener('click', close);
       window.removeEventListener('blur', close);

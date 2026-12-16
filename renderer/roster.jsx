@@ -16,8 +16,8 @@ const ROSTER_COLUMN_DEFS = [
   { key: 'house', label: 'House', cell: (row) => (row.has_house ? <span className="address">{formatHouse(row)}</span> : <span className="dim">—</span>), sort: (r) => formatHouse(r) },
   { key: 'gil', label: 'Gil', td: (row) => <td className="num"><GilText gil={row.gil} /></td>, sort: (r) => Number(r.gil) },
   // Green at or above the warning, amber under it, red under half of it (characters/roster-warnings.js).
-  { key: 'ceruleum', label: 'Ceruleum', td: (row) => <td className={`num ${toneClass(row.ceruleum_tone) || 'dim'}`} title={row.low_ceruleum ? 'Below the low-ceruleum warning (Settings → General → Warnings)' : undefined}>{row.ceruleum}</td>, sort: (r) => Number(r.ceruleum) },
-  { key: 'repairKits', label: 'Repair kits', td: (row) => <td className={`num ${toneClass(row.repair_tone) || 'dim'}`} title={row.low_repair ? 'Below the low-repair-kit warning (Settings → General → Warnings)' : undefined}>{row.repair_kits}</td>, sort: (r) => Number(r.repair_kits) },
+  { key: 'ceruleum', label: 'Ceruleum', td: (row) => <td className={`num ${toneClass(row.ceruleum_tone) || 'dim'}`} title={row.low_ceruleum ? 'Below the low-ceruleum warning (Settings → General → Warnings)' : undefined}>{row.ceruleum == null ? row.ceruleum : Number(row.ceruleum).toLocaleString()}</td>, sort: (r) => Number(r.ceruleum) },
+  { key: 'repairKits', label: 'Repair kits', td: (row) => <td className={`num ${toneClass(row.repair_tone) || 'dim'}`} title={row.low_repair ? 'Below the low-repair-kit warning (Settings → General → Warnings)' : undefined}>{row.repair_kits == null ? row.repair_kits : Number(row.repair_kits).toLocaleString()}</td>, sort: (r) => Number(r.repair_kits) },
   { key: 'retainers', label: 'Retainers', td: (row) => <td className="num">{row.retainer_count}</td>, sort: (r) => r.retainer_count },
   // Subs as dots out of the slots unlocked: green when every slot has one, amber with a slot free.
   { key: 'submarines', label: 'Submarines', sort: (r) => r.submarine_count, cell: (row) => row.submarine_count,
@@ -95,7 +95,7 @@ function RemoveButton({ what, title, onRemove, children, label = null }) {
 // wide the columns are). onRemove(row) resolves to true when the character was removed.
 function RemoveCharacterButton({ row, onRemove }) {
   return (
-    <RemoveButton what={`${row.name} (${row.world})`} title={`Remove ${row.name} from the app`} onRemove={() => onRemove(row)}>
+    <RemoveButton what={`${row.name} (${row.world})`} title={`Remove ${row.name} from the app and the game`} onRemove={() => onRemove(row)}>
       <p>
         This removes the character and what is stored for it: subs, retainers (and their market listings),
         inventory and Free Company details. Its chart history and venture rewards are kept but don't show.
@@ -146,6 +146,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
               columnKey={def.key}
               widths={cols.widths}
               startResize={cols.startResize}
+              fit={cols.fit}
               sortable
               sortColumn={sortColumn}
               sortDirection={sortDirection}
@@ -158,7 +159,7 @@ function RosterTable({ rows, onReorder, onRemove, cols, sortColumn, sortDirectio
       <tbody ref={tbodyRef}>
         {rows.map((row) => (
           <tr key={row.cid} data-cid={row.cid}>
-            <td className="row-tools"><span className="drag-handle" title={dragOff ? 'Clear the filter to drag characters into a new order' : 'Drag to reorder'}>⠿</span><RemoveCharacterButton row={row} onRemove={onRemove} /></td>
+            <td className="row-tools"><span className="drag-handle" title={sortColumn ? 'Reset Sorting to drag characters into a new order' : dragOff ? 'Clear the filter to drag characters into a new order' : 'Drag to reorder'}>⠿</span><RemoveCharacterButton row={row} onRemove={onRemove} /></td>
             {cols.visibleDefs.map((def) => (
               def.td
                 ? <React.Fragment key={def.key}>{def.td(row)}</React.Fragment>

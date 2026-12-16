@@ -9,6 +9,8 @@
 module.exports = async (t) => {
   const { ev, sleep, waitFor, check, nav, clickText, shot } = t;
   await ev(`window.localStorage.clear()`);
+  // The Shopping List's choices are kept in the database (shared with the plugin): start from the defaults.
+  await ev(`window.api.saveShoppingChoices({ buyFromVendors: false, showHeld: false, priceScope: null })`);
   await nav('Parts');
   await waitFor(`[...document.querySelectorAll('button')].some(b => b.innerText.trim() === 'Shopping List')`, 'the Shopping List button', 20000);
 
