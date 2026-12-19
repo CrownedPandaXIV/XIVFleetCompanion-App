@@ -12,7 +12,7 @@ function IncomeExpectedCell({ row }) {
     ? `${row.subs_unmatched} of ${row.subs} sub${row.subs === 1 ? ' is' : 's are'} on a route Fight Club does not list, so ${row.subs_unmatched === 1 ? 'it is' : 'they are'} left out of expected.`
     : '';
   // Gold, as gil everywhere.
-  return <td title={unmatched}>{row.expectedPerDay === null || row.expectedPerDay === undefined ? <span className="dim">—</span>
+  return <td className="num" title={unmatched}>{row.expectedPerDay === null || row.expectedPerDay === undefined ? <span className="dim">—</span>
     : <span className="gil">{incomeGil(row.expectedPerDay)}</span>}{unmatched ? ' *' : ''}</td>;
 }
 
@@ -41,8 +41,8 @@ const INCOME_COLUMN_DEFS = [
   },
   { key: 'real', label: 'Real net / day', td: (r) => <td className={`income-real num ${r.enough ? (r.perDay > 0 ? 'tone-good' : 'tone-danger') : ''}`}>{r.enough ? incomeGil(r.perDay) : ''}</td>, sort: (r) => incomeIf(r, r.perDay) },
   { key: 'expected', label: 'Expected / day', td: (r) => <IncomeExpectedCell row={r} />, sort: (r) => r.expectedPerDay },
-  { key: 'difference', label: 'Difference / day', td: (r) => <td className={r.status}>{r.enough ? incomeSigned(r.differencePerDay) : ''}</td>, sort: (r) => incomeIf(r, r.differencePerDay) },
-  { key: 'share', label: 'Of expected', td: (r) => <td className={r.enough && (r.share === null || r.share === undefined) ? 'dim' : r.status}>{r.enough ? incomeShare(r.share) : ''}</td>, sort: (r) => incomeIf(r, r.share) },
+  { key: 'difference', label: 'Difference / day', td: (r) => <td className={`num ${r.status || ''}`}>{r.enough ? incomeSigned(r.differencePerDay) : ''}</td>, sort: (r) => incomeIf(r, r.differencePerDay) },
+  { key: 'share', label: 'Of expected', td: (r) => <td className={`num ${r.enough && (r.share === null || r.share === undefined) ? 'dim' : (r.status || '')}`}>{r.enough ? incomeShare(r.share) : ''}</td>, sort: (r) => incomeIf(r, r.share) },
 ];
 const INCOME_DUPLICATE_EXTRAS = ['x_world'];
 
