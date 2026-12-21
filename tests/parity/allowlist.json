@@ -1747,12 +1747,6 @@
     },
     {
       "side": "plugin",
-      "text": "gil each.",
-      "why": "same: built from a template in the app",
-      "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:263"
-    },
-    {
-      "side": "plugin",
       "text": "Repairs: repair kits used (set the repair kit price on the Supplies page to count them).",
       "why": "same: built from a template in the app",
       "where": "XIVFleetCompanion/Windows/MainWindow.Money.cs:263"
@@ -2200,6 +2194,18 @@
       "text": "Copy this table, or save it as a CSV file for Excel or Google Sheets.",
       "why": "medium: the plugin's Export button hover; the app opens the menu by right-click",
       "where": "XIVFleetCompanion/Windows/Ui.cs:213"
+    },
+    {
+      "side": "app",
+      "text": "Repair kits ≈",
+      "why": "medium: the game's font has no ≈, so the plugin writes ~",
+      "where": "renderer/supplies.jsx:265"
+    },
+    {
+      "side": "plugin",
+      "text": "Repair kits ~",
+      "why": "medium: the game's font has no ≈, so the plugin writes ~",
+      "where": "XIVFleetCompanion/Windows/MainWindow.cs:1291"
     }
   ]
 }

@@ -3,6 +3,12 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.22 - 2026-12-19
+
+### Changed
+- **Income, Subs, as the plugin's:** Expected, Difference and Of expected sit at the right of their columns, and the
+  figures on the Income, Supplies, Market and Voyage Planner cards are as large as the Trends figures.
+
 ## 1.13.21 - 2026-12-15
 
 ### Changed
