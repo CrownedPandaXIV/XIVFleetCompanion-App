@@ -3,6 +3,20 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.24 - 2026-12-28
+
+### Fixed
+- **Subs, Status countdowns stay in step:** right after the table was redrawn (sorting by Status, say), subs back at
+  the same moment could show countdowns a second apart until the next tick. Every countdown now reads the same clock
+  from the moment it's drawn.
+
+## 1.13.23 - 2026-12-28
+
+### Changed
+- **Subs, "On a Fight Club route", as the plugin's:** the line above the table counts the subs on a route Fight Club
+  lists, at a rank it lists it for (those with a Current gil/day), whether or not Fight Club builds is ticked. It
+  replaces the count of ticked subs, so the tick is only for parts again.
+
 ## 1.13.22 - 2026-12-19
 
 ### Changed

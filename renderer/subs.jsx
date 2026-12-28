@@ -14,32 +14,34 @@ function formatCountdown(secondsRemaining) {
 
 // One clock for every countdown on the tab: a single timer that ticks once a second while any countdown is
 // showing, so all of them change together (and subs back at the same moment always show the same time) instead
-// of each running its own timer.
+// of each running its own timer. It starts when a cell first reads it, so every cell drawn in one go reads the same
+// second, even when drawing a long table crosses into the next one; and it stops itself once nothing is listening.
 const subsClock = { now: Math.floor(Date.now() / 1000), listeners: new Set(), timer: null };
+function startSubsClock() {
+  subsClock.now = Math.floor(Date.now() / 1000);
+  subsClock.timer = setInterval(() => {
+    subsClock.now = Math.floor(Date.now() / 1000);
+    if (subsClock.listeners.size === 0) { clearInterval(subsClock.timer); subsClock.timer = null; return; }
+    for (const l of subsClock.listeners) l();
+  }, 1000);
+}
+function subsClockNow() {
+  if (!subsClock.timer) startSubsClock();
+  return subsClock.now;
+}
 function subscribeSubsClock(listener) {
   subsClock.listeners.add(listener);
-  if (!subsClock.timer) {
-    subsClock.now = Math.floor(Date.now() / 1000);
-    subsClock.timer = setInterval(() => {
-      subsClock.now = Math.floor(Date.now() / 1000);
-      for (const l of subsClock.listeners) l();
-    }, 1000);
-  }
-  return () => {
-    subsClock.listeners.delete(listener);
-    if (subsClock.listeners.size === 0) { clearInterval(subsClock.timer); subsClock.timer = null; }
-  };
+  if (!subsClock.timer) startSubsClock();
+  return () => { subsClock.listeners.delete(listener); };
 }
 const noSubscription = () => () => {};
 
 // Status cell for a sub row, as the plugin's: In port, Back (waiting to be collected), or while it is out, a live
-// countdown to return_time. Only ticks while it is out - no clock runs for In port or Back rows.
+// countdown to return_time. Only ticks while it is out - no clock listener for In port or Back rows.
 function SubStatusCell({ returnTime }) {
-  const [openedAt] = useState(() => Math.floor(Date.now() / 1000));
   const returnEpoch = returnTime ? Number(returnTime) : 0;
-  const ticking = returnEpoch > 0 && returnEpoch > Math.max(openedAt, subsClock.now);
-  // The clock's time, or when this cell first showed if that is later (the clock keeps its last time while stopped).
-  const nowEpoch = React.useSyncExternalStore(ticking ? subscribeSubsClock : noSubscription, () => Math.max(openedAt, subsClock.now));
+  const ticking = returnEpoch > 0 && returnEpoch > subsClockNow();
+  const nowEpoch = React.useSyncExternalStore(ticking ? subscribeSubsClock : noSubscription, subsClockNow);
   const isDeployed = returnEpoch > 0 && returnEpoch > nowEpoch;
 
   // Back in green, in port softer (as the plugin's).
@@ -97,6 +99,9 @@ function FightClubBlocked({ blocked }) {
 }
 
 // A gil/day figure; a blank one dimmed, with why on hover when given.
+// The Subs page's "On a Fight Club route" hover, as the plugin's.
+const SUBS_ON_FIGHT_CLUB = "Subs whose current route is one Fight Club lists, at a rank it lists it for (those with a Current gil/day), whether or not Fight Club builds is ticked. The tick only decides the parts: from rank 85 a ticked sub follows Fight Club's best build.";
+
 function GilDay({ value, why }) {
   return value === '' || value === null || value === undefined ? <span className="dim" title={why}>—</span> : <GilText gil={Number(value)} />;
 }
@@ -371,10 +376,11 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
       <UpdatedLine at={loadedAt} />
       <EditLine />
       {/* Each on its own line under the controls, as the plugin's: how close the Next rank dates came, and how many subs
-          follow Fight Club's builds (the Fight Club builds column). */}
+          are on a route Fight Club lists, at a rank it lists it for (those with a Current gil/day), ticked or not: the
+          Fight Club builds tick is only for parts. */}
       <div className="page-note"><ForecastAccuracy refreshKey={refreshKey} /></div>
-      <div className="dim page-note subs-fc-count" title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits.">
-        Fight Club builds: {rows.filter((r) => r.craft_enabled).length.toLocaleString()} of {rows.length.toLocaleString()} subs
+      <div className="dim page-note subs-fc-count" title={SUBS_ON_FIGHT_CLUB}>
+        On a Fight Club route: {rows.filter((r) => typeof r.current_gil_day === 'number').length.toLocaleString()} of {rows.length.toLocaleString()} subs
       </div>
 
       {subRows.length === 0 && <div className="status">Nothing matches.</div>}
