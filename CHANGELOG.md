@@ -3,6 +3,13 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.24 - 2026-12-28
+
+### Fixed
+- **Subs, Status countdowns stay in step:** right after the table was redrawn (sorting by Status, say), subs back at
+  the same moment could show countdowns a second apart until the next tick. Every countdown now reads the same clock
+  from the moment it's drawn.
+
 ## 1.13.23 - 2026-12-28
 
 ### Changed
