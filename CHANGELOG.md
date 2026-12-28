@@ -3,6 +3,13 @@
 All notable changes to the app are recorded here. Versions follow
 [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
+## 1.13.23 - 2026-12-28
+
+### Changed
+- **Subs, "On a Fight Club route", as the plugin's:** the line above the table counts the subs on a route Fight Club
+  lists, at a rank it lists it for (those with a Current gil/day), whether or not Fight Club builds is ticked. It
+  replaces the count of ticked subs, so the tick is only for parts again.
+
 ## 1.13.22 - 2026-12-19
 
 ### Changed

@@ -36,11 +36,17 @@ module.exports = async (t) => {
     return tr ? [...tr.children].map(td => ({ text: td.innerText.trim(), title: (td.querySelector('[title]') || td).title })) : null;
   })()`);
 
-  // How many subs follow Fight Club's builds, of the built subs.
-  const fc = (await t.query(`SELECT count(*) FILTER (WHERE t.craft_enabled)::int AS ticked, count(*)::int AS subs
-    FROM companion_submarine_snapshot s LEFT JOIN sub_craft_toggle t ON t.cid = s.cid AND t.sub_name = s.sub_name WHERE s.level > 0`))[0];
+  // How many subs are on a Fight Club route (those with a Current gil/day), of the built subs, ticked or not.
+  const iCurrent = heads.indexOf('current gil/day');
+  const fc = await ev(`(() => {
+    const subs = [...document.querySelectorAll('tbody tr')].filter(r => r.children.length === ${heads.length});
+    return { on: subs.filter(r => r.children[${iCurrent}].innerText.trim() !== '—').length, subs: subs.length };
+  })()`);
   const fcText = await ev(`(document.querySelector('.subs-fc-count') || {}).innerText`);
-  check(fcText === `Fight Club builds: ${fc.ticked.toLocaleString()} of ${fc.subs.toLocaleString()} subs`, `the Fight Club builds count: "${fcText}" (${fc.ticked} of ${fc.subs})`);
+  check(iCurrent > 0 && fc.subs > 0 && fc.on > 0 && fcText === `On a Fight Club route: ${fc.on.toLocaleString()} of ${fc.subs.toLocaleString()} subs`,
+    `the On a Fight Club route count, from the Current gil/day column: "${fcText}" (${fc.on} of ${fc.subs})`);
+  const fcHover = await ev(`(document.querySelector('.subs-fc-count') || {}).title`);
+  check(/whether or not Fight Club builds is ticked/.test(fcHover), 'its hover says the tick only decides the parts: ' + fcHover);
 
   const sub1 = await subRow('Bex Kitteh 1', 'Sub1');
   check(sub1 && sub1[iRank].text === '≈ in 1d 6h', 'calculated from the route, marked ≈: ' + (sub1 && sub1[iRank].text));

@@ -97,6 +97,9 @@ function FightClubBlocked({ blocked }) {
 }
 
 // A gil/day figure; a blank one dimmed, with why on hover when given.
+// The Subs page's "On a Fight Club route" hover, as the plugin's.
+const SUBS_ON_FIGHT_CLUB = "Subs whose current route is one Fight Club lists, at a rank it lists it for (those with a Current gil/day), whether or not Fight Club builds is ticked. The tick only decides the parts: from rank 85 a ticked sub follows Fight Club's best build.";
+
 function GilDay({ value, why }) {
   return value === '' || value === null || value === undefined ? <span className="dim" title={why}>—</span> : <GilText gil={Number(value)} />;
 }
@@ -371,10 +374,11 @@ function SubmarinesView({ refreshKey, onOpenPlanner }) {
       <UpdatedLine at={loadedAt} />
       <EditLine />
       {/* Each on its own line under the controls, as the plugin's: how close the Next rank dates came, and how many subs
-          follow Fight Club's builds (the Fight Club builds column). */}
+          are on a route Fight Club lists, at a rank it lists it for (those with a Current gil/day), ticked or not: the
+          Fight Club builds tick is only for parts. */}
       <div className="page-note"><ForecastAccuracy refreshKey={refreshKey} /></div>
-      <div className="dim page-note subs-fc-count" title="Subs with Fight Club builds ticked: from rank 85 they follow Fight Club's best build after repair kits.">
-        Fight Club builds: {rows.filter((r) => r.craft_enabled).length.toLocaleString()} of {rows.length.toLocaleString()} subs
+      <div className="dim page-note subs-fc-count" title={SUBS_ON_FIGHT_CLUB}>
+        On a Fight Club route: {rows.filter((r) => typeof r.current_gil_day === 'number').length.toLocaleString()} of {rows.length.toLocaleString()} subs
       </div>
 
       {subRows.length === 0 && <div className="status">Nothing matches.</div>}
